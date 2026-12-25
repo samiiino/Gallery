@@ -1,0 +1,114 @@
+<resources>
+    <string name="browse_trash">Trash</string>
+    <string name="browse_restore">Restore</string>
+    <string name="browse_permanent_delete">Delete forever</string>
+    <plurals name="browse_mutation_review_count">
+        <item quantity="one">Selected item: %1$s</item>
+        <item quantity="other">Selected items: %1$s</item>
+    </plurals>
+    <string name="browse_mutation_trash_notice">Items stay in Trash until Android removes them. You can restore them before that.</string>
+    <string name="browse_mutation_restore_notice">Restore these items to your gallery?</string>
+    <plurals name="browse_mutation_delete_notice">
+        <item quantity="one">Permanently delete this item? This cannot be undone.</item>
+        <item quantity="other">Permanently delete these items? This cannot be undone.</item>
+    </plurals>
+    <plurals name="browse_mutation_wait">
+        <item quantity="one">Available in %1$s second</item>
+        <item quantity="other">Available in %1$s seconds</item>
+    </plurals>
+    <string name="browse_mutation_checking">Checking the selected items…</string>
+    <string name="browse_mutation_working">Verifying the result with Android…</string>
+    <string name="browse_mutation_waiting_consent">Waiting for Android…</string>
+    <string name="browse_mutation_done">Done</string>
+    <string name="browse_mutation_results">Operation results</string>
+    <string name="browse_mutation_pending">Operations needing attention: %1$s</string>
+    <string name="browse_mutation_result_counts">%1$s changed, %2$s unchanged, %3$s not yet confirmed</string>
+    <string name="browse_mutation_check_again">Check again</string>
+    <string name="browse_mutation_retry_failed">Review unchanged items</string>
+    <string name="browse_mutation_changed">Changed</string>
+    <string name="browse_mutation_unchanged">Unchanged</string>
+    <string name="browse_mutation_unresolved">Not yet confirmed</string>
+    <string name="browse_mutation_source_changed">The source or access changed. Review the items again before continuing.</string>
+    <string name="browse_mutation_busy">An operation is already using one of these items. Finish or check that operation first.</string>
+    <string name="browse_mutation_unavailable">The items could not be verified. Check your access and storage, then try again.</string>
+    <string name="browse_mutation_consent_denied">Android confirmation was cancelled or denied.</string>
+    <string name="browse_mutation_launch_failed">Android confirmation could not be opened.</string>
+    <string name="browse_mutation_volume_unavailable">The storage volume is unavailable.</string>
+    <string name="browse_mutation_permission_lost">Access to this item is unavailable.</string>
+    <string name="browse_mutation_provider_disagreed">Android did not report the requested change.</string>
+    <string name="browse_mutation_missing">The item is no longer present.</string>
+    <string name="browse_mutation_not_attempted">This item was not attempted.</string>
+    <string name="browse_trash_loading">Loading Trash…</string>
+    <string name="browse_trash_empty">Trash is empty</string>
+    <string name="browse_trash_empty_message">Items moved to Trash appear here until Android removes them.</string>
+    <string name="browse_trash_search">Search filenames in Trash</string>
+    <string name="browse_trash_no_matches">No matching items in Trash</string>
+    <string name="browse_trash_no_matches_message">No items in Trash match this search.</string>
+    <string name="browse_trash_unknown_date">Deletion date unknown</string>
+    <string name="browse_trash_retention_unknown">Expiration unknown</string>
+    <string name="browse_trash_retention_expired">Android may remove this item at any time</string>
+    <plurals name="browse_trash_retention_days">
+        <item quantity="one">Android removes in about %1$s day</item>
+        <item quantity="other">Android removes in about %1$s days</item>
+    </plurals>
+    <plurals name="browse_trash_retention_hours">
+        <item quantity="one">Android removes in about %1$s hour</item>
+        <item quantity="other">Android removes in about %1$s hours</item>
+    </plurals>
+    <string name="browse_trash_access_limited">Only items Android currently lets you access are shown.</string>
+    <string name="browse_trash_unavailable">Trash is unavailable. Check access and attached storage.</string>
+    <string name="browse_trash_item_description">%1$s, %2$s</string>
+    <string name="browse_mutation_subset_review">Available: %1$s. Unavailable: %2$s. Continue only with the available items?</string>
+    <string name="browse_mutation_unavailable_item">Unavailable item %1$s</string>
+    <string name="browse_mutation_confirm_subset">Continue with available items</string>
+    <string name="browse_mutation_storage_unavailable">Operation records are unavailable. Previous results are retained. Check device storage, then retry.</string>
+    <string name="browse_trash_sort_deleted">Date deleted</string>
+    <string name="browse_trash_sort_expiring">Expiring soonest</string>
+    <string name="browse_trash_sort_soonest">Soonest first</string>
+    <string name="browse_trash_sort_latest">Latest first</string>
+    <string name="browse_trash_select_all">Select all</string>
+    <string name="browse_trash_deselect_all">Deselect all</string>
+    <string name="browse_trash_empty_trash">Empty Trash</string>
+    <string name="browse_trash_empty_action">Empty</string>
+    <string name="browse_trash_delete_matches">Delete matches</string>
+    <string name="browse_trash_close_search">Close search</string>
+    <string name="browse_trash_clear_search">Clear search</string>
+    <string name="browse_trash_select_day">Select day, %1$s</string>
+    <string name="browse_trash_deselect_day">Deselect day, %1$s</string>
+    <string name="browse_trash_chip_now">Now</string>
+    <plurals name="browse_trash_chip_days">
+        <item quantity="one">%1$sd</item>
+        <item quantity="other">%1$sd</item>
+    </plurals>
+    <plurals name="browse_trash_chip_hours">
+        <item quantity="one">%1$sh</item>
+        <item quantity="other">%1$sh</item>
+    </plurals>
+    <plurals name="browse_trash_summary">
+        <item quantity="one">%1$s item · %2$s</item>
+        <item quantity="other">%1$s items · %2$s</item>
+    </plurals>
+    <plurals name="browse_trash_summary_spoken">
+        <item quantity="one">%1$s item in Trash, %2$s</item>
+        <item quantity="other">%1$s items in Trash, %2$s</item>
+    </plurals>
+    <plurals name="browse_trash_summary_matches">
+        <item quantity="one">%1$s match · %2$s</item>
+        <item quantity="other">%1$s matches · %2$s</item>
+    </plurals>
+    <plurals name="browse_trash_summary_matches_spoken">
+        <item quantity="one">%1$s matching item, %2$s</item>
+        <item quantity="other">%1$s matching items, %2$s</item>
+    </plurals>
+    <plurals name="browse_trash_next_days">
+        <item quantity="one">Next item is deleted in %1$s day</item>
+        <item quantity="other">Next item is deleted in %1$s days</item>
+    </plurals>
+    <plurals name="browse_trash_next_hours">
+        <item quantity="one">Next item is deleted in %1$s hour</item>
+        <item quantity="other">Next item is deleted in %1$s hours</item>
+    </plurals>
+    <string name="browse_trash_next_any_time">Android may delete some items at any time</string>
+    <string name="browse_mutation_review_size">Total size: %1$s</string>
+    <string name="browse_trash_video_duration">%1$s, duration %2$s</string>
+</resources>

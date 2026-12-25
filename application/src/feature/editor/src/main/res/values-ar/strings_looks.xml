@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editor_tool_looks">الأنماط</string>
+    <string name="editor_look_strength">الشدّة</string>
+    <string name="editor_look_none">بلا نمط</string>
+    <string name="editor_look_vivid">زاهٍ</string>
+    <string name="editor_look_bright">مشرق</string>
+    <string name="editor_look_soft">ناعم</string>
+    <string name="editor_look_clear">صافٍ</string>
+    <string name="editor_look_rich">غنيّ</string>
+    <string name="editor_look_fresh">منعش</string>
+    <string name="editor_look_warm">دافئ</string>
+    <string name="editor_look_golden">ذهبي</string>
+    <string name="editor_look_sunset">غروب</string>
+    <string name="editor_look_honey">عسلي</string>
+    <string name="editor_look_autumn">خريف</string>
+    <string name="editor_look_cool">بارد</string>
+    <string name="editor_look_dusk">شفق</string>
+    <string name="editor_look_frost">صقيع</string>
+    <string name="editor_look_ocean">محيط</string>
+    <string name="editor_look_mint">نعناعي</string>
+    <string name="editor_look_faded">باهت</string>
+    <string name="editor_look_matte">مطفأ</string>
+    <string name="editor_look_pastel">باستيل</string>
+    <string name="editor_look_film">فيلم</string>
+    <string name="editor_look_vintage">عتيق</string>
+    <string name="editor_look_dramatic">درامي</string>
+    <string name="editor_look_moody">قاتم</string>
+    <string name="editor_look_bold">جريء</string>
+    <string name="editor_look_deep">عميق</string>
+    <string name="editor_look_mono">أحادي</string>
+    <string name="editor_look_mono_bold">أحادي جريء</string>
+    <string name="editor_look_mono_soft">أحادي ناعم</string>
+    <string name="editor_look_mono_film">أحادي فيلم</string>
+    <string name="editor_look_mono_dark">أحادي داكن</string>
+    <string name="editor_look_family_warm">دافئ</string>
+    <string name="editor_look_family_cool">بارد</string>
+    <string name="editor_look_family_faded">باهت</string>
+    <string name="editor_look_family_dramatic">درامي</string>
+    <string name="editor_look_family_mono">أحادي</string>
+    <string name="editor_look_more">المزيد</string>
+    <plurals name="editor_look_columns">
+        <item quantity="zero">%1$s عمود</item>
+        <item quantity="one">عمود واحد</item>
+        <item quantity="two">عمودان</item>
+        <item quantity="few">%1$s أعمدة</item>
+        <item quantity="many">%1$s عمودًا</item>
+        <item quantity="other">%1$s عمود</item>
+    </plurals>
+</resources>

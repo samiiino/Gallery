@@ -1,0 +1,286 @@
+# MJ Gallery production command surface.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+root := justfile_directory()
+gradlew := root + "/gradlew"
+
+# Lifecycle tasks whose resolved inputs cover the Stage 0 workstation and connected gates.
+dependency_input_tasks := ":app:assembleDebug :app:assembleDebugAndroidTest :app:assembleBenchmark :app:assembleDev :app:assembleRelease :benchmark:assembleBenchmark :preferences:assembleDebugAndroidTest :diagnostics:assembleDebugAndroidTest :library:assembleDebugAndroidTest :media:assembleDebugAndroidTest :feature:browse:assembleDebugAndroidTest :feature:settings:assembleDebugAndroidTest :app:testDebugUnitTest :domain:testDebugUnitTest :preferences:testDebugUnitTest :diagnostics:testDebugUnitTest :library:testDebugUnitTest :media:testDebugUnitTest :design:testDebugUnitTest :feature:browse:testDebugUnitTest :feature:viewer:testDebugUnitTest :feature:memories:testDebugUnitTest :feature:editor:testDebugUnitTest :feature:settings:testDebugUnitTest :app:lintDebug :domain:lintDebug :preferences:lintDebug :diagnostics:lintDebug :library:lintDebug :media:lintDebug :design:lintDebug :feature:browse:lintDebug :feature:viewer:lintDebug :feature:memories:lintDebug :feature:editor:lintDebug :feature:settings:lintDebug"
+
+default:
+    @just --list
+
+# Verify Java, Android SDK/NDK/CMake, Python, and the production wrapper.
+environment:
+    @bash "{{ root }}/../harness/scripts/check-android-environment.sh"
+
+# Owner only, inside the reviewed build box: record its Java, Python and Android SDK files as the reviewed toolchain, then verify.
+record-toolchain:
+    @env PATH=/usr/bin:/bin /usr/bin/python3.11 -I "{{ root }}/scripts/update-toolchain-manifest.py" --update
+    @bash "{{ root }}/../harness/scripts/check-android-environment.sh"
+
+# Resolve and configure the production root build.
+setup: environment
+    @"{{ gradlew }}" -p "{{ root }}" help --stacktrace
+    @python3 "{{ root }}/scripts/check-supply-chain-policy.py" --bootstrap
+
+# Build debug [scope], dev (the release build as its own app, MJ Gallery (Dev)), or the complete unsigned universal release app; release all also builds one APK per ABI and the Play bundle. Mode is required.
+[positional-arguments]
+build mode *args:
+    @bash "{{ root }}/../harness/scripts/run-gradle-command.sh" build "$@"
+
+# Size-check, build, lint, and JVM-test debug [scope]. Release checks are unavailable.
+[positional-arguments]
+check mode *args:
+    @bash "{{ root }}/../harness/scripts/run-gradle-command.sh" check "$@"
+
+# Run debug Android lint: [debug] [scope].
+[positional-arguments]
+lint *args:
+    @bash "{{ root }}/../harness/scripts/run-gradle-command.sh" lint "$@"
+
+# Run debug JVM tests: [debug] [scope] [class-or-method-filter].
+[positional-arguments]
+test *args:
+    @bash "{{ root }}/../harness/scripts/run-gradle-command.sh" test "$@"
+
+# Check authored application Kotlin sources against the 600-line maximum: [scope].
+[positional-arguments]
+size-check *args:
+    @python3 "{{ root }}/scripts/check-kotlin-size.py" "$@"
+
+# Exercise the standalone Kotlin source-size checker.
+size-check-test:
+    @python3 "{{ root }}/scripts/test-kotlin-size.py"
+
+# Exercise the release scripts: version tag, store notes, staging, bundle order, signing checks and the Play steps.
+release-scripts-test:
+    @python3 "{{ root }}/scripts/test-release-scripts.py"
+    @python3 "{{ root }}/scripts/test-play-release.py"
+
+# Debug instrumentation: <serial> <scope> [exact-class-or-Class#method].
+[positional-arguments]
+test-device *args:
+    @python3 "{{ root }}/../harness/scripts/run-device-test.py" "$@"
+
+# Retained workstation leg of stage-zero; not the development check command.
+_stage-zero-workstation: environment
+    @"{{ gradlew }}" -p "{{ root }}" lintDebug testDebugUnitTest assembleDebug assembleBenchmark assembleRelease releaseSupplyChainEvidence supplyChainPolicyMutationTests --stacktrace
+    @python3 "{{ root }}/scripts/test-timeline-performance-verifier.py"
+
+# Remove generated output from the production graph.
+clean: environment
+    @"{{ gradlew }}" -p "{{ root }}" clean --stacktrace
+
+# Connected bootstrap: exercise the exact Stage 0 lifecycle inputs and write their locks.
+locks-write: environment
+    @"{{ gradlew }}" -p "{{ root }}" {{ dependency_input_tasks }} --write-locks --stacktrace
+
+# Connected bootstrap: write locks and SHA-256 metadata for the same reviewed inputs.
+verification-write: environment
+    @python3 "{{ root }}/scripts/reset-verification-metadata.py"
+    @"{{ gradlew }}" -p "{{ root }}" {{ dependency_input_tasks }} --write-locks --write-verification-metadata sha256 --stacktrace
+
+# Development-only writer: require the basic build environment, then strictly verify the generated graph.
+verification-write-dev:
+    @bash "{{ root }}/../harness/scripts/check-android-environment.sh" build
+    @/usr/bin/python3.11 "{{ root }}/scripts/reset-verification-metadata.py"
+    @"{{ gradlew }}" -p "{{ root }}" {{ dependency_input_tasks }} --write-locks --write-verification-metadata sha256 --stacktrace
+    @"{{ gradlew }}" -p "{{ root }}" {{ dependency_input_tasks }} --dependency-verification strict --stacktrace
+
+# Exercise the same locked inputs under strict reviewed verification.
+verification-check: environment
+    @"{{ gradlew }}" -p "{{ root }}" {{ dependency_input_tasks }} --dependency-verification strict --stacktrace
+
+# Prove two fresh byte-identical release builds from one bound source manifest and discard their protected handoff.
+# Git worktrees default to exact RELEASE_SOURCE_REVISION/RELEASE_SOURCE_TREE; an explicitly reviewed in-progress tree also requires REVIEWED_WORKTREE_SOURCE=1 plus REVIEWED_SOURCE_IDENTITY/REVIEWED_SOURCE_MANIFEST_SHA256.
+release-offline: environment
+    @handoff_root=$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-release-proof.XXXXXXXX"); handoff="$handoff_root/handoff"; trap 'status=$?; chmod -R u+rwX "$handoff_root" 2>/dev/null || status=70; rm -rf -- "$handoff_root" 2>/dev/null || status=70; [[ ! -e "$handoff_root" ]] || status=70; exit $status' EXIT; /usr/bin/python3.11 "{{ root }}/scripts/verify-isolated-release.py" --handoff "$handoff"
+
+# Run all connected checks using a protected handoff from the two-build isolated proof.
+connected-check serial: environment
+    #!/usr/bin/env bash
+    set -euo pipefail
+    manifest="${REVIEWED_SOURCE_MANIFEST_SHA256:?REVIEWED_SOURCE_MANIFEST_SHA256 is required}"
+    [[ "$manifest" =~ ^[A-Fa-f0-9]{64}$ ]] || { printf 'REVIEWED_SOURCE_MANIFEST_SHA256 must be exactly 64 hexadecimal characters\n' >&2; exit 64; }
+    safe_serial=$(printf '%s' "{{ serial }}" | tr -c 'A-Za-z0-9._-' '_')
+    evidence_dir="{{ root }}/src/app/build/reports/stage-zero"
+    evidence="$evidence_dir/connected-${manifest,,}-$safe_serial.log"
+    mkdir -p -- "$evidence_dir"
+    handoff_root=$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-stage-zero.XXXXXXXX")
+    handoff="$handoff_root/handoff"
+    cleanup() {
+        status=$?
+        chmod -R u+rwX "$handoff_root" 2>/dev/null || status=70
+        rm -rf -- "$handoff_root" 2>/dev/null || status=70
+        [[ ! -e "$handoff_root" ]] || status=70
+        exit "$status"
+    }
+    trap cleanup EXIT
+    set +e
+    {
+        printf 'Stage Zero connected source_manifest_sha256=%s serial=%s\n' "${manifest,,}" "{{ serial }}"
+        /usr/bin/python3.11 "{{ root }}/scripts/verify-isolated-release.py" --handoff "$handoff" &&
+        MJ_GALLERY_RELEASE_HANDOFF="$handoff" "{{ root }}/scripts/run-connected-stage-zero.sh" "{{ serial }}" &&
+        [[ ! -e "$handoff" ]]
+    } 2>&1 | tee "$evidence"
+    pipeline_status=("${PIPESTATUS[@]}")
+    command_status=${pipeline_status[0]}
+    tee_status=${pipeline_status[1]}
+    set -e
+    (( command_status == 0 )) || exit "$command_status"
+    (( tee_status == 0 )) || exit "$tee_status"
+    printf 'Stage Zero connected evidence: %s\n' "$evidence"
+
+# Run the complete workstation, reproducible-release, and connected Stage Zero gate.
+stage-zero serial:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    manifest="${REVIEWED_SOURCE_MANIFEST_SHA256:?REVIEWED_SOURCE_MANIFEST_SHA256 is required}"
+    [[ "$manifest" =~ ^[A-Fa-f0-9]{64}$ ]] || { printf 'REVIEWED_SOURCE_MANIFEST_SHA256 must be exactly 64 hexadecimal characters\n' >&2; exit 64; }
+    safe_serial=$(printf '%s' "{{ serial }}" | tr -c 'A-Za-z0-9._-' '_')
+    evidence_dir="{{ root }}/src/app/build/reports/stage-zero"
+    evidence="$evidence_dir/stage-zero-${manifest,,}-$safe_serial.log"
+    mkdir -p -- "$evidence_dir"
+    set +e
+    {
+        printf 'Stage Zero source_manifest_sha256=%s serial=%s\n' "${manifest,,}" "{{ serial }}"
+        just --justfile "{{ root }}/justfile" _stage-zero-workstation &&
+        just --justfile "{{ root }}/justfile" connected-check "{{ serial }}"
+    } 2>&1 | tee "$evidence"
+    pipeline_status=("${PIPESTATUS[@]}")
+    gate_status=${pipeline_status[0]}
+    tee_status=${pipeline_status[1]}
+    set -e
+    (( gate_status == 0 )) || exit "$gate_status"
+    (( tee_status == 0 )) || exit "$tee_status"
+    printf 'Stage Zero evidence: %s\n' "$evidence"
+
+# Check all merged production manifests.
+manifest-policy: environment
+    @"{{ gradlew }}" -p "{{ root }}" verifyMergedManifestPolicy --stacktrace
+
+# Check release APK contents and inventory reconciliation.
+apk-policy: environment
+    @"{{ gradlew }}" -p "{{ root }}" verifyReleaseApkPolicy --stacktrace
+
+# Sign the release APKs into signed/: <keystore> [--alias NAME] [--expect-cert SHA256] [--out DIR]. Asks for the password.
+[no-cd]
+[positional-arguments]
+sign-release keystore *args:
+    @python3 "{{ root }}/scripts/sign-release.py" --keystore "$@"
+
+# Publish the draft release CI made for <tag>: [--alias NAME] [--expect-cert SHA256]. Builds the tag in a temporary worktree, checks it matches CI's APKs, signs here.
+[no-cd]
+[positional-arguments]
+publish-release tag keystore *args:
+    @python3 "{{ root }}/scripts/publish-release.py" "$1" --keystore "${@:2}"
+
+# After writing a release's store notes: copies them to the ABI APK codes F-Droid and IzzyOnDroid read; --check only checks.
+[positional-arguments]
+store-notes *args:
+    @python3 "{{ root }}/scripts/store-notes.py" "$@"
+
+# Start a release: <version>. Sets versionName, versionCode +10 and an empty en-US store notes file.
+release-bump version:
+    @python3 "{{ root }}/scripts/release.py" bump "{{ version }}"
+
+# After publish-release: <tag> [--track internal|alpha|beta|production] [--fraction 0.2] [--draft]. Uploads the signed bundle to Play.
+[no-cd]
+[positional-arguments]
+release-play tag *args:
+    @python3 "{{ root }}/scripts/release.py" play-publish "$@"
+
+# Update the Play store texts and images from fastlane/metadata: [--apply], a dry run without it.
+[no-cd]
+[positional-arguments]
+release-listing *args:
+    @python3 "{{ root }}/scripts/release.py" listing "$@"
+
+# Check the Play rollout of <tag> against vitals: [--apply] rolls out to everyone when ready, [--halt] stops it.
+[no-cd]
+[positional-arguments]
+release-rollout tag *args:
+    @python3 "{{ root }}/scripts/release.py" rollout "$@"
+
+# Show which version GitHub, F-Droid, IzzyOnDroid and Play serve: [--play] asks for the Play key passphrase.
+[no-cd]
+[positional-arguments]
+release-status *args:
+    @python3 "{{ root }}/scripts/release.py" status "$@"
+
+# Show the Play tracks, bundles, listing languages and vitals, changing nothing.
+play-probe:
+    @python3 "{{ root }}/scripts/release.py" play-probe
+
+# Encrypt a downloaded Play service account key: <json>. Deletes the plain file.
+[no-cd]
+play-key-protect key:
+    @python3 "{{ root }}/scripts/release.py" play-key-protect "{{ key }}"
+
+# After changing the release control tests: regenerate the members the release APK keeps for them.
+release-control-rules:
+    @python3 "{{ root }}/scripts/update-release-control-rules.py"
+
+# Generate deterministic CycloneDX 1.6 and dependency inventory.
+sbom: environment
+    @"{{ gradlew }}" -p "{{ root }}" generateReleaseDependencyInventory generateCycloneDxBom --stacktrace
+
+# Generate deterministic release attribution inventory and full notices.
+licenses: environment
+    @"{{ gradlew }}" -p "{{ root }}" generateReleaseLicenseInventory --stacktrace
+
+# Prove native AGP baseline profile consumption.
+profile: environment
+    @"{{ gradlew }}" -p "{{ root }}" verifyBaselineProfileConsumption --stacktrace
+
+# Record current exact catalog/runtime inputs for a human-reviewed upgrade.
+upgrade-evidence: environment
+    @"{{ gradlew }}" -p "{{ root }}" generateDependencyUpgradeEvidence --stacktrace
+
+# Run repository policy checks that do not require generated locks/checksums.
+policy-bootstrap:
+    @python3 "{{ root }}/scripts/check-supply-chain-policy.py" --bootstrap
+
+# Run controlled failing mutations for supply, manifest, APK, and connected-install identity policy.
+policy-mutations:
+    @python3 "{{ root }}/scripts/test-supply-chain-policy.py"
+    @/usr/bin/python3.11 "{{ root }}/scripts/test-connected-artifact-identity.py"
+
+# Run the deterministic deep-Timeline thumbnail performance development lane.
+timeline-perf-dev serial: environment
+    @bash "{{ root }}/scripts/run-timeline-performance.sh" "{{ serial }}"
+
+# Recover an interrupted performance run while its original controller install still owns the corpus.
+timeline-perf-clean serial:
+    @bash "{{ root }}/scripts/run-timeline-performance.sh" "{{ serial }}" cleanup
+
+# Verify one retained Timeline performance report without running a device.
+timeline-perf-verify report:
+    @python3 "{{ root }}/scripts/verify-timeline-performance.py" "{{ report }}"
+
+# Prove the Timeline performance report verifier rejects controlled failures.
+timeline-perf-parser-test:
+    @python3 "{{ root }}/scripts/test-timeline-performance-verifier.py"
+
+# Fetch, extract and verify the libwebp source input where the build reads it ({{ root }}/../source-inputs); never called by Gradle/CMake.
+libwebp-prepare:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    inputs="{{ root }}/../source-inputs"
+    "{{ root }}/scripts/fetch-libwebp-source.sh" "$inputs/libwebp-1.6.0.tar.gz"
+    [[ -d "$inputs/libwebp-1.6.0" ]] || "{{ root }}/scripts/extract-libwebp-source.sh" "$inputs/libwebp-1.6.0.tar.gz" "$inputs/libwebp-1.6.0"
+    "{{ root }}/scripts/verify-libwebp-source.sh" "$inputs/libwebp-1.6.0.tar.gz" "$inputs/libwebp-1.6.0"
+
+# Fetch the reviewed libwebp source input; never called by Gradle/CMake.
+libwebp-fetch destination:
+    @"{{ root }}/scripts/fetch-libwebp-source.sh" "{{ destination }}"
+
+# Extract the reviewed libwebp archive deterministically.
+libwebp-extract archive destination:
+    @"{{ root }}/scripts/extract-libwebp-source.sh" "{{ archive }}" "{{ destination }}"
+
+# Prove an extracted libwebp tree is byte-for-byte unmodified.
+libwebp-verify archive source_tree:
+    @"{{ root }}/scripts/verify-libwebp-source.sh" "{{ archive }}" "{{ source_tree }}"

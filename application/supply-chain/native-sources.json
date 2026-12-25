@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "name": "android-gif-drawable",
+      "version": "1.2.32",
+      "coordinate": "pl.droidsonroids.gif:android-gif-drawable:1.2.32",
+      "spdxLicenseExpression": "MIT AND BSD-3-Clause AND Apache-2.0",
+      "sourceRevision": "4684ce7067e7b741fef43574dc165d730a6cb4f2",
+      "sourceTag": "v1.2.32",
+      "sourceUrl": "https://codeload.github.com/koral--/android-gif-drawable/tar.gz/4684ce7067e7b741fef43574dc165d730a6cb4f2",
+      "sha256": "5a4151d79d7b3addcac0076d9bb5221c9ee3a171d87380193800c797295bf52c",
+      "archiveRoot": "android-gif-drawable-4684ce7067e7b741fef43574dc165d730a6cb4f2",
+      "copying": "supply-chain/license-texts/android-gif-drawable.txt",
+      "bundledSources": ["giflib", "memset.arm.S", "Skia-derived code"],
+      "patches": [],
+      "buildRecipe": "supply-chain/android-gif-drawable/BUILDING.md",
+      "updateOwner": "MJ Gallery media maintainer (Mudlej)",
+      "android": {
+        "ndk": "29.0.14206865",
+        "cmake": "4.1.2",
+        "cStandard": "11",
+        "stl": "none",
+        "minSdk": 21,
+        "abis": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
+        "maxPageSize": 16384
+      },
+      "artifactSha256": "369f7bed0e364ed2cc1bf6be8e2000c15b1e7a4fd2344a2812e8afbd47602dd6",
+      "nativeLibraries": {
+        "lib/arm64-v8a/libpl_droidsonroids_gif.so": "00c6391d5223c7619ff6ca5fd2ff04688e507f5f7c4ec3f5ebab397d50e15d0b",
+        "lib/armeabi-v7a/libpl_droidsonroids_gif.so": "e852d08e06c9f0243c3a15b23db59144a8a356a758442e4488adb614bb59cdcd",
+        "lib/x86/libpl_droidsonroids_gif.so": "3fc28599963e3a44946abf41e8357f96674c0e29b8df2a11d4d3ac413022ce36",
+        "lib/x86_64/libpl_droidsonroids_gif.so": "72f5e6554fd04e36960a81b02d1980c23d58516200a65ebeef51059d19f635ef"
+      },
+      "runtimeDependency": {
+        "coordinate": "com.getkeepsafe.relinker:relinker:1.4.5",
+        "sourceTag": "1.4.5",
+        "sourceRevision": "41a5e0ce54a171b4633380404bb99dece01a6582",
+        "sourceUrl": "https://codeload.github.com/KeepSafe/ReLinker/tar.gz/41a5e0ce54a171b4633380404bb99dece01a6582",
+        "sha256": "f44f9542c63ba50df2216071c7b22c265173d1667d21f8697b1b6540491475a5",
+        "artifactSha256": "b03b4d113a9fef79400ae854c17757c2915725e6ffd1d61116eadaeb5613374a",
+        "spdxLicenseExpression": "Apache-2.0"
+      }
+    },
+    {
+      "name": "libwebp",
+      "version": "1.6.0",
+      "coordinate": "org.webmproject:libwebp:1.6.0",
+      "spdxLicenseExpression": "BSD-3-Clause",
+      "copyright": "Copyright (c) 2010, Google Inc.; libwebp contributors (AUTHORS)",
+      "sourceUrl": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz",
+      "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+      "archiveRoot": "libwebp-1.6.0",
+      "copying": "supply-chain/libwebp/COPYING",
+      "patents": "supply-chain/libwebp/PATENTS",
+      "licenseText": "supply-chain/license-texts/libwebp.txt",
+      "patchSeries": "supply-chain/libwebp/patches/series",
+      "patches": [],
+      "buildRecipe": "supply-chain/libwebp/BUILDING.md",
+      "updateOwner": "MJ Gallery media maintainer (Mudlej)",
+      "packagedFromSource": true,
+      "compiledLibraries": [
+        "sharpyuv",
+        "webp",
+        "webpdemux"
+      ],
+      "notCompiled": [
+        "libwebpmux",
+        "examples",
+        "extras",
+        "imageio"
+      ],
+      "jni": {
+        "library": "libmjwebp.so",
+        "cmake": "src/media/src/main/cpp/CMakeLists.txt",
+        "bridge": "src/media/src/main/cpp/mj_webp_jni.cpp",
+        "versionScript": "src/media/src/main/cpp/mjwebp.map",
+        "kotlin": "src/media/src/main/kotlin/com/mudlej/mjgallery/media/webp/WebpNative.kt",
+        "exports": [
+          "Java_com_mudlej_mjgallery_media_webp_WebpNative_close",
+          "Java_com_mudlej_mjgallery_media_webp_WebpNative_decode",
+          "Java_com_mudlej_mjgallery_media_webp_WebpNative_encodeLossless",
+          "Java_com_mudlej_mjgallery_media_webp_WebpNative_frames",
+          "Java_com_mudlej_mjgallery_media_webp_WebpNative_open"
+        ],
+        "needed": [
+          "libc.so",
+          "libm.so"
+        ]
+      },
+      "android": {
+        "ndk": "28.2.13676358",
+        "cmake": "3.22.1",
+        "cppStandard": "17",
+        "stl": "none",
+        "minSdk": 30,
+        "abis": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "x86",
+          "x86_64"
+        ],
+        "maxPageSize": 16384
+      },
+      "nativeLibraries": {
+        "lib/arm64-v8a/libmjwebp.so": "77b23c019c227eef93a6284a11cb47697c421cb1fb2926b9c52837ccad28a528",
+        "lib/armeabi-v7a/libmjwebp.so": "7fac349470ebd4d24bd1ce0dbeba21da7c899a02b16b7fbc5264aad7b9f9ffa3",
+        "lib/x86/libmjwebp.so": "533a1d1ef020f71c20fdc0ff0f6b9f9a2824e89dc2e419502aa62d1e156e9e65",
+        "lib/x86_64/libmjwebp.so": "e5b076da248449aca23ba01a2973635abaca1001d38f638bad6dc3ac4e3c4f7a"
+      },
+      "fdroid": {
+        "declaredSourceArtifact": true,
+        "downloadOnlyBeforeOfflineBuild": true,
+        "gradleOrCmakeNetworkAccess": false
+      }
+    }
+  ]
+}
