@@ -79,7 +79,7 @@ class SessionHistoryTest {
         assertEquals(entry(3), EditorEntryFormat.decode(EditorEntryFormat.encode(entry(3)), 10, 10))
         assertNull(EditorEntryFormat.decode(EditorEntryFormat.encode(saved), 8, 10))
         val unknownAspect = com.samiiino.gallery.media.edit.EditStateFormat.encode(saved.recipe) {
-            section(com.samiiino.gallery.media.edit.EditStateTags.EDITOR_FIRST) { string("R5_4") }
+            section(com.samiiino.gallery.media.edit.EditStateTags.EDITOR_FIRST) { string("R99_1") }
         }
         assertNull(EditorEntryFormat.decode(unknownAspect, 10, 10))
         val video = EditorEntry(EditRecipe(EditCrop(0, 0, 10, 10), video = com.samiiino.gallery.media.edit.VideoEdit(0, 1000)))

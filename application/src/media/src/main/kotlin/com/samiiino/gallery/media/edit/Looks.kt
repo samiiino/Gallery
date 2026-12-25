@@ -84,7 +84,7 @@ object Looks {
         Look("mono_soft", LookFamily.MONO, ToneColor(brightness = 15, contrast = -20, blackPoint = -30, saturation = -100)),
         Look("mono_film", LookFamily.MONO, ToneColor(contrast = 20, blackPoint = -15, saturation = -100), vignette = 30, grain = 45),
         Look("mono_dark", LookFamily.MONO, ToneColor(contrast = 30, saturation = -100, warmth = 60)),
-        Look("crisp", LookFamily.NATURAL, ToneColor(contrast = 25, highlights = -15, shadows = 15, blackPoint = 20, vibrance = 25)),
+        Look("crisp", LookFamily.NATURAL, ToneColor(contrast = 25, highlights = -15, shadows = 15, blackPoint = 20, vibrance = 30)),
         Look("airy", LookFamily.NATURAL, ToneColor(exposure = 15, contrast = -15, highlights = -20, shadows = 35, vibrance = 15)),
         Look("lush", LookFamily.NATURAL, ToneColor(contrast = 10, saturation = 20, vibrance = 40, tint = -15)),
         Look("amber", LookFamily.WARM, ToneColor(contrast = 10, blackPoint = 10, saturation = 5, warmth = 70)),

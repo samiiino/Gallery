@@ -75,7 +75,7 @@ class VideoEditSessionTest {
         assertNull(VideoEntryFormat.decode(VideoEntryFormat.encode(good), videoSource(width = 1800)))
         assertNull(VideoEntryFormat.decode(VideoEntryFormat.encode(entry(listOf(VideoRange(0, 50), VideoRange(1_000, 2_000)))), source))
         assertNull(VideoEntryFormat.decode(EditorEntryFormat.encode(EditorEntry(EditRecipe(EditCrop(0, 0, 1920, 1080)))), source))
-        val unknownAspect = EditStateFormat.encode(good.recipe) { section(EditStateTags.EDITOR_FIRST) { string("R5_4") } }
+        val unknownAspect = EditStateFormat.encode(good.recipe) { section(EditStateTags.EDITOR_FIRST) { string("R99_1") } }
         assertNull(VideoEntryFormat.decode(unknownAspect, source))
         val later = EditStateFormat.encode(good.recipe) { section(0x0F00) { long(1) }; section(EditStateTags.EDITOR_FIRST + 9) { int(1) } }
         assertEquals(good, VideoEntryFormat.decode(later, source))

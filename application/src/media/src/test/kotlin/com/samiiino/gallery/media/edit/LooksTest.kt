@@ -15,11 +15,11 @@ class LooksTest {
 
     private fun values(recipe: EditRecipe) = Looks.fields(recipe.tone, recipe.finish.vignette, recipe.finish.grain)
 
-    @Test fun `there are thirty named looks after None, in six families, five of them plain mono`() {
+    @Test fun `there are forty-six named looks after None, in six families, eight of them mono`() {
         assertEquals(Looks.NONE, Looks.all.first())
-        assertEquals(30, looks.size)
+        assertEquals(46, looks.size)
         assertEquals(Looks.all.size, Looks.all.map { it.id }.toSet().size)
-        assertEquals(5, looks.count { it.family == LookFamily.MONO })
+        assertEquals(8, looks.count { it.family == LookFamily.MONO })
         assertTrue(looks.filter { it.family == LookFamily.MONO }.all { it.tone.saturation == -100 })
         assertEquals(setOf(LookFamily.NATURAL, LookFamily.WARM, LookFamily.COOL, LookFamily.FADED, LookFamily.DRAMATIC, LookFamily.MONO),
             looks.map { it.family }.toSet())

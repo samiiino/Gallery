@@ -74,7 +74,7 @@ class ExternalEditTest {
     @Test fun `the app's own providers and other users' providers are refused`() {
         listOf("content://com.samiiino.gallery.debug.diagnostics/exports/a.zip",
             "content://com.samiiino.gallery.debug.privateshare/share/a.jpg",
-            "content://COM.MUDLEJ.MJGALLERY.DEBUG.PRIVATESHARE/share/a.jpg",
+            "content://COM.SAMIIINO.GALLERY.DEBUG.PRIVATESHARE/share/a.jpg",
             "content://0@com.samiiino.gallery.debug.privateshare/share/a.jpg",
             "content://10@media/external/images/media/42").forEach { text ->
             val source = Fake()
