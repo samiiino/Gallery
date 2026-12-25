@@ -249,11 +249,11 @@ def inspect_manifest(apk: Path) -> None:
     xml_resources = compiled_xml_resources(apk, analyzer, aapt2)
     xmltree = run_tool([str(aapt2), "dump", "xmltree", "--file", "AndroidManifest.xml", str(apk)], "aapt2 manifest inspection").stdout
     resolved_manifest = resolve_task_affinities(resolve_compiled_references(result.stdout, xml_resources), xmltree)
-    resource_path, compiled_paths = compiled_xml_resource(apk, analyzer, "mj_diagnostic_file_paths")
+    resource_path, compiled_paths = compiled_xml_resource(apk, analyzer, "gallery_diagnostic_file_paths")
     check_diagnostic_paths_xml(compiled_paths, f"compiled {resource_path} in {apk}")
-    backup_path, compiled_backup = compiled_xml_resource(apk, analyzer, "mj_backup_rules")
+    backup_path, compiled_backup = compiled_xml_resource(apk, analyzer, "gallery_backup_rules")
     check_backup_rules_xml(compiled_backup, f"compiled {backup_path} in {apk}")
-    extraction_path, compiled_extraction = compiled_xml_resource(apk, analyzer, "mj_data_extraction_rules")
+    extraction_path, compiled_extraction = compiled_xml_resource(apk, analyzer, "gallery_data_extraction_rules")
     check_data_extraction_rules_xml(compiled_extraction, f"compiled {extraction_path} in {apk}")
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".xml") as manifest:
         manifest.write(resolved_manifest)
@@ -263,7 +263,7 @@ def inspect_manifest(apk: Path) -> None:
         except ManifestPolicyError as error:
             raise ApkPolicyError(str(error)) from error
     package = run_tool([str(analyzer), "manifest", "application-id", str(apk)], "application ID inspection")
-    if package.stdout.strip() != "com.mudlej.mjgallery":
+    if package.stdout.strip() != "com.samiiino.gallery":
         raise ApkPolicyError(f"release APK application ID mismatch: {package.stdout.strip()}")
     debuggable = run_tool([str(analyzer), "manifest", "debuggable", str(apk)], "debuggable inspection")
     signature = subprocess.run(
@@ -503,7 +503,7 @@ def check_reconciliation(dependencies: Path, licenses: Path, sbom_path: Path, as
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check MJ Gallery release APK and supply-chain reconciliation")
+    parser = argparse.ArgumentParser(description="Check Gallery release APK and supply-chain reconciliation")
     parser.add_argument("apk", nargs="*", type=Path)
     parser.add_argument("--search-root", type=Path)
     parser.add_argument("--inventory", type=Path)

@@ -1,6 +1,6 @@
-# Building MJ Gallery from source
+# Building Gallery from source
 
-MJ Gallery is GPL-3.0-or-later software. The preferred source is the signed tag from `https://github.com/mudlej/mj_gallery`.
+Gallery is GPL-3.0-or-later software. The preferred source is the signed tag from `https://github.com/samiiino/Gallery`.
 
 ## Pinned environment
 
@@ -34,7 +34,7 @@ just licenses
 
 ## libwebp source input
 
-Animated WebP is decoded and trimmed by unmodified libwebp 1.6.0, which the `:media` module compiles from source with the pinned NDK and CMake into `libmjwebp.so` for the four ABIs. Before the offline build, fetch, extract and verify the declared source artifact once:
+Animated WebP is decoded and trimmed by unmodified libwebp 1.6.0, which the `:media` module compiles from source with the pinned NDK and CMake into `libgallerywebp.so` for the four ABIs. Before the offline build, fetch, extract and verify the declared source artifact once:
 
 ```sh
 just libwebp-prepare
@@ -44,4 +44,4 @@ This uses `scripts/fetch-libwebp-source.sh`, `scripts/extract-libwebp-source.sh`
 
 ## Reproducibility
 
-Use an isolated writable Gradle home seeded only with the reviewed wrapper, plugins, dependencies, SDK packages, and the verified libwebp source input. `libmjwebp.so` is compiled without debug information and with every absolute path rewritten, so its bytes do not depend on the checkout path; its per-ABI SHA-256 values are reviewed in `supply-chain/native-runtime-allowlist.txt`. Run with `--offline --no-daemon`, a fixed locale/time zone/source epoch, and the documented CPU policy. Build the unsigned universal APK in two independent clean workspaces and compare bytes. Any path, timestamp, ordering, native, license, dependency, SBOM, or APK difference blocks release and is investigated with `diffoscope`.
+Use an isolated writable Gradle home seeded only with the reviewed wrapper, plugins, dependencies, SDK packages, and the verified libwebp source input. `libgallerywebp.so` is compiled without debug information and with every absolute path rewritten, so its bytes do not depend on the checkout path; its per-ABI SHA-256 values are reviewed in `supply-chain/native-runtime-allowlist.txt`. Run with `--offline --no-daemon`, a fixed locale/time zone/source epoch, and the documented CPU policy. Build the unsigned universal APK in two independent clean workspaces and compare bytes. Any path, timestamp, ordering, native, license, dependency, SBOM, or APK difference blocks release and is investigated with `diffoscope`.

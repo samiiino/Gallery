@@ -19,9 +19,9 @@ import zip_entries
 from release_build import (ABIS, REPOSITORY_ROOT, Version, abi_apk, build_tools_directory, bundle, signed_apk_name,
                            signed_bundle_name, signed_sums_name, universal_apk)
 
-PASSWORD_VARIABLE = "MJ_GALLERY_KEYSTORE_PASSWORD"
+PASSWORD_VARIABLE = "GALLERY_GALLERY_KEYSTORE_PASSWORD"
 DEFAULT_OUT_DIRECTORY = REPOSITORY_ROOT / "signed"
-PACKAGE_NAME = "com.mudlej.mjgallery"
+PACKAGE_NAME = "com.samiiino.gallery"
 SIGNING_BLOCK_MAGIC = b"APK Sig Block 42"
 
 
@@ -51,7 +51,7 @@ def parser() -> argparse.ArgumentParser:
                     "signed APK is verified for its certificate, version and 16 KiB alignment, and must be the "
                     "unsigned APK plus its signature only, so F-Droid can copy the signature onto its own build. "
                     "The ABI APKs and the bundle must carry the universal APK's exact code. Writes "
-                    "MJ-Gallery-v<version>-<variant>.apk, one SHA-256 list of the APKs, and MJ-Gallery-v<version>.aab "
+                    "Gallery-v<version>-<variant>.apk, one SHA-256 list of the APKs, and Gallery-v<version>.aab "
                     "for Play. The keystore password is asked for once and never stored. Signed files of an "
                     "existing version are never replaced.",
         epilog="Exit status: 0 signed and verified, 1 signing or verification problem, 2 usage.",

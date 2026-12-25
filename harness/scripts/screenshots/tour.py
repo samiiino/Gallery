@@ -247,7 +247,7 @@ def grant_access(device):
 
 
 def parse():
-    parser = argparse.ArgumentParser(description="Takes the MJ Gallery screenshots on one emulator.")
+    parser = argparse.ArgumentParser(description="Takes the Gallery screenshots on one emulator.")
     parser.add_argument("--serial", help="adb serial of the emulator")
     parser.add_argument("--library", type=Path, help="folder of your own photos and videos to show in the app")
     parser.add_argument("--photo", help="file name of the photo for the viewer and editor scenes")

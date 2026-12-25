@@ -40,7 +40,7 @@ def require_rejected(label: str, result: tuple[bool, str]) -> None:
 
 def main() -> None:
     release = load_release_verifier()
-    with tempfile.TemporaryDirectory(prefix="mj-release-network-test-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="gallery-release-network-test-") as temporary:
         root = Path(temporary)
         guard = root / "network-guard.py"
         guard.write_text(release.NETWORK_GUARD_PYTHON, encoding="utf-8")

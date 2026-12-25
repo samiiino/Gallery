@@ -2,9 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <activity
-            android:name="com.mudlej.mjgallery.releasecontrol.ReleaseShareReceiverActivity"
+            android:name="com.samiiino.gallery.releasecontrol.ReleaseShareReceiverActivity"
             android:exported="true"
-            android:label="MJ Gallery Stage Zero Share Control"
+            android:label="Gallery Stage Zero Share Control"
             android:theme="@android:style/Theme.Material.Light.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

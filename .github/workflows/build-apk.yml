@@ -1,0 +1,92 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Java 17 and Android SDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" > /dev/null
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('application/gradle/wrapper/gradle-wrapper.properties', 'application/gradle/libs.versions.toml') }}
+          restore-keys: gradle-
+      - name: Fetch and verify the libwebp source
+        run: |
+          mkdir -p source-inputs
+          application/scripts/fetch-libwebp-source.sh source-inputs/libwebp-1.6.0.tar.gz
+          application/scripts/extract-libwebp-source.sh source-inputs/libwebp-1.6.0.tar.gz source-inputs/libwebp-1.6.0
+          application/scripts/verify-libwebp-source.sh source-inputs/libwebp-1.6.0.tar.gz source-inputs/libwebp-1.6.0
+      - name: Build the release APKs
+        run: application/gradlew -p application :app:assembleRelease -PgalleryAbiApks --stacktrace
+      - name: Sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/signing.keystore"
+          trap 'rm -f "$key"' EXIT
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf %s "$KEYSTORE_BASE64" | base64 -d > "$key"
+          else
+            echo "::warning::No signing secrets set, so this APK has a one-off key and cannot update an older install. See README."
+            export KEYSTORE_PASSWORD=temporary-build-key
+            "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$key" -storepass "$KEYSTORE_PASSWORD" -alias gallery \
+              -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Gallery"
+          fi
+          mkdir -p dist
+          for apk in application/src/app/build/outputs/apk/release/*-unsigned.apk; do
+            name=$(basename "$apk" -unsigned.apk)
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks "$key" --ks-pass env:KEYSTORE_PASSWORD \
+              --out "dist/${name/#app/Gallery}.apk" "$apk"
+          done
+          rm -f dist/*.idsig
+          ls -l dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gallery-apks
+          path: dist/*.apk
+          if-no-files-found: error
+      - name: Attach to the GitHub release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.apk --title "Gallery $GITHUB_REF_NAME" --generate-notes
+
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Java 17 and Android SDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
+      - name: Unit tests
+        run: |
+          application/gradlew -p application --continue \
+            :domain:testDebugUnitTest :preferences:testDebugUnitTest :media:testDebugUnitTest \
+            :feature:settings:testDebugUnitTest :feature:editor:testDebugUnitTest :app:testDebugUnitTest

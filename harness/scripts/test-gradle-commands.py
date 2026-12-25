@@ -176,7 +176,7 @@ os.execv(sys.executable, [sys.executable, str(implementation), *sys.argv[1:]])
         if "--stacktrace" in arguments:
             arguments.remove("--stacktrace")
         if "--tests" in expected:
-            required_task = "-PmjFilteredTestTask=" + expected[0]
+            required_task = "-PgalleryFilteredTestTask=" + expected[0]
             self.assertIn(required_task, arguments)
             arguments.remove(required_task)
         self.assertEqual(expected, arguments)
@@ -218,9 +218,9 @@ os.execv(sys.executable, [sys.executable, str(implementation), *sys.argv[1:]])
                 self.assertEqual(0, result.returncode, result.stdout + result.stderr)
                 gradle = [event["argv"] for event in events if event["program"] == "gradle"]
                 self.assertEqual(2, len(gradle))
-                self.assertIn("-PmjAbiApks", gradle[0])
+                self.assertIn("-PgalleryAbiApks", gradle[0])
                 self.assertEqual([":app:assembleRelease"], [argument for argument in gradle[0] if argument.startswith(":")])
-                self.assertNotIn("-PmjAbiApks", gradle[1])
+                self.assertNotIn("-PgalleryAbiApks", gradle[1])
                 self.assertEqual([":app:assembleRelease", ":app:bundleRelease"],
                                  [argument for argument in gradle[1] if argument.startswith(":")])
                 self.assertEqual(["app-arm64-v8a-release-unsigned.apk", "app-armeabi-v7a-release-unsigned.apk",

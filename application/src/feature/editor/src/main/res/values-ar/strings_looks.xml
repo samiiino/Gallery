@@ -47,4 +47,21 @@
         <item quantity="many">%1$s عمودًا</item>
         <item quantity="other">%1$s عمود</item>
     </plurals>
+    <string name="editor_look_crisp">واضح</string>
+    <string name="editor_look_airy">منعش</string>
+    <string name="editor_look_lush">نضر</string>
+    <string name="editor_look_amber">كهرماني</string>
+    <string name="editor_look_peach">خوخي</string>
+    <string name="editor_look_rose">وردي</string>
+    <string name="editor_look_arctic">قطبي</string>
+    <string name="editor_look_teal">فيروزي</string>
+    <string name="editor_look_lavender">خزامي</string>
+    <string name="editor_look_retro">ريترو</string>
+    <string name="editor_look_washed">باهت</string>
+    <string name="editor_look_cinema">سينمائي</string>
+    <string name="editor_look_punch">قوي</string>
+    <string name="editor_look_noir">نوار</string>
+    <string name="editor_look_silver">فضي</string>
+    <string name="editor_look_sepia_soft">سيبيا</string>
+    <string name="editor_auto_enhance">تحسين تلقائي</string>
 </resources>

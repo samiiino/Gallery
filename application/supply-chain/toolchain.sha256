@@ -1,4 +1,4 @@
-mj-gallery-toolchain-sha256-v1
+gallery-toolchain-sha256-v1
 root	android-build-tools	/opt/android-sdk/build-tools/36.0.0
 root	android-cmake	/opt/android-sdk/cmake/3.22.1
 root	android-cmdline-tools	/opt/android-sdk/cmdline-tools/latest

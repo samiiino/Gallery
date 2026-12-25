@@ -55,7 +55,7 @@ NEWEST = {
     "license": "CC0",
     "crop": (0.04, 0.0, 0.68, 1.0),
 }
-AGENT = "MJ-Gallery-screenshots/1.0"
+AGENT = "Gallery-screenshots/1.0"
 
 
 def catalogue():

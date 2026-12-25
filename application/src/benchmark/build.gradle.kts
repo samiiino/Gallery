@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.benchmark.test"
+    namespace = "com.samiiino.gallery.benchmark.test"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "benchmark_"

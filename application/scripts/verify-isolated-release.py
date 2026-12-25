@@ -66,7 +66,7 @@ HANDOFF_FILES = (
     "release-control.lockfile",
     "release-dependencies.tsv",
     "release-licenses.tsv",
-    "mj-gallery.cdx.json",
+    "gallery.cdx.json",
     "release-native.tsv",
 )
 HANDOFF_HASH_MANIFEST = "SHA256SUMS"
@@ -79,7 +79,7 @@ class ReleaseProofError(RuntimeError):
 class Evidence:
     def __init__(self, path: Path) -> None:
         self.path = path
-        self.facts: list[str] = ["evidence_schema=mj-gallery-isolated-release-v2"]
+        self.facts: list[str] = ["evidence_schema=gallery-isolated-release-v2"]
         self.log: deque[str] = deque()
         self.log_bytes = 0
 
@@ -96,7 +96,7 @@ class Evidence:
 
     def write(self, status: str, error: str | None) -> None:
         lines = [
-            "MJ Gallery isolated release evidence",
+            "Gallery isolated release evidence",
             f"status={status}",
             *self.facts,
         ]
@@ -303,7 +303,7 @@ def source_manifest_from_entries(entries: Iterable[SourceEntry]) -> SourceManife
     if len({entry.path for entry in ordered}) != len(ordered):
         fail("source manifest contains a duplicate path")
     digest = hashlib.sha256()
-    digest.update(b"mj-gallery-source-manifest-v1\0")
+    digest.update(b"gallery-source-manifest-v1\0")
     for entry in ordered:
         path_bytes = os.fsencode(entry.path)
         kind_bytes = entry.kind.encode("ascii")
@@ -484,7 +484,7 @@ def evidence_binding(
 ) -> str:
     digest = hashlib.sha256()
     for value in (
-        "mj-gallery-source-evidence-v1",
+        "gallery-source-evidence-v1",
         identity_kind,
         identity,
         tree,
@@ -561,7 +561,7 @@ def verify_source_identity(root: Path, source_epoch: int, evidence: Evidence) ->
         evidence.fact("source_signature_verified", "false")
         evidence.fact("source_epoch_kind", "externally-supplied-deterministic-epoch")
         evidence.fact("source_reviewed_worktree_override", "true" if reviewed_worktree == "1" else "false")
-    evidence.fact("source_tree_manifest_schema", "mj-gallery-source-manifest-v1")
+    evidence.fact("source_tree_manifest_schema", "gallery-source-manifest-v1")
     evidence.fact("source_tree_manifest_entries", len(observed.entries))
     evidence.fact("source_tree_manifest_sha256", observed.sha256)
     evidence.fact(
@@ -976,7 +976,7 @@ def activate_isolated_loopback():
         fail("could not activate isolated loopback: %s" % error)
 
 def prove_netns():
-    expected = os.environ.get("MJ_PARENT_NET_NAMESPACE")
+    expected = os.environ.get("GALLERY_PARENT_NET_NAMESPACE")
     current = os.readlink("/proc/self/ns/net")
     if not expected or current == expected:
         fail("process did not enter a distinct network namespace")
@@ -1075,7 +1075,7 @@ def select_boundary(
     evidence: Evidence,
 ) -> Boundary:
     parent_net_namespace = os.readlink("/proc/self/ns/net") if Path("/proc/self/ns/net").exists() else ""
-    environment["MJ_PARENT_NET_NAMESPACE"] = parent_net_namespace
+    environment["GALLERY_PARENT_NET_NAMESPACE"] = parent_net_namespace
 
     bwrap: str | None = None
     if bwrap and parent_net_namespace:
@@ -1217,7 +1217,7 @@ def inventory_hashes(
     expected = (
         "release-dependencies.tsv",
         "release-licenses.tsv",
-        "mj-gallery.cdx.json",
+        "gallery.cdx.json",
         "release-native.tsv",
     )
     for name in expected:
@@ -1417,8 +1417,8 @@ def build_release_once(
         "generateReleaseLicenseInventory",
         "generateCycloneDxBom",
         "generateReleaseNativeInventory",
-        "-PmjTestBuildType=release",
-        f"-PmjReleaseControlLockFile={release_lock}",
+        "-PgalleryTestBuildType=release",
+        f"-PgalleryReleaseControlLockFile={release_lock}",
         "--offline",
         "--no-daemon",
         "--no-configuration-cache",
@@ -1455,7 +1455,7 @@ def build_release_once(
         "--license-inventory",
         str(report_directory / "release-licenses.tsv"),
         "--sbom",
-        str(report_directory / "mj-gallery.cdx.json"),
+        str(report_directory / "gallery.cdx.json"),
     ]
     run_streamed(boundary, policy_command, checkout, evidence, f"build {build_number} APK and inventory policy")
     reconcile_native_inventories(native_inventory, observed_native_inventory, native_inventory_sha256)
@@ -1467,7 +1467,7 @@ def build_release_once(
         "release-control.lockfile": release_lock,
         "release-dependencies.tsv": report_directory / "release-dependencies.tsv",
         "release-licenses.tsv": report_directory / "release-licenses.tsv",
-        "mj-gallery.cdx.json": report_directory / "mj-gallery.cdx.json",
+        "gallery.cdx.json": report_directory / "gallery.cdx.json",
         "release-native.tsv": native_inventory,
     }
     hashes: dict[str, str] = {}
@@ -1511,7 +1511,7 @@ def main() -> int:
         return 0
 
     report_handle, report_name = tempfile.mkstemp(
-        prefix="mj-gallery-isolated-release-evidence-",
+        prefix="gallery-isolated-release-evidence-",
         suffix=".txt",
         dir="/tmp",
     )
@@ -1549,7 +1549,7 @@ def main() -> int:
         evidence.fact("release_handoff", handoff)
         evidence.fact("independent_build_count", 2)
 
-        with tempfile.TemporaryDirectory(prefix="mj-gallery-reproducible-release-", dir="/tmp") as proof_name:
+        with tempfile.TemporaryDirectory(prefix="gallery-reproducible-release-", dir="/tmp") as proof_name:
             workspace_path = Path(proof_name)
             staged = workspace_path / "protected-first-build"
             staged.mkdir(mode=0o700)

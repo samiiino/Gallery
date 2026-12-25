@@ -1,0 +1,223 @@
+package com.samiiino.gallery.feature.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.UnfoldMore
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.samiiino.gallery.design.GalleryConnectedChoice
+import com.samiiino.gallery.design.GalleryGroupPosition
+import com.samiiino.gallery.design.GalleryGroupRowGap
+import com.samiiino.gallery.design.GalleryShape
+import com.samiiino.gallery.design.GallerySizes
+import com.samiiino.gallery.design.GallerySpacing
+import com.samiiino.gallery.design.asShape
+import com.samiiino.gallery.design.galleryGroupPosition
+import com.samiiino.gallery.design.shape
+
+@Composable
+internal fun <T> DialogChoiceSection(
+    title: String,
+    choices: List<T>,
+    selected: T,
+    enabled: Boolean,
+    itemKey: (T) -> Any,
+    label: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+    position: GalleryGroupPosition,
+    modifier: Modifier = Modifier,
+) {
+    var pickerVisible by rememberSaveable { mutableStateOf(false) }
+    SettingsRow(
+        position = position,
+        modifier = modifier,
+        interaction = Modifier.clickable(enabled = enabled, role = Role.Button) { pickerVisible = true },
+        trailing = {
+            Icon(
+                imageVector = Icons.Rounded.UnfoldMore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        },
+    ) {
+        SettingsRowTitle(title)
+        Text(
+            text = label(selected),
+            style = MaterialTheme.typography.bodyMediumEmphasized,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
+    if (pickerVisible) {
+        AlertDialog(
+            onDismissRequest = { pickerVisible = false },
+            title = { Text(title, style = MaterialTheme.typography.headlineSmallEmphasized) },
+            text = {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 360.dp)
+                        .selectableGroup(),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    itemsIndexed(choices, key = { _, choice -> itemKey(choice) }) { index, choice ->
+                        DialogChoiceRow(
+                            label = label(choice),
+                            selected = choice == selected,
+                            enabled = enabled,
+                            position = galleryGroupPosition(index, choices.size),
+                            onClick = {
+                                pickerVisible = false
+                                if (choice != selected) onSelect(choice)
+                            },
+                        )
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { pickerVisible = false }, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(R.string.settings_cancel))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun DialogChoiceRow(
+    label: String,
+    selected: Boolean,
+    enabled: Boolean,
+    position: GalleryGroupPosition,
+    onClick: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(CircleShape)
+            .background(if (selected) scheme.secondaryContainer else Color.Transparent)
+            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = GallerySizes.preferredTouchTarget)
+            .padding(start = 20.dp, end = 16.dp, top = GallerySpacing.xs, bottom = GallerySpacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(GallerySpacing.sm),
+    ) {
+        Text(
+            text = label,
+            style = if (selected) MaterialTheme.typography.bodyLargeEmphasized else MaterialTheme.typography.bodyLarge,
+            color = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        if (selected) Icon(
+            imageVector = Icons.Rounded.Check,
+            contentDescription = null,
+            tint = scheme.onSecondaryContainer,
+            modifier = Modifier.size(22.dp),
+        )
+    }
+}
+
+@Composable
+internal fun <T> ConnectedChoiceSection(
+    title: String,
+    choices: List<T>,
+    selected: T?,
+    enabled: Boolean,
+    label: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+    position: GalleryGroupPosition,
+    summary: String? = null,
+    modifier: Modifier = Modifier,
+) {
+    SettingsPanel(modifier = modifier, position = position) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            SettingsPanelTitle(title)
+            summary?.let { SettingsRowSupporting(it) }
+        }
+        GalleryConnectedChoice(
+            labels = choices.map { label(it) },
+            selected = choices.indexOf(selected),
+            onSelect = { index -> choices[index].let { if (it != selected) onSelect(it) } },
+            enabled = enabled,
+        )
+    }
+}
+
+@Composable
+internal fun SwitchSection(
+    title: String,
+    summary: String,
+    checked: Boolean,
+    enabled: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    position: GalleryGroupPosition,
+    modifier: Modifier = Modifier,
+) {
+    SettingsRow(
+        position = position,
+        modifier = modifier,
+        interaction = Modifier.toggleable(
+            value = checked,
+            enabled = enabled,
+            role = Role.Switch,
+            onValueChange = onCheckedChange,
+        ),
+        trailing = {
+            Switch(
+                checked = checked,
+                onCheckedChange = null,
+                enabled = enabled,
+                colors = SwitchDefaults.colors(checkedIconColor = MaterialTheme.colorScheme.primary),
+                thumbContent = if (checked) {
+                    {
+                        Icon(
+                            imageVector = Icons.Rounded.Check,
+                            contentDescription = null,
+                            modifier = Modifier.size(SwitchDefaults.IconSize),
+                        )
+                    }
+                } else {
+                    null
+                },
+            )
+        },
+    ) {
+        SettingsRowTitle(title)
+        SettingsRowSupporting(summary)
+    }
+}

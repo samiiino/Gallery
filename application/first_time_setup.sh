@@ -3,8 +3,8 @@ set -euo pipefail
 
 JUST_VERSION="1.58.0"
 ROOT_DIR="$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-BIN_DIR="${MJ_GALLERY_BIN_DIR:-${HOME:-}/.local/bin}"
-SKIP_SHELL_PERSISTENCE="${MJ_GALLERY_SKIP_SHELL_PERSISTENCE:-0}"
+BIN_DIR="${GALLERY_GALLERY_BIN_DIR:-${HOME:-}/.local/bin}"
+SKIP_SHELL_PERSISTENCE="${GALLERY_GALLERY_SKIP_SHELL_PERSISTENCE:-0}"
 PERSIST_BIN="false"
 
 fail() {
@@ -35,7 +35,7 @@ ensure_writable_directory() {
   local directory="$1"
   local probe
   mkdir -p "$directory" || fail "Cannot create $directory."
-  probe="$directory/.mj-gallery-write-test-$$"
+  probe="$directory/.gallery-write-test-$$"
   (umask 077 && : >"$probe") || fail "$directory is not writable."
   rm -f "$probe"
 }
@@ -269,7 +269,7 @@ persist_environment() {
   fi
   persist_line "$profile" "export ANDROID_SDK_ROOT=\"$SDK_DIR\""
   persist_line "$profile" "export ANDROID_HOME=\"$SDK_DIR\""
-  info "Persisted the MJ Gallery tool environment in $profile."
+  info "Persisted the Gallery tool environment in $profile."
 }
 
 main() {
@@ -290,7 +290,7 @@ main() {
   ensure_writable_directory "$BIN_DIR"
   export PATH="$BIN_DIR:$PATH"
 
-  TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-setup.XXXXXX")" || fail "Cannot create a temporary directory."
+  TEMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/gallery-setup.XXXXXX")" || fail "Cannot create a temporary directory."
   trap 'rm -rf "$TEMP_DIR"' EXIT
 
   install_just
@@ -304,7 +304,7 @@ main() {
 
   info "Running project setup."
   (cd "$ROOT_DIR" && just setup)
-  info "MJ Gallery is ready. Use just commands from the repository root."
+  info "Gallery is ready. Use just commands from the repository root."
 }
 
 main "$@"

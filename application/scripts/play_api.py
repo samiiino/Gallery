@@ -212,7 +212,7 @@ class Edit:
 
 
 def release_name(name: str, code: int) -> str:
-    return f"MJ Gallery v{name} ({code})"
+    return f"Gallery v{name} ({code})"
 
 
 def release_body(name: str, codes: list[int], notes: dict[str, str], fraction: float | None,

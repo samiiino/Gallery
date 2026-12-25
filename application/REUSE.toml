@@ -1,7 +1,7 @@
 version = 1
-SPDX-PackageName = "MJ Gallery"
+SPDX-PackageName = "Gallery"
 SPDX-PackageSupplier = "Person: Mudlej"
-SPDX-PackageDownloadLocation = "https://github.com/mudlej/mj_gallery"
+SPDX-PackageDownloadLocation = "https://github.com/mudlej/gallery"
 
 [[annotations]]
 path = ["**"]

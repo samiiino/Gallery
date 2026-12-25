@@ -82,7 +82,7 @@ def sha256(path: Path) -> str:
 
 
 def rollout_record(version: Version) -> Path:
-    return SIGNED / f"MJ-Gallery-v{version.name}-rollout.json"
+    return SIGNED / f"Gallery-v{version.name}-rollout.json"
 
 
 def record_rollout_start(version: Version, fraction: float, now: datetime | None = None) -> Path:

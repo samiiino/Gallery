@@ -1,0 +1,6 @@
+{
+  global:
+    Java_com_samiiino_gallery_media_webp_WebpNative_*;
+  local:
+    *;
+};

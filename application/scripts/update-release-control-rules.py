@@ -16,14 +16,14 @@ RULES = ROOT / "src/app/release-control-rules.pro"
 
 def main() -> int:
     subprocess.run(["bash", str(ROOT.parent / "harness/scripts/check-android-environment.sh"), "build"], check=True)
-    workspace = Path(tempfile.mkdtemp(prefix="mj-release-control-rules-"))
+    workspace = Path(tempfile.mkdtemp(prefix="gallery-release-control-rules-"))
     try:
         lock = workspace / "release-control.lockfile"
         subprocess.run([sys.executable, str(ROOT / "scripts/generate-release-control-lock.py"), str(lock)], check=True)
         before = RULES.read_bytes() if RULES.is_file() else b""
         subprocess.run([
             str(ROOT / "gradlew"), "-p", str(ROOT), ":app:checkReleaseControlRules",
-            "-PmjTestBuildType=release", f"-PmjReleaseControlLockFile={lock}", "-PmjUpdateReleaseControlRules",
+            "-PgalleryTestBuildType=release", f"-PgalleryReleaseControlLockFile={lock}", "-PgalleryUpdateReleaseControlRules",
             "--no-configuration-cache", "--dependency-verification", "strict", "--stacktrace",
         ], check=True, stdin=subprocess.DEVNULL)
         changed = RULES.read_bytes() != before

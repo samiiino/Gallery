@@ -2,10 +2,10 @@ import shlex
 import time
 
 STORAGE = "/sdcard"
-ASIDE = f"{STORAGE}/.mj-screenshots-aside"
+ASIDE = f"{STORAGE}/.gallery-screenshots-aside"
 MOVED = f"{ASIDE}/.moved"
 MARKER = f"{ASIDE}/.library"
-KEEP = {"Android", ".mj-screenshots-aside"}
+KEEP = {"Android", ".gallery-screenshots-aside"}
 MEDIA = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".avif", ".dng",
          ".mp4", ".webm", ".3gp", ".mkv", ".mov"}
 

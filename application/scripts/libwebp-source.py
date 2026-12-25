@@ -100,7 +100,7 @@ def tree_entries(root: Path) -> dict[str, tuple[str, int, str]]:
 def verify(archive_path: Path, source_tree: Path) -> None:
     if not source_tree.is_dir():
         raise SystemExit(f"missing extracted libwebp source tree: {source_tree}")
-    with tempfile.TemporaryDirectory(prefix="mj-libwebp-verify-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="gallery-libwebp-verify-") as temporary:
         pristine = Path(temporary) / ROOT
         extract(archive_path, pristine)
         actual = tree_entries(source_tree)

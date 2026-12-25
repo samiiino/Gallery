@@ -113,7 +113,7 @@
     <string name="settings_export_create_failed">The report could not be created. Diagnostic ID: %1$s</string>
     <string name="settings_export_validation_failed">The report is no longer available to share. Diagnostic ID: %1$s</string>
     <string name="settings_validating_export">Checking the report</string>
-    <string name="settings_export_handed_off">The report was passed to the share menu. MJ Gallery can’t tell whether anyone received it.</string>
+    <string name="settings_export_handed_off">The report was passed to the share menu. Gallery can’t tell whether anyone received it.</string>
     <string name="settings_export_launch_no_handler">The share menu isn’t available. Try again, or cancel to delete the report.</string>
     <string name="settings_export_launch_rejected">Android blocked the share menu. Try again, or cancel to delete the report.</string>
     <string name="settings_done">Done</string>
@@ -130,7 +130,7 @@
     <string name="settings_clear_search">Clear search</string>
     <string name="settings_no_results">No settings found</string>
     <string name="settings_no_results_message">Try a different search.</string>
-    <string name="settings_language_summary">Choose the language used by MJ Gallery.</string>
+    <string name="settings_language_summary">Choose the language used by Gallery.</string>
     <string name="settings_appearance_summary">Theme, color palette, and animations</string>
     <string name="settings_theme_summary">Use the system, light, or dark theme.</string>
     <string name="settings_palette_summary">Choose the app color palette.</string>
@@ -171,7 +171,7 @@
     <string name="settings_about_section_developer">Developer</string>
     <string name="settings_about_privacy">Privacy</string>
     <string name="settings_about_privacy_summary">Everything stays on this device</string>
-    <string name="settings_about_privacy_text">MJ Gallery works entirely on this device. It has no Internet permission, so it cannot send your photos, videos, or anything else anywhere. There are no ads, no accounts, and no tracking.\n\nPermissions\n• Photos and videos: to show and organize your library.\n• Media management: to move, trash, and delete items without Android asking each time.\n• Media location: to show where a photo was taken and to remove the location from photos shared without metadata. For videos, location is removed only when “Remove metadata from videos” is on.\n• Biometrics: to confirm it is you with your fingerprint or face.\n\nIf something goes wrong, the app keeps a small error log on this device. The log holds no photos, file names, or locations, and it leaves the device only if you share it yourself from Troubleshooting.</string>
+    <string name="settings_about_privacy_text">Gallery works entirely on this device. It has no Internet permission, so it cannot send your photos, videos, or anything else anywhere. There are no ads, no accounts, and no tracking.\n\nPermissions\n• Photos and videos: to show and organize your library.\n• Media management: to move, trash, and delete items without Android asking each time.\n• Media location: to show where a photo was taken and to remove the location from photos shared without metadata. For videos, location is removed only when “Remove metadata from videos” is on.\n• Biometrics: to confirm it is you with your fingerprint or face.\n\nIf something goes wrong, the app keeps a small error log on this device. The log holds no photos, file names, or locations, and it leaves the device only if you share it yourself from Troubleshooting.</string>
     <string name="settings_about_license">License</string>
     <string name="settings_about_license_name">GNU General Public License v3.0</string>
     <string name="settings_about_source_code">Source code</string>
@@ -179,7 +179,7 @@
     <string name="settings_about_website">Website</string>
     <string name="settings_about_email">Email</string>
     <string name="settings_about_link_failed">No app on this device can open %1$s</string>
-    <string name="settings_diagnostics_intro">MJ Gallery keeps a small error log on this device to help fix problems. Nothing leaves the device unless you share a report yourself.</string>
+    <string name="settings_diagnostics_intro">Gallery keeps a small error log on this device to help fix problems. Nothing leaves the device unless you share a report yourself.</string>
     <string name="settings_diagnostics_details">Technical details</string>
     <string name="settings_diagnostics_details_show">Show</string>
     <string name="settings_diagnostics_details_hide">Hide</string>
@@ -193,7 +193,7 @@
     <string name="settings_section_photos">Photos and animations</string>
     <string name="settings_section_memories">Memories</string>
     <string name="settings_start_page">Start page</string>
-    <string name="settings_start_page_summary">The page MJ Gallery opens on.</string>
+    <string name="settings_start_page_summary">The page Gallery opens on.</string>
     <string name="settings_start_last_used">Last used</string>
     <string name="settings_start_timeline">Timeline</string>
     <string name="settings_start_albums">Albums</string>
@@ -275,9 +275,9 @@
     <string name="settings_grid_wide_hint">Landscape, tablets and unfolded phones</string>
     <string name="settings_grid_value">Narrow: %1$s · Wide: %2$s</string>
     <string name="settings_grid_layout">Layout</string>
-    <string name="settings_about_gallery_page">MJ Gallery website</string>
+    <string name="settings_about_gallery_page">Gallery website</string>
     <string name="settings_about_gallery_page_summary">News, updates and downloads</string>
-    <string name="settings_about_author">Who\'s behind MJ Gallery?</string>
+    <string name="settings_about_author">Who\'s behind Gallery?</string>
     <string name="settings_about_author_summary">Meet the developer and his work</string>
     <string name="settings_whats_new">What\'s new</string>
     <string name="settings_whats_new_summary">What changed in this version</string>

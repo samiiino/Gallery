@@ -6,30 +6,30 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-val debugVersionCode = providers.gradleProperty("mjDebugVersionCode")
+val debugVersionCode = providers.gradleProperty("galleryDebugVersionCode")
     .map { raw ->
         raw.toIntOrNull()?.takeIf { it > 0 }
-            ?: throw GradleException("mjDebugVersionCode must be a positive Int")
+            ?: throw GradleException("galleryDebugVersionCode must be a positive Int")
     }
     .orElse(1)
 
-val devBuild = providers.gradleProperty("mjDevBuild").orNull?.let { raw ->
+val devBuild = providers.gradleProperty("galleryDevBuild").orNull?.let { raw ->
     raw.toIntOrNull()?.takeIf { it > 0 }
-        ?: throw GradleException("mjDevBuild must be a positive Int")
+        ?: throw GradleException("galleryDevBuild must be a positive Int")
 }
 
 val releaseAbis = listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-val onlyAbi = providers.gradleProperty("mjAbi").orNull?.also { abi ->
-    require(abi in releaseAbis) { "mjAbi must be one of $releaseAbis" }
+val onlyAbi = providers.gradleProperty("galleryAbi").orNull?.also { abi ->
+    require(abi in releaseAbis) { "galleryAbi must be one of $releaseAbis" }
 }
-val abiApks = providers.gradleProperty("mjAbiApks").isPresent || onlyAbi != null
+val abiApks = providers.gradleProperty("galleryAbiApks").isPresent || onlyAbi != null
 
 android {
-    namespace = "com.mudlej.mjgallery"
-    testBuildType = providers.gradleProperty("mjTestBuildType")
+    namespace = "com.samiiino.gallery"
+    testBuildType = providers.gradleProperty("galleryTestBuildType")
         .map { value ->
             require(value == "debug" || value == "release") {
-                "mjTestBuildType must be debug or release"
+                "galleryTestBuildType must be debug or release"
             }
             value
         }
@@ -37,10 +37,10 @@ android {
         .get()
     compileSdk = 37
     buildToolsVersion = "36.0.0"
-    resourcePrefix = "mj_"
+    resourcePrefix = "gallery_"
 
     defaultConfig {
-        applicationId = "com.mudlej.mjgallery"
+        applicationId = "com.samiiino.gallery"
         minSdk = 30
         targetSdk = 36
         versionCode = 50
@@ -59,7 +59,7 @@ android {
             isEnable = abiApks
             reset()
             include(*(onlyAbi?.let(::listOf) ?: releaseAbis).toTypedArray())
-            isUniversalApk = false
+            isUniversalApk = true
         }
     }
 
@@ -83,7 +83,7 @@ android {
     }
 
     sourceSets.getByName("main").assets.srcDir(
-        rootProject.layout.buildDirectory.dir("generated/mjGalleryLicenses").get().asFile,
+        rootProject.layout.buildDirectory.dir("generated/galleryLicenses").get().asFile,
     )
 
     compileOptions {
@@ -128,17 +128,17 @@ android {
     }
 }
 
-providers.gradleProperty("mjReleaseControlLockFile").orNull?.let { configuredPath ->
-    require(providers.gradleProperty("mjTestBuildType").orNull == "release") {
-        "mjReleaseControlLockFile is only valid for release instrumentation"
+providers.gradleProperty("galleryReleaseControlLockFile").orNull?.let { configuredPath ->
+    require(providers.gradleProperty("galleryTestBuildType").orNull == "release") {
+        "galleryReleaseControlLockFile is only valid for release instrumentation"
     }
     val lockFile = file(configuredPath).canonicalFile
     require(lockFile.isFile) {
-        "mjReleaseControlLockFile must name an existing regular file"
+        "galleryReleaseControlLockFile must name an existing regular file"
     }
     val repositoryRoot = rootProject.projectDir.canonicalFile
     require(!lockFile.toPath().startsWith(repositoryRoot.toPath())) {
-        "mjReleaseControlLockFile must remain outside the repository"
+        "galleryReleaseControlLockFile must remain outside the repository"
     }
     dependencyLocking {
         this.lockFile = lockFile

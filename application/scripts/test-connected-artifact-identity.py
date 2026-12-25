@@ -15,16 +15,16 @@ HELPERS = ROOT / "scripts/connected-artifact-identity.sh"
 
 BASE_TREE = """N: android=http://schemas.android.com/apk/res/android
   E: manifest (line=2)
-    A: package=\"com.mudlej.mjgallery.debug\" (Raw: \"com.mudlej.mjgallery.debug\")
+    A: package=\"com.samiiino.gallery.debug\" (Raw: \"com.samiiino.gallery.debug\")
       E: application (line=20)
 """
 
 TEST_TREE = """N: android=http://schemas.android.com/apk/res/android
   E: manifest (line=2)
-    A: package=\"com.mudlej.mjgallery.debug.test\" (Raw: \"com.mudlej.mjgallery.debug.test\")
+    A: package=\"com.samiiino.gallery.debug.test\" (Raw: \"com.samiiino.gallery.debug.test\")
       E: instrumentation (line=10)
         A: android:name(0x01010003)=\"androidx.test.runner.AndroidJUnitRunner\" (Raw: \"androidx.test.runner.AndroidJUnitRunner\")
-        A: android:targetPackage(0x01010021)=\"com.mudlej.mjgallery.debug\" (Raw: \"com.mudlej.mjgallery.debug\")
+        A: android:targetPackage(0x01010021)=\"com.samiiino.gallery.debug\" (Raw: \"com.samiiino.gallery.debug\")
       E: application (line=20)
 """
 
@@ -67,25 +67,25 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
         self.assert_passes(
             "connected_require_manifest_contract",
             BASE_TREE,
-            "com.mudlej.mjgallery.debug",
+            "com.samiiino.gallery.debug",
             "",
             "",
         )
         self.assert_passes(
             "connected_require_manifest_contract",
             TEST_TREE,
-            "com.mudlej.mjgallery.debug.test",
+            "com.samiiino.gallery.debug.test",
             "androidx.test.runner.AndroidJUnitRunner",
-            "com.mudlej.mjgallery.debug",
+            "com.samiiino.gallery.debug",
         )
 
     def test_wrong_or_ambiguous_manifest_identity_is_rejected(self) -> None:
         mutations = {
             "wrong applicationId": TEST_TREE.replace(
-                "com.mudlej.mjgallery.debug.test", "com.attacker.control", 1
+                "com.samiiino.gallery.debug.test", "com.attacker.control", 1
             ),
             "wrong instrumentation target": TEST_TREE.replace(
-                'android:targetPackage(0x01010021)=\"com.mudlej.mjgallery.debug\"',
+                'android:targetPackage(0x01010021)=\"com.samiiino.gallery.debug\"',
                 'android:targetPackage(0x01010021)=\"com.attacker.target\"',
             ),
             "wrong runner": TEST_TREE.replace(
@@ -95,7 +95,7 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
                 "      E: application (line=20)",
                 "      E: instrumentation (line=19)\n"
                 '        A: android:name(0x01010003)=\"com.attacker.Runner\"\n'
-                '        A: android:targetPackage(0x01010021)=\"com.mudlej.mjgallery.debug\"\n'
+                '        A: android:targetPackage(0x01010021)=\"com.samiiino.gallery.debug\"\n'
                 "      E: application (line=20)",
             ),
             "duplicate package": TEST_TREE.replace(
@@ -103,7 +103,7 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
                 '    A: package=\"com.attacker.second\"\n      E: instrumentation (line=10)',
             ),
             "missing target": TEST_TREE.replace(
-                '        A: android:targetPackage(0x01010021)=\"com.mudlej.mjgallery.debug\" (Raw: \"com.mudlej.mjgallery.debug\")\n',
+                '        A: android:targetPackage(0x01010021)=\"com.samiiino.gallery.debug\" (Raw: \"com.samiiino.gallery.debug\")\n',
                 "",
             ),
         }
@@ -113,9 +113,9 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
                     label,
                     "connected_require_manifest_contract",
                     tree,
-                    "com.mudlej.mjgallery.debug.test",
+                    "com.samiiino.gallery.debug.test",
                     "androidx.test.runner.AndroidJUnitRunner",
-                    "com.mudlej.mjgallery.debug",
+                    "com.samiiino.gallery.debug",
                 )
 
     def test_signer_parser_rejects_wrong_malformed_and_multiple_certificates(self) -> None:
@@ -145,7 +145,7 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
     def test_installed_source_parser_requires_one_absolute_base_path(self) -> None:
         self.assert_passes(
             "connected_parse_pm_path",
-            "package:/data/app/~~token==/com.mudlej.mjgallery.debug-token==/base.apk",
+            "package:/data/app/~~token==/com.samiiino.gallery.debug-token==/base.apk",
             "parsed",
         )
         for label, mutation in {
@@ -160,11 +160,11 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
     def test_package_inventory_rejects_malformed_or_duplicate_actual_identities(self) -> None:
         self.assert_passes(
             "connected_parse_package_list",
-            "package:com.mudlej.mjgallery.debug\npackage:com.mudlej.mjgallery.debug.test",
+            "package:com.samiiino.gallery.debug\npackage:com.samiiino.gallery.debug.test",
             "parsed",
         )
         for label, mutation in {
-            "unparseable row": "warning\npackage:com.mudlej.mjgallery.debug",
+            "unparseable row": "warning\npackage:com.samiiino.gallery.debug",
             "duplicate actual identity": "package:com.attacker.app\npackage:com.attacker.app",
             "shell metacharacter": "package:com.attacker.app;id",
         }.items():
@@ -176,15 +176,15 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
         self.assert_passes(
             "connected_install_delta",
             before,
-            before + "\npackage:com.mudlej.mjgallery.debug",
-            "com.mudlej.mjgallery.debug",
+            before + "\npackage:com.samiiino.gallery.debug",
+            "com.samiiino.gallery.debug",
             "additions",
         )
         self.assert_passes(
             "connected_install_delta",
             before,
             before,
-            "com.mudlej.mjgallery.debug",
+            "com.samiiino.gallery.debug",
             "additions",
         )
         self.assert_rejected(
@@ -192,12 +192,12 @@ class ConnectedArtifactIdentityMutationTest(unittest.TestCase):
             "connected_install_delta",
             before,
             before + "\npackage:com.attacker.unintended",
-            "com.mudlej.mjgallery.debug",
+            "com.samiiino.gallery.debug",
             "additions",
         )
 
     def test_sdk_tool_resolution_ignores_path_shims_and_rejects_nonabsolute_roots(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mj-identity-tools-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="gallery-identity-tools-") as temporary:
             root = Path(temporary)
             sdk_adb = root / "sdk/platform-tools/adb"
             shim_adb = root / "shim/adb"

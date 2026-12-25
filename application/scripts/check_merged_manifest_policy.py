@@ -25,8 +25,8 @@ PROFILE_INSTALLER_ACTIONS = {
     "androidx.profileinstaller.action.BENCHMARK_OPERATION",
 }
 
-DIAGNOSTIC_PROVIDER = "com.mudlej.mjgallery.diagnostics.DiagnosticFileProvider"
-EDIT_ENTRY = "com.mudlej.mjgallery.EditIntentActivity"
+DIAGNOSTIC_PROVIDER = "com.samiiino.gallery.diagnostics.DiagnosticFileProvider"
+EDIT_ENTRY = "com.samiiino.gallery.EditIntentActivity"
 
 class ManifestPolicyError(RuntimeError):
     pass
@@ -78,7 +78,7 @@ def is_edit_entry(node: ET.Element) -> bool:
 def check_manifest(path: Path, *, compiled_resources: bool = False) -> None:
     root = ET.parse(path).getroot()
     package = root.attrib.get("package", "")
-    if package and not package.startswith("com.mudlej.mjgallery"):
+    if package and not package.startswith("com.samiiino.gallery"):
         raise ManifestPolicyError(f"unexpected package {package} in {path}")
     permissions = {attr(node, "name") for node in root.findall("uses-permission")}
     forbidden = sorted(FORBIDDEN_PERMISSIONS & permissions)
@@ -89,10 +89,10 @@ def check_manifest(path: Path, *, compiled_resources: bool = False) -> None:
         raise ManifestPolicyError(f"missing application in {path}")
     if attr(application, "allowBackup") != "false":
         raise ManifestPolicyError(f"allowBackup must be false in {path}")
-    if not resource_matches(attr(application, "fullBackupContent"), "@xml/mj_backup_rules", compiled_resources):
-        raise ManifestPolicyError(f"fullBackupContent must reference deny-all mj_backup_rules in {path}")
-    if not resource_matches(attr(application, "dataExtractionRules"), "@xml/mj_data_extraction_rules", compiled_resources):
-        raise ManifestPolicyError(f"dataExtractionRules must reference deny-all mj_data_extraction_rules in {path}")
+    if not resource_matches(attr(application, "fullBackupContent"), "@xml/gallery_backup_rules", compiled_resources):
+        raise ManifestPolicyError(f"fullBackupContent must reference deny-all gallery_backup_rules in {path}")
+    if not resource_matches(attr(application, "dataExtractionRules"), "@xml/gallery_data_extraction_rules", compiled_resources):
+        raise ManifestPolicyError(f"dataExtractionRules must reference deny-all gallery_data_extraction_rules in {path}")
     if attr(application, "backupAgent") is not None:
         raise ManifestPolicyError(f"backupAgent is prohibited in {path}")
     for component_type in ("provider", "service", "receiver"):
@@ -136,7 +136,7 @@ def check_manifest(path: Path, *, compiled_resources: bool = False) -> None:
     metadata = [node for node in provider.findall("meta-data") if attr(node, "name") == "android.support.FILE_PROVIDER_PATHS"]
     if len(metadata) != 1 or not resource_matches(
         attr(metadata[0], "resource"),
-        "@xml/mj_diagnostic_file_paths",
+        "@xml/gallery_diagnostic_file_paths",
         compiled_resources,
     ):
         raise ManifestPolicyError(f"diagnostic provider paths resource mismatch in {path}")
@@ -154,7 +154,7 @@ def find_manifests(search_root: Path, variants: list[str]) -> dict[str, Path]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Check MJ Gallery merged manifest security/backup policy")
+    parser = argparse.ArgumentParser(description="Check Gallery merged manifest security/backup policy")
     parser.add_argument("manifest", nargs="*", type=Path)
     parser.add_argument("--search-root", type=Path)
     parser.add_argument("--variants", default="debug,benchmark,release")

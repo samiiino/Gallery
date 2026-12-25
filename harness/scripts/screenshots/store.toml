@@ -107,7 +107,7 @@ shadow_strength = 90
 contrast = 1.04
 saturation = 1.06
 phone_width = 0.2
-title = "MJ Gallery"
+title = "Gallery"
 subtitle = "A private, fast gallery\nfor your photos and videos"
 
 [[feature.phone]]

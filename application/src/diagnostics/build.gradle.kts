@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.diagnostics"
+    namespace = "com.samiiino.gallery.diagnostics"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "diagnostics_"

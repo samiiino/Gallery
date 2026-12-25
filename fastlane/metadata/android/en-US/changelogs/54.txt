@@ -1,9 +1,0 @@
-MJ Gallery 1.2.0:
-• Favorites: tap the heart in the viewer, then find them at the top of Memories or in Search
-• Pin albums, folders and photos to keep them at the top
-• Add folders to a Shortcuts section at the top of Folders
-• Swipe a photo down to close it
-• Set a photo as wallpaper from the viewer
-• Double tap zooms in steps. Choose the style and level in Settings
-• Shorter menus, and one dialog for each grid size
-• Loading fixes for the Timeline and Folders

@@ -69,7 +69,7 @@ def build(tag: str, workspace: Path) -> Path:
         commit = run(["git", "rev-parse", "--verify", f"{tag}^{{commit}}"]).strip()
     except PublishError:
         raise PublishError(f"no local tag {tag}; run git fetch origin tag {tag}")
-    worktree = workspace / "mj_gallery"
+    worktree = workspace / "gallery"
     run(["git", "worktree", "add", "--detach", str(worktree), commit])
     inputs = workspace / "source-inputs"
     inputs.mkdir()
@@ -123,7 +123,7 @@ def sign(options: argparse.Namespace, worktree: Path) -> None:
 def publish(tag: str, version: str, assets: list[str]) -> None:
     signed = [SIGNED / signed_apk_name(version, variant) for variant in ("universal", *ABIS)]
     sums = SIGNED / signed_sums_name(version)
-    if input(f"Publish MJ Gallery {version} on GitHub? [y/N] ").strip().lower() != "y":
+    if input(f"Publish Gallery {version} on GitHub? [y/N] ").strip().lower() != "y":
         raise PublishError("not published; the draft and the signed APKs are kept")
     run(["gh", "release", "upload", tag, *map(str, signed), str(sums)])
     for name in assets:
@@ -142,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     if not options.tag.startswith("v"):
         parser().error("the tag starts with v, for example v1.0.0")
     version = options.tag[1:]
-    workspace = Path(tempfile.mkdtemp(prefix="mj-gallery-publish-"))
+    workspace = Path(tempfile.mkdtemp(prefix="gallery-publish-"))
     worktree = None
     try:
         assets = draft(options.tag)

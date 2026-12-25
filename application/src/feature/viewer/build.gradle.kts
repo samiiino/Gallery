@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.feature.viewer"
+    namespace = "com.samiiino.gallery.feature.viewer"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "viewer_"

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.design"
+    namespace = "com.samiiino.gallery.design"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "design_"

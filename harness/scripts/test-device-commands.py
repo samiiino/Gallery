@@ -19,9 +19,9 @@ DEVICE = "pixel9a_api37_hw(AVD) - 17"
 TEST_CLASS = "com.example.DeviceTest"
 APP_EXCLUSIONS = [
     "-Pandroid.testInstrumentationRunnerArguments.notAnnotation="
-    "com.mudlej.mjgallery.diagnostics.BackupRestoreDeviceControl,com.mudlej.mjgallery.TimelineGridInstalledControl",
+    "com.samiiino.gallery.diagnostics.BackupRestoreDeviceControl,com.samiiino.gallery.TimelineGridInstalledControl",
     "-Pandroid.testInstrumentationRunnerArguments.notClass="
-    "com.mudlej.mjgallery.diagnostics.RealProcessExitDiagnosticControlTest",
+    "com.samiiino.gallery.diagnostics.RealProcessExitDiagnosticControlTest",
 ]
 STUB = r'''
 import json
@@ -52,7 +52,7 @@ if program == "adb":
     overrides = json.loads(os.environ.get("DEVICE_TEST_ADB_OUTPUTS", "{}"))
     print(overrides.get(" ".join(args[2:]), outputs[tuple(args[2:])]))
 if program == "gradle":
-    output = Path(next(arg.split("=", 1)[1] for arg in args if arg.startswith("-PmjDeviceTestOutput=")))
+    output = Path(next(arg.split("=", 1)[1] for arg in args if arg.startswith("-PgalleryDeviceTestOutput=")))
     for report in json.loads(os.environ["DEVICE_TEST_REPORTS"]):
         path = output / report["relative"]
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -166,13 +166,13 @@ class DeviceCommandsTest(unittest.TestCase):
             self.assertEqual(str(self.sdk), event["sdk"])
             self.assertEqual(str(self.sdk), event["home"])
         args = events[-1]["argv"].copy()
-        output = next(arg for arg in args if arg.startswith("-PmjDeviceTestOutput="))
+        output = next(arg for arg in args if arg.startswith("-PgalleryDeviceTestOutput="))
         args.remove(output)
         self.assertEqual(["-p", str(self.application), scope + ":connectedDebugAndroidTest",
                           "--dependency-verification", "strict", "--no-configuration-cache", "--stacktrace",
                           "--init-script", str(self.scripts / "device-test.init.gradle"),
-                          "-PmjDeviceTestScope=" + scope, "-Pandroid.injected.device.serial=" + serial,
-                          "-PmjTestBuildType=debug"] +
+                          "-PgalleryDeviceTestScope=" + scope, "-Pandroid.injected.device.serial=" + serial,
+                          "-PgalleryTestBuildType=debug"] +
                          (["-Pandroid.testInstrumentationRunnerArguments.class=" + selector] if selector else []) +
                          (APP_EXCLUSIONS if scope == ":app" else []), args)
         if scope == ":app":
@@ -268,13 +268,13 @@ class DeviceCommandsTest(unittest.TestCase):
 
     def test_app_excluded_selection_cannot_pass_with_zero_results(self):
         selectors = (
-            "com.mudlej.mjgallery.diagnostics.BackupRestoreDeviceProofTest",
-            "com.mudlej.mjgallery.diagnostics.BackupRestoreDeviceProofTest#seedExcludedState",
-            "com.mudlej.mjgallery.InstalledTimelineGridControlTest",
-            "com.mudlej.mjgallery.InstalledTimelineGridControlTest#seedPinchAndAdaptiveGridPreferences",
-            "com.mudlej.mjgallery.diagnostics.RealProcessExitDiagnosticControlTest",
-            "com.mudlej.mjgallery.diagnostics.RealProcessExitDiagnosticControlTest#importRealProcessExit",
-            "com.mudlej.mjgallery.InstalledMediaPermissionControlTest#verifyFullMediaPermission",
+            "com.samiiino.gallery.diagnostics.BackupRestoreDeviceProofTest",
+            "com.samiiino.gallery.diagnostics.BackupRestoreDeviceProofTest#seedExcludedState",
+            "com.samiiino.gallery.InstalledTimelineGridControlTest",
+            "com.samiiino.gallery.InstalledTimelineGridControlTest#seedPinchAndAdaptiveGridPreferences",
+            "com.samiiino.gallery.diagnostics.RealProcessExitDiagnosticControlTest",
+            "com.samiiino.gallery.diagnostics.RealProcessExitDiagnosticControlTest#importRealProcessExit",
+            "com.samiiino.gallery.InstalledMediaPermissionControlTest#verifyFullMediaPermission",
         )
         for frontend in FRONTENDS:
             for selector in selectors:

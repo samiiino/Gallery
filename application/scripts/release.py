@@ -94,13 +94,13 @@ def command_play_key_protect(options: argparse.Namespace) -> int:
 
 def add_play_key(command: argparse.ArgumentParser) -> None:
     command.add_argument("--play-key", type=Path, default=PLAY_KEY, metavar="PATH",
-                         help=f"encrypted Play service account key, default {PLAY_KEY} (shared with MJ PDF); its "
+                         help=f"encrypted Play service account key, default {PLAY_KEY} (shared with Gallery PDF); its "
                               f"passphrase is asked for on the terminal")
 
 
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(
-        prog="release.py", description="MJ Gallery release steps for Play and the stores.",
+        prog="release.py", description="Gallery release steps for Play and the stores.",
         epilog="Exit status: 0 on success, 1 when a step or check fails or is holding, 2 usage.")
     commands = result.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         return options.handler(options)
     except ModuleNotFoundError as error:
         module = (error.name or "unknown").split(".")[0]
-        print(f"release.py: the Python module {module} is missing, install python3-{module} in the mj-gallery box",
+        print(f"release.py: the Python module {module} is missing, install python3-{module} in the gallery box",
               file=sys.stderr)
         return 1
     except (RuntimeError, ValueError, OSError) as error:

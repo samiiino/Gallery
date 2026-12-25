@@ -1,9 +1,9 @@
 gradle.beforeProject { project ->
-    if (project.path == gradle.startParameter.projectProperties['mjDeviceTestScope']) {
+    if (project.path == gradle.startParameter.projectProperties['galleryDeviceTestScope']) {
         ['com.android.application', 'com.android.library'].each { pluginId ->
             project.pluginManager.withPlugin(pluginId) {
                 project.extensions.getByName('androidComponents').finalizeDsl { android ->
-                    def output = gradle.startParameter.projectProperties['mjDeviceTestOutput']
+                    def output = gradle.startParameter.projectProperties['galleryDeviceTestOutput']
                     android.testOptions.resultsDir = output + '/results'
                     android.testOptions.reportDir = output + '/reports'
                 }

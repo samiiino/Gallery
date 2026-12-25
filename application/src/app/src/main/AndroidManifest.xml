@@ -22,27 +22,30 @@
     </queries>
 
     <application
-        android:name=".MjGalleryApplication"
+        android:name=".GalleryApplication"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
-        android:dataExtractionRules="@xml/mj_data_extraction_rules"
-        android:fullBackupContent="@xml/mj_backup_rules"
-        android:icon="@mipmap/mj_launcher"
-        android:label="@string/mj_app_name"
-        android:roundIcon="@mipmap/mj_launcher_round"
+        android:dataExtractionRules="@xml/gallery_data_extraction_rules"
+        android:fullBackupContent="@xml/gallery_backup_rules"
+        android:icon="@mipmap/gallery_launcher"
+        android:label="@string/gallery_app_name"
+        android:roundIcon="@mipmap/gallery_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/mj_Theme_MJGallery">
+        android:theme="@style/gallery_Theme_Gallery">
         <activity
             android:name=".ViewerActivity"
             android:exported="false"
             android:colorMode="hdr"
-            android:theme="@style/mj_Theme_MJGallery_Viewer" />
+            android:theme="@style/gallery_Theme_Gallery_Viewer" />
         <activity
             android:name=".EditorActivity"
             android:exported="false"
-            android:theme="@style/mj_Theme_MJGallery_Viewer" />
+            android:theme="@style/gallery_Theme_Gallery_Viewer" />
         <activity
             android:name=".PickImageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AppLockActivity"
             android:exported="false" />
         <activity
             android:name=".LockedActivity"
@@ -72,7 +75,7 @@
             android:exported="true"
             android:taskAffinity=""
             android:autoRemoveFromRecents="true"
-            android:theme="@style/mj_Theme_MJGallery_EditEntry">
+            android:theme="@style/gallery_Theme_Gallery_EditEntry">
             <intent-filter>
                 <action android:name="android.intent.action.EDIT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -86,7 +89,7 @@
             android:name=".OpenIntentActivity"
             android:exported="true"
             android:colorMode="hdr"
-            android:theme="@style/mj_Theme_MJGallery_Viewer">
+            android:theme="@style/gallery_Theme_Gallery_Viewer">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -109,7 +112,7 @@
             android:name=".MemoryStoryActivity"
             android:exported="false"
             android:colorMode="hdr"
-            android:theme="@style/mj_Theme_MJGallery_Story" />
+            android:theme="@style/gallery_Theme_Gallery_Story" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -130,16 +133,16 @@
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/mj_diagnostic_file_paths" />
+                android:resource="@xml/gallery_diagnostic_file_paths" />
         </provider>
         <provider
-            android:name="com.mudlej.mjgallery.media.privacy.PrivateShareFileProvider"
+            android:name="com.samiiino.gallery.media.privacy.PrivateShareFileProvider"
             android:authorities="${applicationId}.privateshare"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/mj_private_share_paths" />
+                android:resource="@xml/gallery_private_share_paths" />
         </provider>
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

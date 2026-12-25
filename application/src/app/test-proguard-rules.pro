@@ -1,2 +1,2 @@
--repackageclasses com.mudlej.mjgallery.releasecontrol.obfuscated
+-repackageclasses com.samiiino.gallery.releasecontrol.obfuscated
 -dontwarn javax.lang.model.element.Modifier

@@ -71,7 +71,7 @@ case "$operation" in
     tasks=("${prefix}testDebugUnitTest")
     if (( $# > 0 )); then
       [[ -n "$scope" && -n "$1" && "$1" != -* ]] || fail "A test filter requires a module and a nonempty class/method pattern."
-      tasks+=(--tests "$1" "-PmjFilteredTestTask=${prefix}testDebugUnitTest")
+      tasks+=(--tests "$1" "-PgalleryFilteredTestTask=${prefix}testDebugUnitTest")
     fi
     ;;
   check) tasks=("${scope:-:app}:assembleDebug" "${prefix}lintDebug" "${prefix}testDebugUnitTest") ;;
@@ -86,7 +86,7 @@ bash "$REPOSITORY_ROOT/harness/scripts/check-android-environment.sh" build
 gradle=("$ROOT_DIR/gradlew" -p "$ROOT_DIR")
 if [[ "$abi_apks" == true ]]; then
   abi_directory="$ROOT_DIR/src/app/build/outputs/apk/release-abi"
-  "${gradle[@]}" "${tasks[@]}" -PmjAbiApks --dependency-verification strict --stacktrace
+  "${gradle[@]}" "${tasks[@]}" -PgalleryAbiApks --dependency-verification strict --stacktrace
   rm -rf "$abi_directory"
   mkdir -p "$abi_directory"
   cp "$ROOT_DIR"/src/app/build/outputs/apk/release/app-*-release-unsigned.apk "$abi_directory/"

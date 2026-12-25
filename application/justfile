@@ -1,4 +1,4 @@
-# MJ Gallery production command surface.
+# Gallery production command surface.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
@@ -25,7 +25,7 @@ setup: environment
     @"{{ gradlew }}" -p "{{ root }}" help --stacktrace
     @python3 "{{ root }}/scripts/check-supply-chain-policy.py" --bootstrap
 
-# Build debug [scope], dev (the release build as its own app, MJ Gallery (Dev)), or the complete unsigned universal release app; release all also builds one APK per ABI and the Play bundle. Mode is required.
+# Build debug [scope], dev (the release build as its own app, Gallery (Dev)), or the complete unsigned universal release app; release all also builds one APK per ABI and the Play bundle. Mode is required.
 [positional-arguments]
 build mode *args:
     @bash "{{ root }}/../harness/scripts/run-gradle-command.sh" build "$@"
@@ -96,7 +96,7 @@ verification-check: environment
 # Prove two fresh byte-identical release builds from one bound source manifest and discard their protected handoff.
 # Git worktrees default to exact RELEASE_SOURCE_REVISION/RELEASE_SOURCE_TREE; an explicitly reviewed in-progress tree also requires REVIEWED_WORKTREE_SOURCE=1 plus REVIEWED_SOURCE_IDENTITY/REVIEWED_SOURCE_MANIFEST_SHA256.
 release-offline: environment
-    @handoff_root=$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-release-proof.XXXXXXXX"); handoff="$handoff_root/handoff"; trap 'status=$?; chmod -R u+rwX "$handoff_root" 2>/dev/null || status=70; rm -rf -- "$handoff_root" 2>/dev/null || status=70; [[ ! -e "$handoff_root" ]] || status=70; exit $status' EXIT; /usr/bin/python3.11 "{{ root }}/scripts/verify-isolated-release.py" --handoff "$handoff"
+    @handoff_root=$(mktemp -d "${TMPDIR:-/tmp}/gallery-release-proof.XXXXXXXX"); handoff="$handoff_root/handoff"; trap 'status=$?; chmod -R u+rwX "$handoff_root" 2>/dev/null || status=70; rm -rf -- "$handoff_root" 2>/dev/null || status=70; [[ ! -e "$handoff_root" ]] || status=70; exit $status' EXIT; /usr/bin/python3.11 "{{ root }}/scripts/verify-isolated-release.py" --handoff "$handoff"
 
 # Run all connected checks using a protected handoff from the two-build isolated proof.
 connected-check serial: environment
@@ -108,7 +108,7 @@ connected-check serial: environment
     evidence_dir="{{ root }}/src/app/build/reports/stage-zero"
     evidence="$evidence_dir/connected-${manifest,,}-$safe_serial.log"
     mkdir -p -- "$evidence_dir"
-    handoff_root=$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-stage-zero.XXXXXXXX")
+    handoff_root=$(mktemp -d "${TMPDIR:-/tmp}/gallery-stage-zero.XXXXXXXX")
     handoff="$handoff_root/handoff"
     cleanup() {
         status=$?
@@ -122,7 +122,7 @@ connected-check serial: environment
     {
         printf 'Stage Zero connected source_manifest_sha256=%s serial=%s\n' "${manifest,,}" "{{ serial }}"
         /usr/bin/python3.11 "{{ root }}/scripts/verify-isolated-release.py" --handoff "$handoff" &&
-        MJ_GALLERY_RELEASE_HANDOFF="$handoff" "{{ root }}/scripts/run-connected-stage-zero.sh" "{{ serial }}" &&
+        GALLERY_GALLERY_RELEASE_HANDOFF="$handoff" "{{ root }}/scripts/run-connected-stage-zero.sh" "{{ serial }}" &&
         [[ ! -e "$handoff" ]]
     } 2>&1 | tee "$evidence"
     pipeline_status=("${PIPESTATUS[@]}")

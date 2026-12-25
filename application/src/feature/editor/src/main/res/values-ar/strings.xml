@@ -96,7 +96,7 @@
     <string name="editor_original_kept">لم يتغيّر الأصل.</string>
     <string name="editor_original_backup">يحتفظ معرض مدلج بالأصل بأمان وسيعرض عليك استعادته.</string>
     <string name="editor_ok">حسنًا</string>
-    <string name="editor_saved_copy">تم الحفظ كنسخة في ألبوم MJ Gallery</string>
+    <string name="editor_saved_copy">تم الحفظ كنسخة في ألبوم Gallery</string>
     <string name="editor_replaced">تم استبدال الأصل</string>
     <string name="editor_recovery_title">توقّف التعديل</string>
     <string name="editor_recovery_message">توقّف تعديل هذا العنصر أثناء حفظه. احتفظ معرض مدلج بالأصل.</string>
@@ -147,7 +147,7 @@
     <string name="editor_recovery_unavailable">تعذّر الوصول إلى هذا العنصر الآن. لا يزال معرض مدلج يحتفظ بأصله.</string>
     <string name="editor_save_original_as_new">حفظ الأصل كعنصر جديد</string>
     <string name="editor_discard_original_confirm">هل تريد تجاهل الأصل المحفوظ؟ إنه النسخة الوحيدة ولا يمكن استرجاعه بعد ذلك.</string>
-    <string name="editor_saved_original_as_new">حُفظ الأصل كعنصر جديد في ألبوم MJ Gallery.</string>
+    <string name="editor_saved_original_as_new">حُفظ الأصل كعنصر جديد في ألبوم Gallery.</string>
     <string name="editor_remove_metadata">إزالة البيانات الوصفية</string>
     <string name="editor_remove_metadata_detail">يزيل الموقع والتواريخ وتفاصيل الكاميرا. ويحمل العنصر المحفوظ تاريخ الحفظ.</string>
     <string name="editor_metadata_removed">ستُزال البيانات الوصفية</string>

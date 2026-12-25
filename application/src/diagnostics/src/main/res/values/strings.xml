@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="diagnostics_export_clip_label">MJ Gallery diagnostic export</string>
+    <string name="diagnostics_export_clip_label">Gallery diagnostic export</string>
 </resources>

@@ -28,7 +28,7 @@ FILES = {
 
 class LibwebpSourceTest(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="mj-libwebp-test-")
+        temporary = tempfile.TemporaryDirectory(prefix="gallery-libwebp-test-")
         self.addCleanup(temporary.cleanup)
         self.work = Path(temporary.name)
         self.archive = self.work / "libwebp-1.6.0.tar.gz"

@@ -469,7 +469,7 @@ def check_native_source(root: Path, require_generated: bool = True) -> None:
 LIBWEBP_COPYING_SHA256 = "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
 LIBWEBP_PATENTS_SHA256 = "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
 LIBWEBP_EXPORTS = [
-    f"Java_com_mudlej_mjgallery_media_webp_WebpNative_{name}" for name in ("close", "decode", "encodeLossless", "frames", "open")
+    f"Java_com_samiiino_gallery_media_webp_WebpNative_{name}" for name in ("close", "decode", "encodeLossless", "frames", "open")
 ]
 
 
@@ -500,31 +500,31 @@ def check_libwebp_source(root: Path, component: dict) -> None:
     require(component["packagedFromSource"] is True, "libwebp must be declared as packaged from source")
     require(component["compiledLibraries"] == ["sharpyuv", "webp", "webpdemux"], "libwebp compiled library set changed")
     jni = component["jni"]
-    require(jni["library"] == "libmjwebp.so" and jni["needed"] == ["libc.so", "libm.so"] and jni["exports"] == LIBWEBP_EXPORTS,
+    require(jni["library"] == "libgallerywebp.so" and jni["needed"] == ["libc.so", "libm.so"] and jni["exports"] == LIBWEBP_EXPORTS,
             "libwebp JNI boundary changed")
     cmake = (root / jni["cmake"]).read_text(encoding="utf-8")
     for needle in (
-        'add_subdirectory("${MJ_LIBWEBP_SOURCE}"', "EXCLUDE_FROM_ALL", "target_link_libraries(mjwebp PRIVATE webpdemux webp)",
-        "-Wl,-z,max-page-size=16384", "-Wl,--version-script=", "-Wl,--exclude-libs,ALL", '"-ffile-prefix-map=${MJ_LIBWEBP_SOURCE}=',
+        'add_subdirectory("${GALLERY_LIBWEBP_SOURCE}"', "EXCLUDE_FROM_ALL", "target_link_libraries(gallerywebp PRIVATE webpdemux webp)",
+        "-Wl,-z,max-page-size=16384", "-Wl,--version-script=", "-Wl,--exclude-libs,ALL", '"-ffile-prefix-map=${GALLERY_LIBWEBP_SOURCE}=',
         '"$<$<NOT:$<CONFIG:Debug>>:-g0>"', "WEBP_BUILD_LIBWEBPMUX", "WEBP_BUILD_EXTRAS",
     ):
         require(needle in cmake, f"libwebp CMake build lost: {needle}")
     for forbidden_text in ("FetchContent", "ExternalProject", "file(DOWNLOAD", "patch", "find_package"):
         require(forbidden_text not in cmake, f"libwebp CMake build must not use {forbidden_text}")
     version_script = (root / jni["versionScript"]).read_text(encoding="utf-8").split()
-    require(version_script == ["{", "global:", "Java_com_mudlej_mjgallery_media_webp_WebpNative_*;", "local:", "*;", "};"],
-            "libwebp version script must export only the MJ JNI functions")
+    require(version_script == ["{", "global:", "Java_com_samiiino_gallery_media_webp_WebpNative_*;", "local:", "*;", "};"],
+            "libwebp version script must export only the Gallery JNI functions")
     bridge = (root / jni["bridge"]).read_text(encoding="utf-8")
-    require(sorted(set(re.findall(r"\b(Java_com_mudlej_mjgallery_media_webp_WebpNative_\w+)\(", bridge))) == LIBWEBP_EXPORTS,
+    require(sorted(set(re.findall(r"\b(Java_com_samiiino_gallery_media_webp_WebpNative_\w+)\(", bridge))) == LIBWEBP_EXPORTS,
             "libwebp JNI bridge exports differ from the declared boundary")
     require(not re.search(r'#include\s*"(?!webp/(decode|demux|encode)\.h)', bridge), "libwebp JNI bridge includes non-public headers")
     kotlin = (root / jni["kotlin"]).read_text(encoding="utf-8")
-    require('System.loadLibrary("mjwebp")' in kotlin and kotlin.count("external fun") == len(LIBWEBP_EXPORTS), "libwebp Kotlin boundary changed")
+    require('System.loadLibrary("gallerywebp")' in kotlin and kotlin.count("external fun") == len(LIBWEBP_EXPORTS), "libwebp Kotlin boundary changed")
     gradle = (root / "src/media/build.gradle.kts").read_text(encoding="utf-8")
     for needle in ('ndkVersion = "28.2.13676358"', 'version = "3.22.1"', "verifyLibwebpSource", "-DANDROID_STL=none", "scripts/libwebp-source.py"):
         require(needle in gradle, f"media native build lost: {needle}")
     libraries = component["nativeLibraries"]
-    require(set(libraries) == {f"lib/{abi}/libmjwebp.so" for abi in android["abis"]}, "libwebp native ABI inventory mismatch")
+    require(set(libraries) == {f"lib/{abi}/libgallerywebp.so" for abi in android["abis"]}, "libwebp native ABI inventory mismatch")
     allowlist = dict(
         line.split("\t") for line in (root / "supply-chain/native-runtime-allowlist.txt").read_text().splitlines()
         if line and not line.startswith("#")
@@ -609,7 +609,7 @@ def check_legal(root: Path) -> None:
         "LICENSE", "LICENSES/GPL-3.0-or-later.txt", "LICENSES/Apache-2.0.txt", "supply-chain/license-texts/EPL-2.0.txt",
         "supply-chain/license-texts/MIT.txt", "supply-chain/license-texts/BSD-2-Clause.txt", "supply-chain/license-texts/BSD-3-Clause.txt", "AUTHORS", "COPYRIGHT",
         "REUSE.toml", "BUILDING.md", "supply-chain/project-metadata.json", "supply-chain/license-policy.tsv",
-        "supply-chain/bundled-assets.tsv", "supply-chain/POLICY.md", "metadata/com.mudlej.mjgallery.yml", "fdroid/source-inputs.yml",
+        "supply-chain/bundled-assets.tsv", "supply-chain/POLICY.md", "metadata/com.samiiino.gallery.yml", "fdroid/source-inputs.yml",
     ):
         require((root / path).is_file() and (root / path).stat().st_size > 0, f"missing legal/source metadata: {path}")
     license_text = (root / "LICENSE").read_text(encoding="utf-8")
@@ -631,10 +631,10 @@ def check_legal(root: Path) -> None:
 def check_diagnostic_paths_resource(root: Path) -> None:
     resources = sorted(
         path
-        for path in (root / "src/app/src").rglob("mj_diagnostic_file_paths.xml")
+        for path in (root / "src/app/src").rglob("gallery_diagnostic_file_paths.xml")
         if path.is_file()
     )
-    expected = root / "src/app/src/main/res/xml/mj_diagnostic_file_paths.xml"
+    expected = root / "src/app/src/main/res/xml/gallery_diagnostic_file_paths.xml"
     require(resources == [expected], f"diagnostic FileProvider paths overlays are prohibited: {resources}")
     paths = ET.parse(expected).getroot()
     children = list(paths)
@@ -656,14 +656,14 @@ def check_backup_resources(root: Path) -> None:
     }
     resource_root = root / "src/app/src"
     expected = {
-        "mj_backup_rules.xml": root / "src/app/src/main/res/xml/mj_backup_rules.xml",
-        "mj_data_extraction_rules.xml": root / "src/app/src/main/res/xml/mj_data_extraction_rules.xml",
+        "gallery_backup_rules.xml": root / "src/app/src/main/res/xml/gallery_backup_rules.xml",
+        "gallery_data_extraction_rules.xml": root / "src/app/src/main/res/xml/gallery_data_extraction_rules.xml",
     }
     for name, expected_path in expected.items():
         resources = sorted(path for path in resource_root.rglob(name) if path.is_file())
         require(resources == [expected_path], f"{name} variant overlays are prohibited: {resources}")
 
-    backup = ET.parse(expected["mj_backup_rules.xml"]).getroot()
+    backup = ET.parse(expected["gallery_backup_rules.xml"]).getroot()
     backup_children = list(backup)
     require(backup.tag == "full-backup-content" and not backup.attrib, "full-backup rules root must be exact")
     require(
@@ -673,7 +673,7 @@ def check_backup_resources(root: Path) -> None:
         "full-backup rules must contain only exact deny-all exclusions",
     )
 
-    extraction = ET.parse(expected["mj_data_extraction_rules.xml"]).getroot()
+    extraction = ET.parse(expected["gallery_data_extraction_rules.xml"]).getroot()
     extraction_children = list(extraction)
     require(extraction.tag == "data-extraction-rules" and not extraction.attrib, "data-extraction rules root must be exact")
     require(
@@ -775,7 +775,7 @@ def check_command_cutover(root: Path) -> None:
     require('GRADLE_WRAPPER="$ROOT_DIR/gradlew"' in environment and "archived/" not in environment, "environment checker must use only the production wrapper")
     require('(cd "$ROOT_DIR" && just setup)' in setup, "first-time setup must finish through the unchanged production setup command")
     profile = (root / "src/app/src/main/baseline-prof.txt").read_text(encoding="utf-8")
-    require("MjGalleryApplication;" in profile and "MainActivity;" in profile, "minimal native AGP baseline profile source is missing")
+    require("GalleryApplication;" in profile and "MainActivity;" in profile, "minimal native AGP baseline profile source is missing")
     for variant, task_name in (
         ("release", "verifyReleaseBaselineProfileConsumption"),
         ("benchmark", "verifyBenchmarkBaselineProfileConsumption"),

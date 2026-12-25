@@ -15,7 +15,7 @@
       "bundledSources": ["giflib", "memset.arm.S", "Skia-derived code"],
       "patches": [],
       "buildRecipe": "supply-chain/android-gif-drawable/BUILDING.md",
-      "updateOwner": "MJ Gallery media maintainer (Mudlej)",
+      "updateOwner": "Gallery media maintainer (Mudlej)",
       "android": {
         "ndk": "29.0.14206865",
         "cmake": "4.1.2",
@@ -57,7 +57,7 @@
       "patchSeries": "supply-chain/libwebp/patches/series",
       "patches": [],
       "buildRecipe": "supply-chain/libwebp/BUILDING.md",
-      "updateOwner": "MJ Gallery media maintainer (Mudlej)",
+      "updateOwner": "Gallery media maintainer (Mudlej)",
       "packagedFromSource": true,
       "compiledLibraries": [
         "sharpyuv",
@@ -71,17 +71,17 @@
         "imageio"
       ],
       "jni": {
-        "library": "libmjwebp.so",
+        "library": "libgallerywebp.so",
         "cmake": "src/media/src/main/cpp/CMakeLists.txt",
-        "bridge": "src/media/src/main/cpp/mj_webp_jni.cpp",
-        "versionScript": "src/media/src/main/cpp/mjwebp.map",
-        "kotlin": "src/media/src/main/kotlin/com/mudlej/mjgallery/media/webp/WebpNative.kt",
+        "bridge": "src/media/src/main/cpp/gallery_webp_jni.cpp",
+        "versionScript": "src/media/src/main/cpp/gallerywebp.map",
+        "kotlin": "src/media/src/main/kotlin/com/samiiino/gallery/media/webp/WebpNative.kt",
         "exports": [
-          "Java_com_mudlej_mjgallery_media_webp_WebpNative_close",
-          "Java_com_mudlej_mjgallery_media_webp_WebpNative_decode",
-          "Java_com_mudlej_mjgallery_media_webp_WebpNative_encodeLossless",
-          "Java_com_mudlej_mjgallery_media_webp_WebpNative_frames",
-          "Java_com_mudlej_mjgallery_media_webp_WebpNative_open"
+          "Java_com_samiiino_gallery_media_webp_WebpNative_close",
+          "Java_com_samiiino_gallery_media_webp_WebpNative_decode",
+          "Java_com_samiiino_gallery_media_webp_WebpNative_encodeLossless",
+          "Java_com_samiiino_gallery_media_webp_WebpNative_frames",
+          "Java_com_samiiino_gallery_media_webp_WebpNative_open"
         ],
         "needed": [
           "libc.so",
@@ -103,10 +103,10 @@
         "maxPageSize": 16384
       },
       "nativeLibraries": {
-        "lib/arm64-v8a/libmjwebp.so": "77b23c019c227eef93a6284a11cb47697c421cb1fb2926b9c52837ccad28a528",
-        "lib/armeabi-v7a/libmjwebp.so": "7fac349470ebd4d24bd1ce0dbeba21da7c899a02b16b7fbc5264aad7b9f9ffa3",
-        "lib/x86/libmjwebp.so": "533a1d1ef020f71c20fdc0ff0f6b9f9a2824e89dc2e419502aa62d1e156e9e65",
-        "lib/x86_64/libmjwebp.so": "e5b076da248449aca23ba01a2973635abaca1001d38f638bad6dc3ac4e3c4f7a"
+        "lib/arm64-v8a/libgallerywebp.so": "77b23c019c227eef93a6284a11cb47697c421cb1fb2926b9c52837ccad28a528",
+        "lib/armeabi-v7a/libgallerywebp.so": "7fac349470ebd4d24bd1ce0dbeba21da7c899a02b16b7fbc5264aad7b9f9ffa3",
+        "lib/x86/libgallerywebp.so": "533a1d1ef020f71c20fdc0ff0f6b9f9a2824e89dc2e419502aa62d1e156e9e65",
+        "lib/x86_64/libgallerywebp.so": "e5b076da248449aca23ba01a2973635abaca1001d38f638bad6dc3ac4e3c4f7a"
       },
       "fdroid": {
         "declaredSourceArtifact": true,

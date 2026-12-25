@@ -24,7 +24,7 @@ supply = admission.supply
 
 class GifAdmissionTest(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="mj-gif-policy-")
+        self.temporary = tempfile.TemporaryDirectory(prefix="gallery-gif-policy-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         for relative in (

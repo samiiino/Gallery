@@ -129,21 +129,21 @@ fi
 
 export ANDROID_SERIAL=$serial
 common_args=(--no-configuration-cache --dependency-verification=strict --console=plain)
-app_package=com.mudlej.mjgallery.debug
-test_package=com.mudlej.mjgallery.debug.test
-diagnostics_test_package=com.mudlej.mjgallery.diagnostics.test
-benchmark_target_package=com.mudlej.mjgallery.benchmark
-benchmark_test_package=com.mudlej.mjgallery.benchmark.test
+app_package=com.samiiino.gallery.debug
+test_package=com.samiiino.gallery.debug.test
+diagnostics_test_package=com.samiiino.gallery.diagnostics.test
+benchmark_target_package=com.samiiino.gallery.benchmark
+benchmark_test_package=com.samiiino.gallery.benchmark.test
 instrumentation="$test_package/androidx.test.runner.AndroidJUnitRunner"
 diagnostics_instrumentation="$diagnostics_test_package/androidx.test.runner.AndroidJUnitRunner"
 base_apk=src/app/build/outputs/apk/debug/app-debug.apk
 test_apk=src/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 diagnostics_test_apk=src/diagnostics/build/outputs/apk/androidTest/debug/diagnostics-debug-androidTest.apk
-release_package=com.mudlej.mjgallery
-release_test_package=com.mudlej.mjgallery.test
+release_package=com.samiiino.gallery
+release_test_package=com.samiiino.gallery.test
 release_instrumentation="$release_test_package/androidx.test.runner.AndroidJUnitRunner"
-release_diagnostic_class=com.mudlej.mjgallery.releasecontrol.ReleaseDiagnosticControlTest
-release_shell_class=com.mudlej.mjgallery.releasecontrol.ReleaseInstalledShellControlTest
+release_diagnostic_class=com.samiiino.gallery.releasecontrol.ReleaseDiagnosticControlTest
+release_shell_class=com.samiiino.gallery.releasecontrol.ReleaseInstalledShellControlTest
 release_diagnostic_control="$release_diagnostic_class#exactMinifiedReleaseSanitizesExportsAndGrantsTheSharesheetTarget"
 release_shell_control="$release_shell_class#minifiedProductionShellRetainsRoutesResourcesAdaptiveSemanticsAndPreferences"
 declare -ar release_expected_tests=("$release_diagnostic_control" "$release_shell_control")
@@ -151,7 +151,7 @@ release_control_selector=$(IFS=,; printf '%s' "${release_expected_tests[*]}")
 readonly release_control_selector
 release_result_verifier="$repo_root/scripts/verify-android-junit-output.py"
 readonly release_result_verifier
-release_handoff=${MJ_GALLERY_RELEASE_HANDOFF:-}
+release_handoff=${GALLERY_GALLERY_RELEASE_HANDOFF:-}
 release_handoff_verified=false
 release_apk=
 release_test_apk=
@@ -160,19 +160,19 @@ benchmark_target_apk=src/app/build/outputs/apk/benchmark/app-benchmark.apk
 benchmark_apk=
 benchmark_instrumentation="$benchmark_test_package/androidx.test.runner.AndroidJUnitRunner"
 release_workspace=
-backup_class=com.mudlej.mjgallery.diagnostics.BackupRestoreDeviceProofTest
-navigation_settings_class=com.mudlej.mjgallery.InstalledNavigationAndSettingsControlTest
-adaptive_geometry_class=com.mudlej.mjgallery.InstalledAdaptiveGeometryControlTest
-keyboard_class=com.mudlej.mjgallery.InstalledKeyboardControlTest
-appearance_class=com.mudlej.mjgallery.InstalledAppearanceControlTest
-platform_locale_class=com.mudlej.mjgallery.InstalledPlatformLocaleControlTest
-accessibility_state_class=com.mudlej.mjgallery.InstalledAccessibilityStateControlTest
-real_accessibility_class=com.mudlej.mjgallery.InstalledRealAccessibilityServiceControlTest
-process_control_class=com.mudlej.mjgallery.InstalledProcessControlTest
-media_permission_class=com.mudlej.mjgallery.InstalledMediaPermissionControlTest
-timeline_grid_class=com.mudlej.mjgallery.InstalledTimelineGridControlTest
-process_exit_class=com.mudlej.mjgallery.diagnostics.RealProcessExitDiagnosticControlTest
-restoration_class=com.mudlej.mjgallery.benchmark.RestorationControlTest
+backup_class=com.samiiino.gallery.diagnostics.BackupRestoreDeviceProofTest
+navigation_settings_class=com.samiiino.gallery.InstalledNavigationAndSettingsControlTest
+adaptive_geometry_class=com.samiiino.gallery.InstalledAdaptiveGeometryControlTest
+keyboard_class=com.samiiino.gallery.InstalledKeyboardControlTest
+appearance_class=com.samiiino.gallery.InstalledAppearanceControlTest
+platform_locale_class=com.samiiino.gallery.InstalledPlatformLocaleControlTest
+accessibility_state_class=com.samiiino.gallery.InstalledAccessibilityStateControlTest
+real_accessibility_class=com.samiiino.gallery.InstalledRealAccessibilityServiceControlTest
+process_control_class=com.samiiino.gallery.InstalledProcessControlTest
+media_permission_class=com.samiiino.gallery.InstalledMediaPermissionControlTest
+timeline_grid_class=com.samiiino.gallery.InstalledTimelineGridControlTest
+process_exit_class=com.samiiino.gallery.diagnostics.RealProcessExitDiagnosticControlTest
+restoration_class=com.samiiino.gallery.benchmark.RestorationControlTest
 declare -a ordinary_expected_tests=(
   "$navigation_settings_class#rootsRenderTheirInstalledFeatureTitleAndFinalStateAndSecondaryRoutesPop"
   "$navigation_settings_class#settingsHubSearchSubpagesAndGridProfilesPersistAcrossRecreation"
@@ -189,56 +189,56 @@ declare -a ordinary_expected_tests=(
   "$appearance_class#rtlSelectionIndicatorTracksLogicalDestinationsAtPhysicalRight"
   "$appearance_class#floatingNavigationIndicatorVisiblyAnimatesAtPlatformScale"
   "$platform_locale_class#api33PlatformAppLanguagesRecreateUiAndPersistAuthority"
-  "com.mudlej.mjgallery.design.ReusableStateSurfacesTest#loadingStateExposesProgressAndCancelAction"
-  "com.mudlej.mjgallery.design.ReusableStateSurfacesTest#emptyStateExposesIndependentMessageAndAction"
-  "com.mudlej.mjgallery.design.ReusableStateSurfacesTest#permissionStateRequestsItsTypedScope"
-  "com.mudlej.mjgallery.design.ReusableStateSurfacesTest#errorStateRetriesWithoutAProductionFakeRoot"
-  "com.mudlej.mjgallery.diagnostics.DiagnosticFileProviderTest#providerIsDedicatedNonExportedReadOnlyAndChooserUsesClipData"
-  "com.mudlej.mjgallery.diagnostics.DiagnosticFileProviderTest#providerDeniesExpiredAndFutureInvalidExportsWithoutWaiting"
-  "com.mudlej.mjgallery.diagnostics.DiagnosticFileProviderTest#shareRequestRejectsExpiredMissingAndUnreadableArchivesBeforeLaunchingChooser"
-  "com.mudlej.mjgallery.diagnostics.DiagnosticFileProviderTest#providerCannotCreateUriOutsideDiagnosticExports"
-  "com.mudlej.mjgallery.feature.browse.BrowseScreenTest#authorityUnavailableMountsOnlyRootChrome"
-  "com.mudlej.mjgallery.feature.browse.BrowseScreenTest#spaceTogglesSelectionAndEnterOpensAcrossGridAndListWhileFocusIsRestored"
-  "com.mudlej.mjgallery.feature.browse.BrowseScreenTest#horizontalHingeKeepsHeaderCompactPermissionActionTouchSafeAndSampleBodyOnly"
-  "com.mudlej.mjgallery.feature.browse.BrowseScreenTest#verticalHingeDistributesReadyContentAcrossBothSafeBodyRegions"
-  "com.mudlej.mjgallery.feature.memories.MemoriesScreenTest#authorityUnavailableMountsOnlyRootHeader"
-  "com.mudlej.mjgallery.feature.memories.MemoriesScreenTest#memoryCardMergesStateWithExactlyOneVisibleOpenAction"
-  "com.mudlej.mjgallery.feature.memories.MemoriesScreenTest#verticalHingeKeepsCompactHeaderAndFlowsCardsThroughSafeRegions"
-  "com.mudlej.mjgallery.integration.RootFeatureRouteTest#everyRootShowsItsTitleAndPermissionCtaDispatchesToTheAppCallback"
-  "com.mudlej.mjgallery.integration.RootFeatureRouteTest#grantedAccessShowsRootChromeWithoutFabricatingAStageOneLibraryOutcome"
+  "com.samiiino.gallery.design.ReusableStateSurfacesTest#loadingStateExposesProgressAndCancelAction"
+  "com.samiiino.gallery.design.ReusableStateSurfacesTest#emptyStateExposesIndependentMessageAndAction"
+  "com.samiiino.gallery.design.ReusableStateSurfacesTest#permissionStateRequestsItsTypedScope"
+  "com.samiiino.gallery.design.ReusableStateSurfacesTest#errorStateRetriesWithoutAProductionFakeRoot"
+  "com.samiiino.gallery.diagnostics.DiagnosticFileProviderTest#providerIsDedicatedNonExportedReadOnlyAndChooserUsesClipData"
+  "com.samiiino.gallery.diagnostics.DiagnosticFileProviderTest#providerDeniesExpiredAndFutureInvalidExportsWithoutWaiting"
+  "com.samiiino.gallery.diagnostics.DiagnosticFileProviderTest#shareRequestRejectsExpiredMissingAndUnreadableArchivesBeforeLaunchingChooser"
+  "com.samiiino.gallery.diagnostics.DiagnosticFileProviderTest#providerCannotCreateUriOutsideDiagnosticExports"
+  "com.samiiino.gallery.feature.browse.BrowseScreenTest#authorityUnavailableMountsOnlyRootChrome"
+  "com.samiiino.gallery.feature.browse.BrowseScreenTest#spaceTogglesSelectionAndEnterOpensAcrossGridAndListWhileFocusIsRestored"
+  "com.samiiino.gallery.feature.browse.BrowseScreenTest#horizontalHingeKeepsHeaderCompactPermissionActionTouchSafeAndSampleBodyOnly"
+  "com.samiiino.gallery.feature.browse.BrowseScreenTest#verticalHingeDistributesReadyContentAcrossBothSafeBodyRegions"
+  "com.samiiino.gallery.feature.memories.MemoriesScreenTest#authorityUnavailableMountsOnlyRootHeader"
+  "com.samiiino.gallery.feature.memories.MemoriesScreenTest#memoryCardMergesStateWithExactlyOneVisibleOpenAction"
+  "com.samiiino.gallery.feature.memories.MemoriesScreenTest#verticalHingeKeepsCompactHeaderAndFlowsCardsThroughSafeRegions"
+  "com.samiiino.gallery.integration.RootFeatureRouteTest#everyRootShowsItsTitleAndPermissionCtaDispatchesToTheAppCallback"
+  "com.samiiino.gallery.integration.RootFeatureRouteTest#grantedAccessShowsRootChromeWithoutFabricatingAStageOneLibraryOutcome"
 )
 declare -a diagnostics_api36_expected_tests=()
 if (( api >= 36 )); then
   diagnostics_api36_expected_tests=(
-    "com.mudlej.mjgallery.diagnostics.AndroidProcessExitSourceTest#anrFingerprintDoesNotDependOnOptionalEvidenceAvailabilityOrReadSuccess"
-    "com.mudlej.mjgallery.diagnostics.AndroidProcessExitSourceTest#traceAcquisitionIOExceptionIsUnavailableEvidenceAndDoesNotEscape"
-    "com.mudlej.mjgallery.diagnostics.AndroidProcessExitSourceTest#nativeFingerprintDoesNotDependOnTombstonePresenceOrReadSuccess"
-    "com.mudlej.mjgallery.diagnostics.AndroidProcessExitSourceTest#malformedNativeTombstoneIsBoundedAndDoesNotAffectFingerprint"
-    "com.mudlej.mjgallery.diagnostics.AndroidProcessExitSourceTest#processSummaryPayloadDoesNotAffectScalarFingerprint"
-    "com.mudlej.mjgallery.diagnostics.AndroidProcessExitSourceTest#distinctScalarExitIdentityProducesDistinctFingerprints"
+    "com.samiiino.gallery.diagnostics.AndroidProcessExitSourceTest#anrFingerprintDoesNotDependOnOptionalEvidenceAvailabilityOrReadSuccess"
+    "com.samiiino.gallery.diagnostics.AndroidProcessExitSourceTest#traceAcquisitionIOExceptionIsUnavailableEvidenceAndDoesNotEscape"
+    "com.samiiino.gallery.diagnostics.AndroidProcessExitSourceTest#nativeFingerprintDoesNotDependOnTombstonePresenceOrReadSuccess"
+    "com.samiiino.gallery.diagnostics.AndroidProcessExitSourceTest#malformedNativeTombstoneIsBoundedAndDoesNotAffectFingerprint"
+    "com.samiiino.gallery.diagnostics.AndroidProcessExitSourceTest#processSummaryPayloadDoesNotAffectScalarFingerprint"
+    "com.samiiino.gallery.diagnostics.AndroidProcessExitSourceTest#distinctScalarExitIdentityProducesDistinctFingerprints"
   )
 fi
 ordinary_control_selector=$(IFS=,; printf '%s' "${ordinary_expected_tests[*]}")
 readonly ordinary_control_selector
 declare -ar diagnostics_expected_tests=(
-  "com.mudlej.mjgallery.diagnostics.AndroidProcessExitSourceTest#platformRuntimeExceptionIsTypedAndLaterExplicitCallRetries"
-  "com.mudlej.mjgallery.diagnostics.DiagnosticMetadataStoreTest#metadataRewriteReservesAtomicBackupAndRejectsOneByteOverCap"
-  "com.mudlej.mjgallery.diagnostics.DiagnosticMetadataStoreTest#pendingClearMarkerSurvivesAtomicMetadataRoundTrip"
-  "com.mudlej.mjgallery.diagnostics.LocalDiagnosticRecorderClearTest#clearFailsClosedAndPreservesEpochWhenExitHistoryCannotBeRead"
-  "com.mudlej.mjgallery.diagnostics.LocalDiagnosticRecorderClearTest#clearFailureAtEveryDurableBoundaryCompletesWithoutDeletingPostBarrierRecords"
-  "com.mudlej.mjgallery.diagnostics.LocalDiagnosticRecorderClearTest#processDeathAtEveryClearBoundaryIsCompletedOnReopen"
-  "com.mudlej.mjgallery.diagnostics.LocalDiagnosticRecorderClearTest#recreatedSummaryReconstructsRetainedExitWithoutANewSourceRecord"
-  "com.mudlej.mjgallery.diagnostics.LocalDiagnosticRecorderClearTest#newestOfMultipleImportedExitsRemainsTheSummaryCategory"
-  "com.mudlej.mjgallery.diagnostics.LocalDiagnosticRecorderClearTest#processExitImportFailureRemainsDegradedUntilASuccessfulRetry"
+  "com.samiiino.gallery.diagnostics.AndroidProcessExitSourceTest#platformRuntimeExceptionIsTypedAndLaterExplicitCallRetries"
+  "com.samiiino.gallery.diagnostics.DiagnosticMetadataStoreTest#metadataRewriteReservesAtomicBackupAndRejectsOneByteOverCap"
+  "com.samiiino.gallery.diagnostics.DiagnosticMetadataStoreTest#pendingClearMarkerSurvivesAtomicMetadataRoundTrip"
+  "com.samiiino.gallery.diagnostics.LocalDiagnosticRecorderClearTest#clearFailsClosedAndPreservesEpochWhenExitHistoryCannotBeRead"
+  "com.samiiino.gallery.diagnostics.LocalDiagnosticRecorderClearTest#clearFailureAtEveryDurableBoundaryCompletesWithoutDeletingPostBarrierRecords"
+  "com.samiiino.gallery.diagnostics.LocalDiagnosticRecorderClearTest#processDeathAtEveryClearBoundaryIsCompletedOnReopen"
+  "com.samiiino.gallery.diagnostics.LocalDiagnosticRecorderClearTest#recreatedSummaryReconstructsRetainedExitWithoutANewSourceRecord"
+  "com.samiiino.gallery.diagnostics.LocalDiagnosticRecorderClearTest#newestOfMultipleImportedExitsRemainsTheSummaryCategory"
+  "com.samiiino.gallery.diagnostics.LocalDiagnosticRecorderClearTest#processExitImportFailureRemainsDegradedUntilASuccessfulRetry"
   "${diagnostics_api36_expected_tests[@]}"
 )
 diagnostics_control_selector=$(IFS=,; printf '%s' "${diagnostics_expected_tests[*]}")
 readonly diagnostics_control_selector
 declare -ar benchmark_expected_tests=(
-  "com.mudlej.mjgallery.benchmark.BaselineProfileProducer#produceStageZeroStartupProfile"
-  "com.mudlej.mjgallery.benchmark.StageZeroMacrobenchmark#targetVariantIsExact"
-  "com.mudlej.mjgallery.benchmark.StageZeroMacrobenchmark#coldStartAndConfigurationChangeRemainInteractive"
-  "com.mudlej.mjgallery.benchmark.StageZeroMacrobenchmark#diagnosticExportBecomesReadyWithoutLaunchingSharesheet"
+  "com.samiiino.gallery.benchmark.BaselineProfileProducer#produceStageZeroStartupProfile"
+  "com.samiiino.gallery.benchmark.StageZeroMacrobenchmark#targetVariantIsExact"
+  "com.samiiino.gallery.benchmark.StageZeroMacrobenchmark#coldStartAndConfigurationChangeRemainInteractive"
+  "com.samiiino.gallery.benchmark.StageZeroMacrobenchmark#diagnosticExportBecomesReadyWithoutLaunchingSharesheet"
 )
 benchmark_control_selector=$(IFS=,; printf '%s' "${benchmark_expected_tests[*]}")
 readonly benchmark_control_selector
@@ -387,7 +387,7 @@ preflight_apk() {
 
 ensure_identity_workspace() {
   [[ -z "$identity_workspace" ]] || return 0
-  identity_workspace=$("$python" -c 'import tempfile; print(tempfile.mkdtemp(prefix="mj-connected-identity-"))') ||
+  identity_workspace=$("$python" -c 'import tempfile; print(tempfile.mkdtemp(prefix="gallery-connected-identity-"))') ||
     fail "could not create installed-artifact verification workspace"
   [[ "$identity_workspace" == /* && -d "$identity_workspace" ]] ||
     fail "identity workspace was not created at an absolute path"
@@ -568,13 +568,13 @@ launch_target_process() {
   output=$(adb_shell am start -W \
     -a android.intent.action.MAIN \
     -c android.intent.category.LAUNCHER \
-    -n "$app_package/com.mudlej.mjgallery.MainActivity" 2>&1) || {
+    -n "$app_package/com.samiiino.gallery.MainActivity" 2>&1) || {
     printf '%s\n' "$output" >&2
     fail "could not launch target process for external lifecycle control"
   }
   printf '%s\n' "$output"
   [[ "$output" == *"Status: ok"* &&
-    "$output" == *"Activity: $app_package/com.mudlej.mjgallery.MainActivity"* ]] ||
+    "$output" == *"Activity: $app_package/com.samiiino.gallery.MainActivity"* ]] ||
     fail "target process launch did not reach the exact production activity"
 }
 kill_background_target_preserving_task() {
@@ -636,19 +636,19 @@ prepare_benchmark_controller_apk() {
   [[ -f "$benchmark_unsigned_apk" ]] ||
     fail "benchmark assembly did not produce its unsigned controller APK"
   if [[ -z "$controller_signing_workspace" ]]; then
-    controller_signing_workspace=$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-controller-signing.XXXXXXXX") ||
+    controller_signing_workspace=$(mktemp -d "${TMPDIR:-/tmp}/gallery-controller-signing.XXXXXXXX") ||
       fail "could not create the controller signing workspace"
     "$keytool" \
       -genkeypair \
-      -alias mj-stage-zero-controller \
+      -alias gallery-stage-zero-controller \
       -keyalg RSA \
       -keysize 3072 \
       -validity 2 \
-      -dname "CN=MJ Gallery Stage Zero Controller" \
+      -dname "CN=Gallery Stage Zero Controller" \
       -keystore "$controller_signing_workspace/controller.p12" \
       -storetype PKCS12 \
-      -storepass mj-stage-zero-controller \
-      -keypass mj-stage-zero-controller \
+      -storepass gallery-stage-zero-controller \
+      -keypass gallery-stage-zero-controller \
       -noprompt >/dev/null 2>&1 ||
       fail "could not generate the ephemeral controller signing identity"
   fi
@@ -657,8 +657,8 @@ prepare_benchmark_controller_apk() {
   "$apksigner" sign \
     --ks "$controller_signing_workspace/controller.p12" \
     --ks-type PKCS12 \
-    --ks-pass pass:mj-stage-zero-controller \
-    --key-pass pass:mj-stage-zero-controller \
+    --ks-pass pass:gallery-stage-zero-controller \
+    --key-pass pass:gallery-stage-zero-controller \
     --out "$benchmark_apk" \
     "$benchmark_unsigned_apk" ||
     fail "could not sign the external controller APK"
@@ -691,7 +691,7 @@ grant_full_media_permissions() {
 }
 delete_timeline_grid_proof_rows() {
   adb_shell \
-    "content delete --uri content://media/external_primary/images/media --where \"_display_name LIKE 'mj-grid-proof-%'\"" \
+    "content delete --uri content://media/external_primary/images/media --where \"_display_name LIKE 'gallery-grid-proof-%'\"" \
     >/dev/null
 }
 
@@ -839,8 +839,8 @@ wait_for_exact_accessibility_state() {
   wait_for_enabled_accessibility_services "$expected_enabled" || return
   run_instrumentation \
     "$accessibility_state_class#verifyExactAccessibilityServiceState" \
-    -e mjExpectedEnabledAccessibilityServices "$(accessibility_components_argument "$expected_enabled")" \
-    -e mjExpectedBoundAccessibilityServices "$(accessibility_components_argument "$expected_bound")"
+    -e galleryExpectedEnabledAccessibilityServices "$(accessibility_components_argument "$expected_enabled")" \
+    -e galleryExpectedBoundAccessibilityServices "$(accessibility_components_argument "$expected_bound")"
 }
 
 verify_real_accessibility_service() {
@@ -859,7 +859,7 @@ verify_real_accessibility_service() {
     fail "configured accessibility service did not become the exact enabled and bound singleton: $service"
   run_instrumentation \
     "$real_accessibility_class#verifyRealAccessibilityServiceIsActive" \
-    -e mjExpectedAccessibilityService "$service" \
+    -e galleryExpectedAccessibilityService "$service" \
     "$@"
   restore_setting secure enabled_accessibility_services "$enabled_accessibility_services" ||
     fail "could not restore accessibility services after $service control"
@@ -1092,35 +1092,35 @@ force_stop_target
 log_phase "durable cold-start navigation restoration seed"
 run_restoration_instrumentation \
   "$restoration_class#seedSettingsOverMemoriesAndBackgroundTask" \
-  -e mjTargetPackage "$app_package"
+  -e galleryTargetPackage "$app_package"
 remove_target_task_preserving_data
 printf 'removed the %s launcher task and process while retaining package data\n' "$app_package"
 log_phase "durable cold-start navigation restoration verify"
 run_restoration_instrumentation \
   "$restoration_class#verifySettingsOverMemoriesRestored" \
-  -e mjTargetPackage "$app_package"
+  -e galleryTargetPackage "$app_package"
 
 log_phase "true process-death retained Settings state seed"
 run_restoration_instrumentation \
   "$restoration_class#seedRetainedSettingsQueryAndBackgroundTask" \
-  -e mjTargetPackage "$app_package"
+  -e galleryTargetPackage "$app_package"
 kill_background_target_preserving_task
 printf 'killed background %s process while retaining its launcher task\n' "$app_package"
 log_phase "true process-death retained Settings state verify"
 run_restoration_instrumentation \
   "$restoration_class#verifyRetainedSettingsQueryRestored" \
-  -e mjTargetPackage "$app_package"
+  -e galleryTargetPackage "$app_package"
 
 log_phase "true process-death diagnostic export seed"
 run_restoration_instrumentation \
   "$restoration_class#seedReadyDiagnosticExportAndBackgroundTask" \
-  -e mjTargetPackage "$app_package"
+  -e galleryTargetPackage "$app_package"
 kill_background_target_preserving_task
 printf 'killed background %s process with a ready diagnostic export\n' "$app_package"
 log_phase "true process-death diagnostic export Review verify"
 run_restoration_instrumentation \
   "$restoration_class#verifyDiagnosticExportRestoredToReview" \
-  -e mjTargetPackage "$app_package"
+  -e galleryTargetPackage "$app_package"
 
 process_exit_clear_output=$(adb_shell pm clear "$app_package" 2>&1) || {
   printf '%s\n' "$process_exit_clear_output" >&2
@@ -1136,10 +1136,10 @@ process_exit_baseline_output=$(
 )
 printf '%s\n' "$process_exit_baseline_output"
 process_exit_baseline_cursor=$(
-  instrumentation_receipt_value "$process_exit_baseline_output" mjProcessExitCursor
+  instrumentation_receipt_value "$process_exit_baseline_output" galleryProcessExitCursor
 ) || fail "real process-exit baseline did not return exactly one durable cursor receipt"
 process_exit_baseline_count=$(
-  instrumentation_receipt_value "$process_exit_baseline_output" mjProcessExitRecordCount
+  instrumentation_receipt_value "$process_exit_baseline_output" galleryProcessExitRecordCount
 ) || fail "real process-exit baseline did not return exactly one record-count receipt"
 [[ "$process_exit_baseline_cursor" == - ]] ||
   fail "real process-exit baseline cursor was not empty after the controlled clear"
@@ -1171,21 +1171,21 @@ log_phase "real process-exit diagnostic import"
 process_exit_import_output=$(
   run_instrumentation \
     "$process_exit_class#importRealProcessExit" \
-    -e mjProcessExitBaselineCursor "$process_exit_baseline_cursor" \
-    -e mjProcessExitKillWallStart "$process_exit_wall_start" \
-    -e mjProcessExitKillWallEnd "$process_exit_wall_end" \
-    -e mjProcessExitKillElapsedStart "$process_exit_elapsed_start" \
-    -e mjProcessExitKillElapsedEnd "$process_exit_elapsed_end"
+    -e galleryProcessExitBaselineCursor "$process_exit_baseline_cursor" \
+    -e galleryProcessExitKillWallStart "$process_exit_wall_start" \
+    -e galleryProcessExitKillWallEnd "$process_exit_wall_end" \
+    -e galleryProcessExitKillElapsedStart "$process_exit_elapsed_start" \
+    -e galleryProcessExitKillElapsedEnd "$process_exit_elapsed_end"
 )
 printf '%s\n' "$process_exit_import_output"
 process_exit_imported_cursor=$(
-  instrumentation_receipt_value "$process_exit_import_output" mjProcessExitCursor
+  instrumentation_receipt_value "$process_exit_import_output" galleryProcessExitCursor
 ) || fail "real process-exit import did not return exactly one durable cursor receipt"
 process_exit_fingerprint=$(
-  instrumentation_receipt_value "$process_exit_import_output" mjProcessExitFingerprint
+  instrumentation_receipt_value "$process_exit_import_output" galleryProcessExitFingerprint
 ) || fail "real process-exit import did not return exactly one fingerprint receipt"
 process_exit_timestamp=$(
-  instrumentation_receipt_value "$process_exit_import_output" mjProcessExitTimestamp
+  instrumentation_receipt_value "$process_exit_import_output" galleryProcessExitTimestamp
 ) || fail "real process-exit import did not return exactly one timestamp receipt"
 [[ "$process_exit_imported_cursor" =~ ^[A-Za-z0-9_-]{43}(,[A-Za-z0-9_-]{43})*$ ]] ||
   fail "real process-exit import returned a malformed durable cursor"
@@ -1208,22 +1208,22 @@ process_exit_restart_pid=$(adb_shell pidof "$app_package" 2>/dev/null || true)
 force_stop_target
 run_instrumentation \
   "$process_exit_class#verifyProcessExitDurabilityAndExport" \
-  -e mjExpectedProcessExitCursor "$process_exit_imported_cursor" \
-  -e mjExpectedProcessExitFingerprint "$process_exit_fingerprint" \
-  -e mjExpectedProcessExitTimestamp "$process_exit_timestamp"
+  -e galleryExpectedProcessExitCursor "$process_exit_imported_cursor" \
+  -e galleryExpectedProcessExitFingerprint "$process_exit_fingerprint" \
+  -e galleryExpectedProcessExitTimestamp "$process_exit_timestamp"
 
 log_phase "higher-version upgrade restoration seed"
 run_restoration_instrumentation \
   "$restoration_class#seedSettingsOverMemoriesAndBackgroundTask" \
-  -e mjTargetPackage "$app_package"
+  -e galleryTargetPackage "$app_package"
 default_artifact_dirty=true
-./gradlew "${common_args[@]}" -PmjDebugVersionCode=2 :app:assembleDebug
+./gradlew "${common_args[@]}" -PgalleryDebugVersionCode=2 :app:assembleDebug
 install_apk "$base_apk" "$app_package" "" "" "$debug_signer_digest"
 log_phase "higher-version upgrade restoration verify"
 run_restoration_instrumentation \
   "$restoration_class#verifySettingsOverMemoriesRestored" \
-  -e mjTargetPackage "$app_package" \
-  -e mjExpectedMinVersionCode 2
+  -e galleryTargetPackage "$app_package" \
+  -e galleryExpectedMinVersionCode 2
 
 adb_device uninstall "$app_package" >/dev/null
 ./gradlew "${common_args[@]}" :app:assembleDebug
@@ -1347,10 +1347,10 @@ install_apk \
 log_phase "post-reinstall absence assertions"
 run_instrumentation \
   "$backup_class#verifyExcludedStateWasNotTransferred" \
-  -e mjSeededEpoch "$seeded_epoch" \
-  -e mjSeededKeyDigest "$seeded_key_digest" \
-  -e mjSeededShards "$seeded_shards" \
-  -e mjSeededMarker "$seeded_marker"
+  -e gallerySeededEpoch "$seeded_epoch" \
+  -e gallerySeededKeyDigest "$seeded_key_digest" \
+  -e gallerySeededShards "$seeded_shards" \
+  -e gallerySeededMarker "$seeded_marker"
 printf 'verified absent/default: DataStore preferences, seeded diagnostic shards/metadata/token key/epoch, credential/device-protected databases and preferences, root/file/external markers\n'
 
 log_phase "exact minified production release export and Sharesheet grant"
@@ -1363,7 +1363,7 @@ keytool=$("$python" -c 'import pathlib; print(pathlib.Path("/usr/bin/java").reso
 [[ "$keytool" == /* && -x "$keytool" ]] ||
   fail "content-pinned Java keytool is unavailable"
 
-release_workspace=$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-release-control.XXXXXXXX") ||
+release_workspace=$(mktemp -d "${TMPDIR:-/tmp}/gallery-release-control.XXXXXXXX") ||
   fail "could not create the ephemeral release signing workspace"
 canonical_release_workspace=$(cd "$release_workspace" && pwd -P) ||
   fail "could not resolve the ephemeral release signing workspace"
@@ -1372,7 +1372,7 @@ release_workspace=$canonical_release_workspace
   fail "ephemeral release signing workspace must be outside the repository"
 chmod 700 "$release_workspace" || fail "could not restrict the ephemeral release signing workspace"
 [[ -n "$release_handoff" && "$release_handoff" == /* ]] ||
-  fail "MJ_GALLERY_RELEASE_HANDOFF must name the absolute protected isolated-release handoff"
+  fail "GALLERY_GALLERY_RELEASE_HANDOFF must name the absolute protected isolated-release handoff"
 handoff_verification=$(
   "$python" "$repo_root/scripts/verify-isolated-release.py" --verify-handoff "$release_handoff"
 ) || fail "isolated-release handoff verification failed"
@@ -1382,7 +1382,7 @@ while IFS=$'\t' read -r marker name digest extra; do
     fail "isolated-release verifier emitted malformed expected evidence"
   case "$name" in
     release-unsigned.apk | release-androidTest.apk | release-control.lockfile | \
-      release-dependencies.tsv | release-licenses.tsv | mj-gallery.cdx.json | release-native.tsv) ;;
+      release-dependencies.tsv | release-licenses.tsv | gallery.cdx.json | release-native.tsv) ;;
     *) fail "isolated-release verifier emitted an unexpected handoff artifact: $name" ;;
   esac
   [[ -z ${handoff_expected_hashes[$name]+present} ]] ||
@@ -1437,7 +1437,7 @@ control_source_hash=$(file_sha256 "$release_test_apk") ||
   "$control_copy_hash" == "$control_expected_hash" ]] ||
   fail "release control APK source/copy differs from the immutable isolated-proof hash"
 
-ephemeral_password=mj-stage-zero-ephemeral
+ephemeral_password=gallery-stage-zero-ephemeral
 "$keytool" \
   -genkeypair \
   -noprompt \
@@ -1449,7 +1449,7 @@ ephemeral_password=mj-stage-zero-ephemeral
   -keyalg RSA \
   -keysize 3072 \
   -validity 1 \
-  -dname "CN=MJ Gallery Stage Zero Release Control" >/dev/null 2>&1 ||
+  -dname "CN=Gallery Stage Zero Release Control" >/dev/null 2>&1 ||
   fail "could not generate the ephemeral release signing key"
 "$apksigner" sign \
   --ks "$keystore" \

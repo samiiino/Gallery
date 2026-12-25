@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_security">Privacy &amp; lock</string>
+    <string name="settings_security_summary">App lock and screen protection</string>
+    <string name="settings_app_lock">App lock</string>
+    <string name="settings_app_lock_summary">Unlock with fingerprint, face or screen lock</string>
+    <string name="settings_lock_off">Off</string>
+    <string name="settings_lock_immediately">Immediately after leaving</string>
+    <string name="settings_lock_30s">After 30 seconds</string>
+    <string name="settings_lock_1m">After 1 minute</string>
+    <string name="settings_lock_2m">After 2 minutes</string>
+    <string name="settings_lock_5m">After 5 minutes</string>
+    <string name="settings_lock_10m">After 10 minutes</string>
+    <string name="settings_lock_30m">After 30 minutes</string>
+    <string name="settings_lock_hide_preview">Hide preview in recent apps</string>
+    <string name="settings_lock_hide_preview_summary">Works while app lock is on</string>
+    <string name="settings_block_screenshots">Block screenshots</string>
+    <string name="settings_block_screenshots_summary">Stop screenshots and screen recording inside the app</string>
+    <string name="settings_keywords_security">lock password fingerprint face biometric privacy screenshot secure</string>
+    <string name="settings_performance_mode">Performance mode</string>
+    <string name="settings_performance_mode_summary">Battery saver uses less memory and simpler motion. Restart the app to apply fully.</string>
+    <string name="settings_performance_auto">Automatic</string>
+    <string name="settings_performance_saver">Battery saver (low-end phones)</string>
+    <string name="settings_performance_full">Full quality</string>
+    <string name="settings_keywords_performance">speed lag smooth memory low end battery refresh</string>
+    <string name="settings_transition_style">Transition style</string>
+    <string name="settings_transition_style_summary">How screens move when you navigate</string>
+    <string name="settings_transition_smooth">Smooth slide</string>
+    <string name="settings_transition_subtle">Subtle</string>
+    <string name="settings_transition_fade">Fade only</string>
+    <string name="settings_animation_speed">Animation speed</string>
+    <string name="settings_animation_speed_summary">Length of screen transitions</string>
+    <string name="settings_speed_fast">Fast</string>
+    <string name="settings_speed_normal">Normal</string>
+    <string name="settings_speed_relaxed">Relaxed</string>
+    <string name="settings_high_refresh">Highest refresh rate</string>
+    <string name="settings_high_refresh_summary">Ask for 90 or 120 Hz on screens that support it</string>
+    <string name="settings_pure_black">Pure black dark theme</string>
+    <string name="settings_pure_black_summary">Black backgrounds, which saves power on OLED screens</string>
+    <string name="settings_max_brightness">Full brightness in viewer</string>
+    <string name="settings_max_brightness_summary">Brighten the screen while viewing photos and videos</string>
+    <string name="settings_keep_awake">Keep screen on in viewer</string>
+    <string name="settings_keep_awake_summary">Do not let the screen sleep while viewing</string>
+</resources>

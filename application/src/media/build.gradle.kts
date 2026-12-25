@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-val libwebpInputs: File = file(providers.gradleProperty("mj.libwebp.inputs").orElse(rootDir.resolve("../source-inputs").path).get())
+val libwebpInputs: File = file(providers.gradleProperty("gallery.libwebp.inputs").orElse(rootDir.resolve("../source-inputs").path).get())
 val libwebpArchive: File = libwebpInputs.resolve("libwebp-1.6.0.tar.gz")
 val libwebpTree: File = libwebpInputs.resolve("libwebp-1.6.0")
 val libwebpVerified = layout.buildDirectory.file("libwebp/verified-libwebp-1.6.0.txt")
@@ -35,7 +35,7 @@ tasks.configureEach {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.media"
+    namespace = "com.samiiino.gallery.media"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "media_"
@@ -50,7 +50,7 @@ android {
         }
         externalNativeBuild {
             cmake {
-                arguments += listOf("-DMJ_LIBWEBP_SOURCE=${libwebpTree.path}", "-DANDROID_STL=none")
+                arguments += listOf("-DGALLERY_LIBWEBP_SOURCE=${libwebpTree.path}", "-DANDROID_STL=none")
             }
         }
     }

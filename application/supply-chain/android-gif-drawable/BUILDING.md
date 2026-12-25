@@ -4,7 +4,7 @@ This is development dependency admission, not release or physical qualification.
 `../native-sources.json` binds the Maven Central AAR, exact upstream source archive,
 four native payload hashes, bundled notices, and ReLinker source. Download source
 inputs explicitly before an offline build; Gradle/CMake must not fetch native
-source. No MJ patches, vendored binaries, alternate GIF decoder, or network loader
+source. No Gallery patches, vendored binaries, alternate GIF decoder, or network loader
 are introduced.
 
 ## Corresponding Source
@@ -24,7 +24,7 @@ are introduced.
 
 The upstream source pins **NDK 29.0.14206865**, **CMake 4.1.2**, C11, Android API 21,
 and no C++ STL. These are the dependency's upstream build inputs, not changes to
-MJ Gallery's NDK 28.2.13676358/CMake 3.22.1/C++17 baseline. The AAR's Android ELF
+Gallery's NDK 28.2.13676358/CMake 3.22.1/C++17 baseline. The AAR's Android ELF
 notes identify r29/build 14206865, matching the source pins.
 
 For each of `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`, use the checksum-verified,
@@ -53,12 +53,12 @@ Gradle 9.2.1, AGP 8.13.2, SDK 36, and the upstream toolchain. ReLinker is a Java
 Android library with no runtime dependencies or native payload; its tagged build
 uses AGP 4.2.2, SDK 30, Java 8 source level and `:relinker:assembleRelease`.
 Preseed reviewed build-tool/plugin inputs before `--offline`; upstream publishing,
-sample and test dependencies are not additions to MJ Gallery's runtime graph.
-The upstream repositories/build scripts are research material, not imported MJ
+sample and test dependencies are not additions to Gallery's runtime graph.
+The upstream repositories/build scripts are research material, not imported Gallery
 build logic or permission to use the Plugin Portal in production.
 
 This recipe and complete source establish the rebuild path, not byte identity
-with the published AAR. The admission host has only MJ's r28/CMake 3.22.1, so an
+with the published AAR. The admission host has only Gallery's r28/CMake 3.22.1, so an
 upstream-toolchain rebuild and independent reproducibility comparison were not
 performed. A source-buildability check **did** compile and strip the unmodified
 native target for all four ABIs with the installed NDK 28.2.13676358/CMake 3.22.1,
@@ -72,9 +72,9 @@ allowlisted hashes with local rebuild outputs without review.
 ## Adapter and Release Gates
 
 Only `:media` declares the dependency. Use public `GifDecoder` frame operations
-behind the MJ adapter. Native parsing normalizes 0/10 ms delays, and seeks reset
+behind the Gallery adapter. Native parsing normalizes 0/10 ms delays, and seeks reset
 native loop state, so `getDuration`/`getFrameDuration` and the `GifDrawable` clock
-are not source-timing authority; MJ must own the raw timeline and loop state.
+are not source-timing authority; Gallery must own the raw timeline and loop state.
 
 The AAR consumer rule keeps the JNI-created `GifIOException(int, String)` and
 suppresses optional AndroidX annotation warnings. Default Android optimizer rules

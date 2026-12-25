@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.feature.memories"
+    namespace = "com.samiiino.gallery.feature.memories"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "memories_"

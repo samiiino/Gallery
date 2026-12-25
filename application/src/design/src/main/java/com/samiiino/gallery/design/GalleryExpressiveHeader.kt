@@ -1,0 +1,238 @@
+package com.samiiino.gallery.design
+
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.rememberScrollableState
+import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.collectLatest
+
+const val GALLERY_LARGE_HEADER_TAG = "gallery-large-header"
+
+private val HeaderTitleSizes = listOf(34.sp, 30.sp, 26.sp, 22.sp)
+private val HeaderTitleLine = 42.sp
+private val HeaderSupportingLine = 20.sp
+private val HeaderTop = 4.dp
+private val HeaderGap = 2.dp
+private val HeaderBottom = 14.dp
+
+@Stable
+class GalleryHeaderScroll internal constructor(private val titlePx: Float) : NestedScrollConnection {
+    var heightPx by mutableFloatStateOf(titlePx)
+        private set
+    private var taken by mutableFloatStateOf(0f)
+    private var bodyAtTop by mutableStateOf({ true })
+    private var bound = false
+    private var body by mutableFloatStateOf(Float.POSITIVE_INFINITY)
+    internal var bodyPx: Float
+        get() = body
+        set(value) {
+            if (value == body) return
+            body = value
+            if (!bound) taken = taken.coerceAtMost(limit(heightPx))
+        }
+
+    val collapsedPx: Float get() = if (bodyAtTop()) taken else heightPx
+
+    internal val tall: Boolean get() = heightPx > bodyPx
+
+    private fun limit(height: Float): Float =
+        if (bound || bodyPx == Float.POSITIVE_INFINITY) height else (height - bodyPx).coerceIn(0f, height)
+
+    fun collapsed(): Float = (collapsedPx / titlePx).coerceIn(0f, 1f)
+
+    fun resize(heightPx: Float) {
+        val next = heightPx.coerceAtLeast(titlePx)
+        taken = when {
+            !bodyAtTop() -> next
+            taken > 0f -> (taken + next - this.heightPx).coerceIn(0f, limit(next))
+            else -> 0f
+        }
+        this.heightPx = next
+    }
+
+    internal fun bind(atTop: () -> Boolean) {
+        bodyAtTop = atTop
+        bound = true
+    }
+
+    internal fun unbind() {
+        bodyAtTop = { true }
+        bound = false
+        taken = 0f
+    }
+
+    internal suspend fun settle(atTop: Boolean, scrollable: Boolean) {
+        if (!atTop) taken = heightPx
+        else if (taken >= heightPx && scrollable) animate(heightPx, 0f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) { value, _ ->
+            taken = value
+        }
+    }
+
+    override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+        val limit = limit(heightPx)
+        if (available.y >= 0f || !bodyAtTop() || taken >= limit) return Offset.Zero
+        val used = available.y.coerceAtLeast(taken - limit)
+        taken -= used
+        return Offset(0f, used)
+    }
+
+    override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+        if (available.y <= 0f || taken <= 0f) return Offset.Zero
+        if (taken > heightPx) taken = heightPx
+        val used = available.y.coerceAtMost(taken)
+        taken -= used
+        return Offset(0f, used)
+    }
+}
+
+@Composable
+fun galleryLargeHeaderHeight(): Dp = with(LocalDensity.current) {
+    HeaderTop + HeaderTitleLine.toDp() + HeaderGap + HeaderSupportingLine.toDp() + HeaderBottom
+}
+
+@Composable
+fun rememberGalleryHeaderScroll(): GalleryHeaderScroll {
+    val titlePx = with(LocalDensity.current) { galleryLargeHeaderHeight().toPx() }
+    return remember(titlePx) { GalleryHeaderScroll(titlePx) }
+}
+
+fun Modifier.galleryUnderHeader(scroll: GalleryHeaderScroll?): Modifier = if (scroll == null) this else this
+    .nestedScroll(scroll)
+    .offset { IntOffset(0, (scroll.heightPx - scroll.collapsedPx).roundToInt()) }
+
+@Composable
+fun GalleryScrollingHeader(scroll: GalleryHeaderScroll, bottomPx: Float, content: @Composable () -> Unit) {
+    val tall by remember(scroll) { derivedStateOf { scroll.tall } }
+    val idle = rememberScrollableState { 0f }
+    Column(
+        Modifier
+            .layout { measurable, constraints ->
+                if (constraints.hasBoundedHeight) scroll.bodyPx = constraints.maxHeight - bottomPx
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            }
+            .wrapContentHeight(Alignment.Top, unbounded = true)
+            .onSizeChanged { scroll.resize(it.height.toFloat()) }
+            .graphicsLayer { translationY = -scroll.collapsedPx }
+            .nestedScroll(scroll)
+            .scrollable(idle, Orientation.Vertical, enabled = tall),
+    ) { content() }
+}
+
+@Composable
+fun GalleryHeaderSettle(scroll: GalleryHeaderScroll?, state: LazyListState) {
+    HeaderSettle(scroll, state, { state.isScrollInProgress }, { state.canScrollForward }) {
+        state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0
+    }
+}
+
+@Composable
+fun GalleryHeaderSettle(scroll: GalleryHeaderScroll?, state: LazyGridState) {
+    HeaderSettle(scroll, state, { state.isScrollInProgress }, { state.canScrollForward }) {
+        state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0
+    }
+}
+
+@Composable
+private fun HeaderSettle(scroll: GalleryHeaderScroll?, body: Any, busy: () -> Boolean, scrollable: () -> Boolean, atTop: () -> Boolean) {
+    if (scroll == null) return
+    DisposableEffect(scroll, body) {
+        scroll.bind(atTop)
+        onDispose { scroll.unbind() }
+    }
+    LaunchedEffect(scroll, body) {
+        snapshotFlow { if (busy()) null else atTop() }.collectLatest { top -> if (top != null) scroll.settle(top, scrollable()) }
+    }
+}
+
+@Composable
+fun GalleryLargeHeader(
+    title: String,
+    supporting: String?,
+    scroll: GalleryHeaderScroll,
+    modifier: Modifier = Modifier,
+    travels: Boolean = true,
+    supportingIsHeading: Boolean = false,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(galleryLargeHeaderHeight())
+            .then(if (travels) Modifier.graphicsLayer { translationY = -scroll.collapsedPx } else Modifier)
+            .testTag(GALLERY_LARGE_HEADER_TAG)
+            .padding(start = 20.dp, end = 56.dp, top = HeaderTop, bottom = HeaderBottom),
+        verticalArrangement = Arrangement.spacedBy(HeaderGap, Alignment.Bottom),
+    ) {
+        var step by remember(title) { mutableIntStateOf(0) }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.displaySmallEmphasized.copy(
+                fontSize = HeaderTitleSizes[step],
+                lineHeight = HeaderTitleLine,
+            ),
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { if (it.hasVisualOverflow && step < HeaderTitleSizes.lastIndex) step++ },
+            modifier = Modifier.clearAndSetSemantics {},
+        )
+        Text(
+            text = supporting.orEmpty(),
+            style = MaterialTheme.typography.labelLarge.copy(lineHeight = HeaderSupportingLine),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = when {
+                supporting.isNullOrEmpty() -> Modifier.clearAndSetSemantics {}
+                supportingIsHeading -> Modifier.semantics { heading() }
+                else -> Modifier
+            },
+        )
+    }
+}

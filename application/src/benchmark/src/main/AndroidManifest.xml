@@ -6,6 +6,6 @@
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <queries>
-        <package android:name="com.mudlej.mjgallery.benchmark" />
+        <package android:name="com.samiiino.gallery.benchmark" />
     </queries>
 </manifest>

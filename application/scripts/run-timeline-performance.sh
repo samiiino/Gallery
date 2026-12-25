@@ -55,11 +55,11 @@ report="$report_dir/latest.json"
 instrumentation_output="$report_dir/${mode}-instrumentation.txt"
 target_apk="$root/src/app/build/outputs/apk/benchmark/app-benchmark.apk"
 controller_unsigned_apk="$root/src/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk"
-target_package=com.mudlej.mjgallery.benchmark
-controller_package=com.mudlej.mjgallery.benchmark.test
+target_package=com.samiiino.gallery.benchmark
+controller_package=com.samiiino.gallery.benchmark.test
 runner="$controller_package/androidx.test.runner.AndroidJUnitRunner"
-selector=com.mudlej.mjgallery.benchmark.TimelineJumpLatencyControlTest#deepTimelineJumpsMeetDevelopmentHardLimits
-cleanup_selector=com.mudlej.mjgallery.benchmark.TimelineCorpusCleanupControlTest#removeBenchmarkOwnedCorpus
+selector=com.samiiino.gallery.benchmark.TimelineJumpLatencyControlTest#deepTimelineJumpsMeetDevelopmentHardLimits
+cleanup_selector=com.samiiino.gallery.benchmark.TimelineCorpusCleanupControlTest#removeBenchmarkOwnedCorpus
 python=/usr/bin/python3.11
 [[ -x "$python" ]] || {
   printf 'required reviewed tool is unavailable: %s\n' "$python" >&2
@@ -167,7 +167,7 @@ done
   printf 'standard local Android debug keystore is unavailable: %s\n' "$debug_keystore" >&2
   exit 69
 }
-signing_workspace=$(mktemp -d "${TMPDIR:-/tmp}/mj-gallery-timeline-performance.XXXXXXXX")
+signing_workspace=$(mktemp -d "${TMPDIR:-/tmp}/gallery-timeline-performance.XXXXXXXX")
 controller_apk="$signing_workspace/controller.apk"
 
 for package in "$target_package" "$controller_package"; do

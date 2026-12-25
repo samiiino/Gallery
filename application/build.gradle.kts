@@ -1,4 +1,4 @@
-import com.mudlej.mjgallery.architecture.ProjectDependencyArchitectureTask
+import com.samiiino.gallery.architecture.ProjectDependencyArchitectureTask
 import org.gradle.api.artifacts.ProjectDependency
 import org.gradle.api.artifacts.dsl.LockMode
 import org.gradle.api.tasks.testing.Test
@@ -89,7 +89,7 @@ allprojects {
                     isReviewedToolPrerelease(candidate.group, version) &&
                         name.startsWith("_internal-unified-test-platform")
                 if (prerelease && !reviewedToolException) {
-                    reject("MJ Gallery admits stable dependencies only")
+                    reject("Gallery admits stable dependencies only")
                 }
             }
         }
@@ -97,7 +97,7 @@ allprojects {
 
     tasks.withType<Test>().configureEach {
         useJUnitPlatform()
-        val filteredRun = providers.gradleProperty("mjFilteredTestTask").orNull == path
+        val filteredRun = providers.gradleProperty("galleryFilteredTestTask").orNull == path
         onlyIf("an explicit test filter must have test classes") { task ->
             val test = task as Test
             if (filteredRun && test.candidateClassFiles.isEmpty) {

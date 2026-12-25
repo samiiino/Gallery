@@ -96,121 +96,121 @@
 }
 -keep @interface com.google.errorprone.annotations.MustBeClosed {
 }
--keep class com.mudlej.mjgallery.MainActivity {
-  public com.mudlej.mjgallery.preferences.PreferenceStore getPreferenceStore();
+-keep class com.samiiino.gallery.MainActivity {
+  public com.samiiino.gallery.preferences.PreferenceStore getPreferenceStore();
 }
--keep class com.mudlej.mjgallery.MjGalleryApplication {
-  public com.mudlej.mjgallery.diagnostics.DiagnosticCapability getDiagnostics();
+-keep class com.samiiino.gallery.GalleryApplication {
+  public com.samiiino.gallery.diagnostics.DiagnosticCapability getDiagnostics();
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticCapability {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticCapability {
 }
--keep enum com.mudlej.mjgallery.diagnostics.DiagnosticComponent {
-  com.mudlej.mjgallery.diagnostics.DiagnosticComponent EXPORT;
+-keep enum com.samiiino.gallery.diagnostics.DiagnosticComponent {
+  com.samiiino.gallery.diagnostics.DiagnosticComponent EXPORT;
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticEvent {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticEvent {
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticEvent$ExternalFailure {
-  public <init>(com.mudlej.mjgallery.diagnostics.DiagnosticComponent,com.mudlej.mjgallery.diagnostics.DiagnosticExternalFailureCode,com.mudlej.mjgallery.diagnostics.DiagnosticSeverity,java.lang.String,java.lang.String,com.mudlej.mjgallery.domain.media.MediaKey,int,kotlin.jvm.internal.DefaultConstructorMarker);
+-keep class com.samiiino.gallery.diagnostics.DiagnosticEvent$ExternalFailure {
+  public <init>(com.samiiino.gallery.diagnostics.DiagnosticComponent,com.samiiino.gallery.diagnostics.DiagnosticExternalFailureCode,com.samiiino.gallery.diagnostics.DiagnosticSeverity,java.lang.String,java.lang.String,com.samiiino.gallery.domain.media.MediaKey,int,kotlin.jvm.internal.DefaultConstructorMarker);
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticExport {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticExport {
   public long getEventCount();
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticExportFailure {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticExportFailure {
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticExportRequest {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticExportRequest {
 }
--keep enum com.mudlej.mjgallery.diagnostics.DiagnosticExternalFailureCode {
-  com.mudlej.mjgallery.diagnostics.DiagnosticExternalFailureCode MALFORMED_EXTERNAL_DATA;
+-keep enum com.samiiino.gallery.diagnostics.DiagnosticExternalFailureCode {
+  com.samiiino.gallery.diagnostics.DiagnosticExternalFailureCode MALFORMED_EXTERNAL_DATA;
 }
--keep enum com.mudlej.mjgallery.diagnostics.DiagnosticSeverity {
-  com.mudlej.mjgallery.diagnostics.DiagnosticSeverity ERROR;
+-keep enum com.samiiino.gallery.diagnostics.DiagnosticSeverity {
+  com.samiiino.gallery.diagnostics.DiagnosticSeverity ERROR;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticShareRequest {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticShareRequest {
   public android.content.Intent getChooserIntent();
   public android.net.Uri getContentUri();
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticShareRequestFactory {
-  public com.mudlej.mjgallery.diagnostics.DiagnosticShareRequest create(android.content.Context,com.mudlej.mjgallery.diagnostics.DiagnosticExport);
-  com.mudlej.mjgallery.diagnostics.DiagnosticShareRequestFactory INSTANCE;
+-keep class com.samiiino.gallery.diagnostics.DiagnosticShareRequestFactory {
+  public com.samiiino.gallery.diagnostics.DiagnosticShareRequest create(android.content.Context,com.samiiino.gallery.diagnostics.DiagnosticExport);
+  com.samiiino.gallery.diagnostics.DiagnosticShareRequestFactory INSTANCE;
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticSink {
-  public void record(com.mudlej.mjgallery.diagnostics.DiagnosticEvent);
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticSink {
+  public void record(com.samiiino.gallery.diagnostics.DiagnosticEvent);
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticStore {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticStore {
   public java.lang.Object clear(kotlin.coroutines.Continuation);
-  public java.lang.Object createExport(com.mudlej.mjgallery.diagnostics.DiagnosticExportRequest,kotlin.coroutines.Continuation);
-  public com.mudlej.mjgallery.diagnostics.DiagnosticExportRequest prepareExport();
+  public java.lang.Object createExport(com.samiiino.gallery.diagnostics.DiagnosticExportRequest,kotlin.coroutines.Continuation);
+  public com.samiiino.gallery.diagnostics.DiagnosticExportRequest prepareExport();
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticStoreFailure {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticStoreFailure {
 }
--keep class com.mudlej.mjgallery.domain.diagnostics.DiagnosticId {
+-keep class com.samiiino.gallery.domain.diagnostics.DiagnosticId {
   public java.lang.String unbox-impl();
-  com.mudlej.mjgallery.domain.diagnostics.DiagnosticId$Companion Companion;
+  com.samiiino.gallery.domain.diagnostics.DiagnosticId$Companion Companion;
 }
--keep class com.mudlej.mjgallery.domain.diagnostics.DiagnosticId$Companion {
+-keep class com.samiiino.gallery.domain.diagnostics.DiagnosticId$Companion {
   public arrow.core.Either create(java.lang.String);
 }
--keep enum com.mudlej.mjgallery.domain.diagnostics.OpaqueIdentifierFailure {
+-keep enum com.samiiino.gallery.domain.diagnostics.OpaqueIdentifierFailure {
 }
--keep class com.mudlej.mjgallery.domain.media.MediaKey {
-  com.mudlej.mjgallery.domain.media.MediaKey$Companion Companion;
+-keep class com.samiiino.gallery.domain.media.MediaKey {
+  com.samiiino.gallery.domain.media.MediaKey$Companion Companion;
 }
--keep class com.mudlej.mjgallery.domain.media.MediaKey$Companion {
-  public arrow.core.Either create(java.lang.String,com.mudlej.mjgallery.domain.media.MediaKind,long);
+-keep class com.samiiino.gallery.domain.media.MediaKey$Companion {
+  public arrow.core.Either create(java.lang.String,com.samiiino.gallery.domain.media.MediaKind,long);
 }
--keep enum com.mudlej.mjgallery.domain.media.MediaKeyValidationFailure {
+-keep enum com.samiiino.gallery.domain.media.MediaKeyValidationFailure {
 }
--keep enum com.mudlej.mjgallery.domain.media.MediaKind {
-  com.mudlej.mjgallery.domain.media.MediaKind IMAGE;
+-keep enum com.samiiino.gallery.domain.media.MediaKind {
+  com.samiiino.gallery.domain.media.MediaKind IMAGE;
 }
--keep enum com.mudlej.mjgallery.domain.navigation.RootDestination {
-  com.mudlej.mjgallery.domain.navigation.RootDestination MEMORIES;
-  com.mudlej.mjgallery.domain.navigation.RootDestination TRASH;
+-keep enum com.samiiino.gallery.domain.navigation.RootDestination {
+  com.samiiino.gallery.domain.navigation.RootDestination MEMORIES;
+  com.samiiino.gallery.domain.navigation.RootDestination TRASH;
 }
--keep enum com.mudlej.mjgallery.preferences.AppLocale {
-  com.mudlej.mjgallery.preferences.AppLocale ARABIC;
+-keep enum com.samiiino.gallery.preferences.AppLocale {
+  com.samiiino.gallery.preferences.AppLocale ARABIC;
 }
--keep enum com.mudlej.mjgallery.preferences.AppPalette {
+-keep enum com.samiiino.gallery.preferences.AppPalette {
 }
--keep class com.mudlej.mjgallery.preferences.AppPreferences {
-  public com.mudlej.mjgallery.preferences.TimelineGridColumnChoice getCompactTimelineGridColumns();
-  public com.mudlej.mjgallery.preferences.TimelineGridColumnChoice getExpandedTimelineGridColumns();
-  public com.mudlej.mjgallery.preferences.AppLocale getLocale();
-  public com.mudlej.mjgallery.preferences.AppPalette getPalette();
+-keep class com.samiiino.gallery.preferences.AppPreferences {
+  public com.samiiino.gallery.preferences.TimelineGridColumnChoice getCompactTimelineGridColumns();
+  public com.samiiino.gallery.preferences.TimelineGridColumnChoice getExpandedTimelineGridColumns();
+  public com.samiiino.gallery.preferences.AppLocale getLocale();
+  public com.samiiino.gallery.preferences.AppPalette getPalette();
   public java.util.List getSecondaryRoutes();
-  public com.mudlej.mjgallery.domain.navigation.RootDestination getSelectedRoot();
-  public com.mudlej.mjgallery.preferences.AppTheme getTheme();
+  public com.samiiino.gallery.domain.navigation.RootDestination getSelectedRoot();
+  public com.samiiino.gallery.preferences.AppTheme getTheme();
 }
--keep enum com.mudlej.mjgallery.preferences.AppTheme {
+-keep enum com.samiiino.gallery.preferences.AppTheme {
 }
--keep interface com.mudlej.mjgallery.preferences.PreferenceLoadState {
+-keep interface com.samiiino.gallery.preferences.PreferenceLoadState {
 }
--keep class com.mudlej.mjgallery.preferences.PreferenceLoadState$Failed {
-  public com.mudlej.mjgallery.preferences.PreferenceReadFailure getFailure();
+-keep class com.samiiino.gallery.preferences.PreferenceLoadState$Failed {
+  public com.samiiino.gallery.preferences.PreferenceReadFailure getFailure();
 }
--keep class com.mudlej.mjgallery.preferences.PreferenceLoadState$Loading {
-  com.mudlej.mjgallery.preferences.PreferenceLoadState$Loading INSTANCE;
+-keep class com.samiiino.gallery.preferences.PreferenceLoadState$Loading {
+  com.samiiino.gallery.preferences.PreferenceLoadState$Loading INSTANCE;
 }
--keep class com.mudlej.mjgallery.preferences.PreferenceLoadState$Ready {
-  public com.mudlej.mjgallery.preferences.AppPreferences getPreferences();
+-keep class com.samiiino.gallery.preferences.PreferenceLoadState$Ready {
+  public com.samiiino.gallery.preferences.AppPreferences getPreferences();
 }
--keep class com.mudlej.mjgallery.preferences.PreferenceReadFailure {
+-keep class com.samiiino.gallery.preferences.PreferenceReadFailure {
 }
--keep interface com.mudlej.mjgallery.preferences.PreferenceStore {
+-keep interface com.samiiino.gallery.preferences.PreferenceStore {
   public kotlinx.coroutines.flow.Flow getState();
-  public java.lang.Object updateLocale(com.mudlej.mjgallery.preferences.AppLocale,kotlin.coroutines.Continuation);
-  public java.lang.Object updateNavigation(com.mudlej.mjgallery.domain.navigation.RootDestination,java.util.List,kotlin.coroutines.Continuation);
-  public java.lang.Object updatePalette(com.mudlej.mjgallery.preferences.AppPalette,kotlin.coroutines.Continuation);
-  public java.lang.Object updateTheme(com.mudlej.mjgallery.preferences.AppTheme,kotlin.coroutines.Continuation);
-  public java.lang.Object updateTimelineGridColumns(com.mudlej.mjgallery.preferences.TimelineGridProfile,com.mudlej.mjgallery.preferences.TimelineGridColumnChoice,kotlin.coroutines.Continuation);
+  public java.lang.Object updateLocale(com.samiiino.gallery.preferences.AppLocale,kotlin.coroutines.Continuation);
+  public java.lang.Object updateNavigation(com.samiiino.gallery.domain.navigation.RootDestination,java.util.List,kotlin.coroutines.Continuation);
+  public java.lang.Object updatePalette(com.samiiino.gallery.preferences.AppPalette,kotlin.coroutines.Continuation);
+  public java.lang.Object updateTheme(com.samiiino.gallery.preferences.AppTheme,kotlin.coroutines.Continuation);
+  public java.lang.Object updateTimelineGridColumns(com.samiiino.gallery.preferences.TimelineGridProfile,com.samiiino.gallery.preferences.TimelineGridColumnChoice,kotlin.coroutines.Continuation);
 }
--keep class com.mudlej.mjgallery.preferences.PreferenceUpdateFailure {
+-keep class com.samiiino.gallery.preferences.PreferenceUpdateFailure {
 }
--keep enum com.mudlej.mjgallery.preferences.TimelineGridColumnChoice {
+-keep enum com.samiiino.gallery.preferences.TimelineGridColumnChoice {
 }
--keep enum com.mudlej.mjgallery.preferences.TimelineGridProfile {
-  com.mudlej.mjgallery.preferences.TimelineGridProfile COMPACT;
-  com.mudlej.mjgallery.preferences.TimelineGridProfile EXPANDED;
+-keep enum com.samiiino.gallery.preferences.TimelineGridProfile {
+  com.samiiino.gallery.preferences.TimelineGridProfile COMPACT;
+  com.samiiino.gallery.preferences.TimelineGridProfile EXPANDED;
 }
 -keep @interface kotlin.Deprecated {
   public java.lang.String message();

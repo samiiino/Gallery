@@ -1,0 +1,113 @@
+package com.samiiino.gallery.feature.settings
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.samiiino.gallery.domain.navigation.SettingTarget
+import com.samiiino.gallery.preferences.AnimationSpeed
+import com.samiiino.gallery.preferences.AppChoice
+import com.samiiino.gallery.preferences.AppLockTimeout
+import com.samiiino.gallery.preferences.PerformanceMode
+import com.samiiino.gallery.preferences.TransitionStyle
+import com.samiiino.gallery.preferences.AppToggle
+import com.samiiino.gallery.preferences.DoubleTapZoom
+import com.samiiino.gallery.preferences.MemoryPhotoTime
+import com.samiiino.gallery.preferences.PinnedMarker
+import com.samiiino.gallery.preferences.SeekStep
+import com.samiiino.gallery.preferences.StartPage
+import com.samiiino.gallery.preferences.VideoResume
+import com.samiiino.gallery.preferences.VideoStart
+
+internal val SettingTarget.toggle: AppToggle?
+    get() = when (this) {
+        SettingTarget.ROOT_SWIPE -> AppToggle.ROOT_SWIPE
+        SettingTarget.MEDIA_BADGES -> AppToggle.MEDIA_BADGES
+        SettingTarget.LAST_VIEWED_LABEL -> AppToggle.LAST_VIEWED_LABEL
+        SettingTarget.ALBUM_JUMP_BACK -> AppToggle.ALBUM_JUMP_BACK
+        SettingTarget.VIDEO_KEEP_SCREEN_ON -> AppToggle.VIDEO_KEEP_SCREEN_ON
+        SettingTarget.ANIMATED_AUTOPLAY -> AppToggle.ANIMATED_AUTOPLAY
+        SettingTarget.VIEWER_SYSTEM_BARS -> AppToggle.VIEWER_SYSTEM_BARS
+        SettingTarget.MEMORY_VIDEOS_MUTED -> AppToggle.MEMORY_VIDEOS_MUTED
+        SettingTarget.DOUBLE_TAP_ZOOM -> AppToggle.DOUBLE_TAP_STEPS
+        SettingTarget.LOCK_HIDE_PREVIEW -> AppToggle.LOCK_HIDE_PREVIEW
+        SettingTarget.BLOCK_SCREENSHOTS -> AppToggle.BLOCK_SCREENSHOTS
+        SettingTarget.PURE_BLACK -> AppToggle.PURE_BLACK
+        SettingTarget.HIGH_REFRESH -> AppToggle.HIGH_REFRESH
+        SettingTarget.VIEWER_MAX_BRIGHTNESS -> AppToggle.VIEWER_MAX_BRIGHTNESS
+        SettingTarget.VIEWER_KEEP_AWAKE -> AppToggle.VIEWER_KEEP_AWAKE
+        else -> null
+    }
+
+internal val SettingTarget.choice: AppChoice?
+    get() = when (this) {
+        SettingTarget.START_PAGE -> AppChoice.START_PAGE
+        SettingTarget.VIDEO_START -> AppChoice.VIDEO_START
+        SettingTarget.VIDEO_RESUME -> AppChoice.VIDEO_RESUME
+        SettingTarget.SEEK_STEP -> AppChoice.SEEK_STEP
+        SettingTarget.DOUBLE_TAP_ZOOM -> AppChoice.DOUBLE_TAP_ZOOM
+        SettingTarget.MEMORY_PHOTO_TIME -> AppChoice.MEMORY_PHOTO_TIME
+        SettingTarget.PINNED_MARKER -> AppChoice.PINNED_MARKER
+        SettingTarget.APP_LOCK -> AppChoice.APP_LOCK
+        SettingTarget.TRANSITION_STYLE -> AppChoice.TRANSITION_STYLE
+        SettingTarget.ANIMATION_SPEED -> AppChoice.ANIMATION_SPEED
+        SettingTarget.PERFORMANCE_MODE -> AppChoice.PERFORMANCE_MODE
+        else -> null
+    }
+
+@StringRes
+internal fun choiceLabel(value: Enum<*>): Int = when (value) {
+    VideoStart.TAP -> R.string.settings_video_start_tap
+    VideoStart.AUTOPLAY_MUTED -> R.string.settings_video_start_muted
+    VideoStart.AUTOPLAY_SOUND -> R.string.settings_video_start_sound
+    VideoResume.UNTIL_EXIT -> R.string.settings_video_resume_until_exit
+    VideoResume.RESTART -> R.string.settings_video_resume_restart
+    VideoResume.REMEMBER -> R.string.settings_video_resume_remember
+    DoubleTapZoom.FILL -> R.string.settings_zoom_fill
+    DoubleTapZoom.X2 -> R.string.settings_zoom_2
+    DoubleTapZoom.X3 -> R.string.settings_zoom_3
+    DoubleTapZoom.X4 -> R.string.settings_zoom_4
+    SeekStep.S5 -> R.string.settings_seconds_5
+    SeekStep.S10 -> R.string.settings_seconds_10
+    SeekStep.S15 -> R.string.settings_seconds_15
+    MemoryPhotoTime.S3 -> R.string.settings_seconds_3
+    MemoryPhotoTime.S5 -> R.string.settings_seconds_5
+    MemoryPhotoTime.S8 -> R.string.settings_seconds_8
+    StartPage.LAST_USED -> R.string.settings_start_last_used
+    StartPage.TIMELINE -> R.string.settings_start_timeline
+    StartPage.ALBUMS -> R.string.settings_start_albums
+    StartPage.FOLDERS -> R.string.settings_start_folders
+    StartPage.MEMORIES -> R.string.settings_start_memories
+    PinnedMarker.PIN -> R.string.settings_pinned_marker_pin
+    PinnedMarker.GLOW -> R.string.settings_pinned_marker_glow
+    AppLockTimeout.OFF -> R.string.settings_lock_off
+    AppLockTimeout.IMMEDIATELY -> R.string.settings_lock_immediately
+    AppLockTimeout.SECONDS_30 -> R.string.settings_lock_30s
+    AppLockTimeout.MINUTE_1 -> R.string.settings_lock_1m
+    AppLockTimeout.MINUTES_2 -> R.string.settings_lock_2m
+    AppLockTimeout.MINUTES_5 -> R.string.settings_lock_5m
+    AppLockTimeout.MINUTES_10 -> R.string.settings_lock_10m
+    AppLockTimeout.MINUTES_30 -> R.string.settings_lock_30m
+    TransitionStyle.SMOOTH -> R.string.settings_transition_smooth
+    TransitionStyle.SUBTLE -> R.string.settings_transition_subtle
+    TransitionStyle.FADE -> R.string.settings_transition_fade
+    AnimationSpeed.FAST -> R.string.settings_speed_fast
+    AnimationSpeed.NORMAL -> R.string.settings_speed_normal
+    AnimationSpeed.RELAXED -> R.string.settings_speed_relaxed
+    PerformanceMode.AUTO -> R.string.settings_performance_auto
+    PerformanceMode.BATTERY_SAVER -> R.string.settings_performance_saver
+    PerformanceMode.FULL_QUALITY -> R.string.settings_performance_full
+    else -> error("No label for $value")
+}
+
+internal fun choiceLabelArgument(value: Enum<*>): Int? = when (value) {
+    is DoubleTapZoom -> value.scale.toInt().takeIf { it > 0 }
+    is SeekStep -> value.seconds
+    is MemoryPhotoTime -> value.seconds
+    else -> null
+}
+
+@Composable
+internal fun choiceLabelText(value: Enum<*>): String {
+    val argument = choiceLabelArgument(value)
+    return if (argument == null) stringResource(choiceLabel(value)) else stringResource(choiceLabel(value), argument)
+}

@@ -85,7 +85,7 @@ gradle.beforeProject {
     }
 }
 
-rootProject.name = "MJGallery"
+rootProject.name = "Gallery"
 
 include(
     ":app",

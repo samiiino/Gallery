@@ -96,17 +96,17 @@ def main():
     command = [str(application / "gradlew"), "-p", str(application), f"{scope}:connectedDebugAndroidTest",
                "--dependency-verification", "strict", "--no-configuration-cache", "--stacktrace",
                "--init-script", str(scripts / "device-test.init.gradle"),
-               f"-PmjDeviceTestScope={scope}", f"-PmjDeviceTestOutput={invocation}",
-               f"-Pandroid.injected.device.serial={serial}", "-PmjTestBuildType=debug"]
+               f"-PgalleryDeviceTestScope={scope}", f"-PgalleryDeviceTestOutput={invocation}",
+               f"-Pandroid.injected.device.serial={serial}", "-PgalleryTestBuildType=debug"]
     if selector:
         command.append(f"-Pandroid.testInstrumentationRunnerArguments.class={selector}")
     exclusion_hint = ""
     if scope == ":app":
         print(":app host-control exclusions (including explicit filters):", flush=True)
         for argument, excluded in (
-            ("notAnnotation", "com.mudlej.mjgallery.diagnostics.BackupRestoreDeviceControl,"
-             "com.mudlej.mjgallery.TimelineGridInstalledControl"),
-            ("notClass", "com.mudlej.mjgallery.diagnostics.RealProcessExitDiagnosticControlTest"),
+            ("notAnnotation", "com.samiiino.gallery.diagnostics.BackupRestoreDeviceControl,"
+             "com.samiiino.gallery.TimelineGridInstalledControl"),
+            ("notClass", "com.samiiino.gallery.diagnostics.RealProcessExitDiagnosticControlTest"),
         ):
             command.append(f"-Pandroid.testInstrumentationRunnerArguments.{argument}={excluded}")
             print(f"  {argument}: {excluded}", flush=True)

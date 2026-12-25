@@ -165,14 +165,14 @@ def mutate_kgp_verification_metadata(path: Path, *, remove_hashes: bool) -> None
     path.write_text(text[: match.start()] + mutated + text[match.end() :], encoding="utf-8")
 
 
-PROVIDER = '<provider android:name="com.mudlej.mjgallery.diagnostics.DiagnosticFileProvider" android:authorities="com.mudlej.mjgallery.diagnostics" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/mj_diagnostic_file_paths"/></provider>'
+PROVIDER = '<provider android:name="com.samiiino.gallery.diagnostics.DiagnosticFileProvider" android:authorities="com.samiiino.gallery.diagnostics" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/gallery_diagnostic_file_paths"/></provider>'
 
 
-EDIT_ENTRY = '<activity android:name="com.mudlej.mjgallery.EditIntentActivity" android:exported="true" android:taskAffinity=""><intent-filter><action android:name="android.intent.action.EDIT"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="content"/><data android:mimeType="image/*"/><data android:mimeType="video/*"/></intent-filter></activity>'
+EDIT_ENTRY = '<activity android:name="com.samiiino.gallery.EditIntentActivity" android:exported="true" android:taskAffinity=""><intent-filter><action android:name="android.intent.action.EDIT"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="content"/><data android:mimeType="image/*"/><data android:mimeType="video/*"/></intent-filter></activity>'
 
 
 def valid_manifest() -> str:
-    return f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mudlej.mjgallery"><application android:allowBackup="false" android:fullBackupContent="@xml/mj_backup_rules" android:dataExtractionRules="@xml/mj_data_extraction_rules"><activity android:name="com.mudlej.mjgallery.MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>{PROVIDER}</application></manifest>'''
+    return f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.samiiino.gallery"><application android:allowBackup="false" android:fullBackupContent="@xml/gallery_backup_rules" android:dataExtractionRules="@xml/gallery_data_extraction_rules"><activity android:name="com.samiiino.gallery.MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>{PROVIDER}</application></manifest>'''
 
 BACKUP_RULES = """<full-backup-content>
 <exclude domain="root" path="."/><exclude domain="file" path="."/>
@@ -297,7 +297,7 @@ def check_toolchain_manifest_mutations(root: Path) -> None:
 
 LIBWEBP_ADMISSION_FILES = (
     "supply-chain", "LICENSES", "fdroid/source-inputs.yml", "src/media/build.gradle.kts", "src/media/src/main/cpp",
-    "src/media/src/main/kotlin/com/mudlej/mjgallery/media/webp/WebpNative.kt",
+    "src/media/src/main/kotlin/com/samiiino/gallery/media/webp/WebpNative.kt",
 )
 
 
@@ -333,19 +333,19 @@ def check_libwebp_admission_mutations(temporary: Path) -> None:
     reviewed = fresh("reviewed")
     supply.check_libwebp_source(reviewed, component(reviewed))
     supply.check_native_source(reviewed, require_generated=False)
-    abi_path = "lib/x86_64/libmjwebp.so"
+    abi_path = "lib/x86_64/libgallerywebp.so"
     mutations = (
         ("changed COPYING", lambda r: edit(r / "supply-chain/libwebp/COPYING", "Google Inc.", "Google LLC"), "differ from upstream"),
         ("notice without PATENTS", lambda r: edit(r / "supply-chain/license-texts/libwebp.txt", "Additional IP Rights Grant", "Grant"), "carry COPYING and PATENTS"),
-        ("version script exports everything", lambda r: edit(r / "src/media/src/main/cpp/mjwebp.map", "local:", "global2:"), "version script"),
-        ("extra JNI export", lambda r: edit(r / "src/media/src/main/cpp/mj_webp_jni.cpp", 'extern "C" JNIEXPORT void JNICALL\n',
-            'extern "C" JNIEXPORT void JNICALL\nJava_com_mudlej_mjgallery_media_webp_WebpNative_peek(JNIEnv*, jclass) {}\nextern "C" JNIEXPORT void JNICALL\n'),
+        ("version script exports everything", lambda r: edit(r / "src/media/src/main/cpp/gallerywebp.map", "local:", "global2:"), "version script"),
+        ("extra JNI export", lambda r: edit(r / "src/media/src/main/cpp/gallery_webp_jni.cpp", 'extern "C" JNIEXPORT void JNICALL\n',
+            'extern "C" JNIEXPORT void JNICALL\nJava_com_samiiino_gallery_media_webp_WebpNative_peek(JNIEnv*, jclass) {}\nextern "C" JNIEXPORT void JNICALL\n'),
             "bridge exports differ"),
-        ("private libwebp header", lambda r: edit(r / "src/media/src/main/cpp/mj_webp_jni.cpp", '#include "webp/encode.h"',
+        ("private libwebp header", lambda r: edit(r / "src/media/src/main/cpp/gallery_webp_jni.cpp", '#include "webp/encode.h"',
             '#include "webp/encode.h"\n#include "src/dec/vp8i_dec.h"'), "non-public headers"),
         ("no 16 KiB pages", lambda r: edit(r / "src/media/src/main/cpp/CMakeLists.txt", "-Wl,-z,max-page-size=16384", "-Wl,-z,max-page-size=4096"),
             "CMake build lost"),
-        ("CMake download", lambda r: edit(r / "src/media/src/main/cpp/CMakeLists.txt", "add_library(mjwebp", "include(FetchContent)\nadd_library(mjwebp"),
+        ("CMake download", lambda r: edit(r / "src/media/src/main/cpp/CMakeLists.txt", "add_library(gallerywebp", "include(FetchContent)\nadd_library(gallerywebp"),
             "must not use FetchContent"),
         ("debug information in release", lambda r: edit(r / "src/media/src/main/cpp/CMakeLists.txt", '"$<$<NOT:$<CONFIG:Debug>>:-g0>"', ""),
             "CMake build lost"),
@@ -397,7 +397,7 @@ def main() -> None:
             text=True,
         ),
     )
-    with tempfile.TemporaryDirectory(prefix="mj-policy-mutations-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="gallery-policy-mutations-") as temporary:
         root = Path(temporary)
         check_toolchain_manifest_mutations(root)
         check_libwebp_admission_mutations(root)
@@ -719,14 +719,14 @@ def main() -> None:
         manifest_mutations = [
             *[(f"permission {permission}", lambda text, permission=permission: text.replace("<application", f'<uses-permission android:name="{permission}"/><application', 1)) for permission in sorted(manifest.FORBIDDEN_PERMISSIONS)],
             ("backup enabled", lambda text: text.replace('allowBackup="false"', 'allowBackup="true"')),
-            ("wrong backup ref", lambda text: text.replace("@xml/mj_backup_rules", "@xml/wrong")),
-            ("wrong extraction ref", lambda text: text.replace("@xml/mj_data_extraction_rules", "@xml/wrong")),
+            ("wrong backup ref", lambda text: text.replace("@xml/gallery_backup_rules", "@xml/wrong")),
+            ("wrong extraction ref", lambda text: text.replace("@xml/gallery_data_extraction_rules", "@xml/wrong")),
             ("backup agent", lambda text: text.replace("<application ", '<application android:backupAgent=".Agent" ', 1)),
             ("exported provider", lambda text: text.replace('exported="false"', 'exported="true"', 1)),
-            ("wrong authority", lambda text: text.replace('authorities="com.mudlej.mjgallery.diagnostics"', 'authorities="wrong"')),
-            ("wrong provider class", lambda text: text.replace("com.mudlej.mjgallery.diagnostics.DiagnosticFileProvider", "wrong.Provider")),
+            ("wrong authority", lambda text: text.replace('authorities="com.samiiino.gallery.diagnostics"', 'authorities="wrong"')),
+            ("wrong provider class", lambda text: text.replace("com.samiiino.gallery.diagnostics.DiagnosticFileProvider", "wrong.Provider")),
             ("wrong grant", lambda text: text.replace('grantUriPermissions="true"', 'grantUriPermissions="false"')),
-            ("wrong metadata", lambda text: text.replace("@xml/mj_diagnostic_file_paths", "@xml/wrong")),
+            ("wrong metadata", lambda text: text.replace("@xml/gallery_diagnostic_file_paths", "@xml/wrong")),
             ("duplicate provider", lambda text: text.replace("</application>", PROVIDER + "</application>")),
             ("exported service", lambda text: text.replace("</application>", '<service android:name=".S" android:exported="true"/></application>')),
             ("exported receiver", lambda text: text.replace("</application>", '<receiver android:name=".R" android:exported="true"/></application>')),
@@ -741,8 +741,8 @@ def main() -> None:
         manifest.check_manifest(merged)
         edit_mutations = [
             ("duplicate edit entry", lambda text: text.replace("</application>", EDIT_ENTRY + "</application>")),
-            ("edit entry other class", lambda text: text.replace("com.mudlej.mjgallery.EditIntentActivity", "com.mudlej.mjgallery.EditorActivity")),
-            ("edit entry alias", lambda text: text.replace('<activity android:name="com.mudlej.mjgallery.EditIntentActivity"', '<activity-alias android:name="com.mudlej.mjgallery.EditIntentActivity" android:targetActivity="com.mudlej.mjgallery.EditorActivity"').replace("</intent-filter></activity></application>", "</intent-filter></activity-alias></application>")),
+            ("edit entry other class", lambda text: text.replace("com.samiiino.gallery.EditIntentActivity", "com.samiiino.gallery.EditorActivity")),
+            ("edit entry alias", lambda text: text.replace('<activity android:name="com.samiiino.gallery.EditIntentActivity"', '<activity-alias android:name="com.samiiino.gallery.EditIntentActivity" android:targetActivity="com.samiiino.gallery.EditorActivity"').replace("</intent-filter></activity></application>", "</intent-filter></activity-alias></application>")),
             ("edit entry task affinity", lambda text: text.replace('android:taskAffinity=""', "")),
             ("edit entry images only", lambda text: text.replace('<data android:mimeType="video/*"/>', "")),
             ("edit entry videos only", lambda text: text.replace('<data android:mimeType="image/*"/>', "")),
@@ -767,8 +767,8 @@ def main() -> None:
             merged.write_text(mutation(with_edit), encoding="utf-8")
             must_fail(label, lambda: manifest.check_manifest(merged), manifest.ManifestPolicyError)
 
-        compiled = valid_manifest().replace("@xml/mj_backup_rules", "@ref/0x7f100001").replace("@xml/mj_data_extraction_rules", "@ref/0x7f100002").replace("@xml/mj_diagnostic_file_paths", "@ref/0x7f100003")
-        wrong = apk_policy.resolve_compiled_references(compiled, {"0x7f100001": "wrong", "0x7f100002": "mj_data_extraction_rules", "0x7f100003": "mj_diagnostic_file_paths"})
+        compiled = valid_manifest().replace("@xml/gallery_backup_rules", "@ref/0x7f100001").replace("@xml/gallery_data_extraction_rules", "@ref/0x7f100002").replace("@xml/gallery_diagnostic_file_paths", "@ref/0x7f100003")
+        wrong = apk_policy.resolve_compiled_references(compiled, {"0x7f100001": "wrong", "0x7f100002": "gallery_data_extraction_rules", "0x7f100003": "gallery_diagnostic_file_paths"})
         merged.write_text(wrong, encoding="utf-8")
         must_fail("wrong compiled XML resolution", lambda: manifest.check_manifest(merged), manifest.ManifestPolicyError)
 
@@ -789,25 +789,25 @@ def main() -> None:
             must_fail(label, lambda xml=xml: apk_policy.check_diagnostic_paths_xml(xml, label), apk_policy.ApkPolicyError)
 
         resource_root = root / "resources"
-        resource = resource_root / "src/app/src/main/res/xml/mj_diagnostic_file_paths.xml"
+        resource = resource_root / "src/app/src/main/res/xml/gallery_diagnostic_file_paths.xml"
         resource.parent.mkdir(parents=True)
         resource.write_text(valid_paths, encoding="utf-8")
         supply.check_diagnostic_paths_resource(resource_root)
-        overlay = resource_root / "src/app/src/debug/res/xml/mj_diagnostic_file_paths.xml"
+        overlay = resource_root / "src/app/src/debug/res/xml/gallery_diagnostic_file_paths.xml"
         overlay.parent.mkdir(parents=True)
         overlay.write_text(valid_paths, encoding="utf-8")
         must_fail("provider overlay", lambda: supply.check_diagnostic_paths_resource(resource_root), supply.PolicyError)
 
         backup_root = root / "backup-resources"
-        backup_path = backup_root / "src/app/src/main/res/xml/mj_backup_rules.xml"
-        extraction_path = backup_root / "src/app/src/main/res/xml/mj_data_extraction_rules.xml"
+        backup_path = backup_root / "src/app/src/main/res/xml/gallery_backup_rules.xml"
+        extraction_path = backup_root / "src/app/src/main/res/xml/gallery_data_extraction_rules.xml"
         backup_path.parent.mkdir(parents=True)
         backup_path.write_text(BACKUP_RULES, encoding="utf-8")
         extraction_path.write_text(EXTRACTION_RULES, encoding="utf-8")
         supply.check_backup_resources(backup_root)
         for name, source, error in (
-            ("mj_backup_rules.xml", BACKUP_RULES, "mj_backup_rules.xml variant overlays are prohibited"),
-            ("mj_data_extraction_rules.xml", EXTRACTION_RULES, "mj_data_extraction_rules.xml variant overlays are prohibited"),
+            ("gallery_backup_rules.xml", BACKUP_RULES, "gallery_backup_rules.xml variant overlays are prohibited"),
+            ("gallery_data_extraction_rules.xml", EXTRACTION_RULES, "gallery_data_extraction_rules.xml variant overlays are prohibited"),
         ):
             release_overlay = backup_root / f"src/app/src/release/res/xml/{name}"
             release_overlay.parent.mkdir(parents=True, exist_ok=True)
@@ -983,7 +983,7 @@ def main() -> None:
         dependency.write_text("coordinate\tartifactSha256\tlicense\tcopyright\tsource\ng:n:1\t\tMIT\tc\ts\n", encoding="utf-8")
         licenses.write_text("coordinate\tlicense\tcopyright\tsource\tlicenseText\ng:n:1\tMIT\tc\ts\tt\n", encoding="utf-8")
         component_ref = "pkg:maven/g/n@1"
-        app_ref = "pkg:apk/com.mudlej.mjgallery@0.1.0"
+        app_ref = "pkg:apk/com.samiiino.gallery@0.1.0"
         bom = {"bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1, "metadata": {"component": {"bom-ref": app_ref}}, "components": [{"type": "library", "bom-ref": component_ref, "group": "g", "name": "n", "version": "1"}], "dependencies": [{"ref": app_ref, "dependsOn": [component_ref]}, {"ref": component_ref, "dependsOn": []}]}
         for label, edges in (
             ("unknown edge", [{"ref": app_ref, "dependsOn": ["unknown"]}, {"ref": component_ref, "dependsOn": []}]),
@@ -1026,7 +1026,7 @@ def main() -> None:
         profile_root = root / "profile"
         source = profile_root / "baseline-prof.txt"
         source.parent.mkdir(parents=True)
-        source.write_text("Lcom/mudlej/mjgallery/MjGalleryApplication;\nLcom/mudlej/mjgallery/MainActivity;\n", encoding="utf-8")
+        source.write_text("Lcom/samiiino/gallery/GalleryApplication;\nLcom/samiiino/gallery/MainActivity;\n", encoding="utf-8")
         for variant in ("release", "benchmark"):
             for stage in ("merged_art_profile", "combined_art_profile", "r8_art_profile"):
                 path = profile_root / "intermediates" / stage / variant / "task/baseline-prof.txt"

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.feature.browse"
+    namespace = "com.samiiino.gallery.feature.browse"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "browse_"

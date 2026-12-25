@@ -21,8 +21,8 @@ def profile_lines(path: Path) -> set[str]:
 def check_profile_inputs(source: Path, intermediates_root: Path, variant: str) -> None:
     lines = profile_lines(source)
     required = {
-        "Lcom/mudlej/mjgallery/MjGalleryApplication;",
-        "Lcom/mudlej/mjgallery/MainActivity;",
+        "Lcom/samiiino/gallery/GalleryApplication;",
+        "Lcom/samiiino/gallery/MainActivity;",
     }
     if not required.issubset(lines):
         raise ValueError(f"committed minimal baseline profile lacks required startup classes: {sorted(required - lines)}")

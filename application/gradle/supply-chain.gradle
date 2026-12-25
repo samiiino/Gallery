@@ -10,7 +10,7 @@ import org.gradle.api.artifacts.result.ResolvedDependencyResult
 final File repositoryRoot = rootProject.projectDir
 final Project supplyAppProject = project(':app')
 final File reportDirectory = new File(repositoryRoot, 'build/reports/supply-chain')
-final File generatedLicenseAssetsDirectory = new File(repositoryRoot, 'build/generated/mjGalleryLicenses')
+final File generatedLicenseAssetsDirectory = new File(repositoryRoot, 'build/generated/galleryLicenses')
 
 String sha256(File file) {
     MessageDigest digest = MessageDigest.getInstance('SHA-256')
@@ -230,7 +230,7 @@ def appReleaseLicenseInventory = supplyAppProject.tasks.register('generateReleas
                 components.collect { row ->
                     [row.coordinate, row.license, row.copyright, row.source, row.licenseText].join('\t')
                 }.join('\n') + '\n'
-        List<String> notices = ['MJ Gallery release-runtime third-party notices', '']
+        List<String> notices = ['Gallery release-runtime third-party notices', '']
         components.each { row ->
             notices.addAll([row.coordinate, "License: ${row.license}", "Copyright: ${row.copyright}", "Source: ${row.source}", ''])
         }
@@ -255,7 +255,7 @@ def appCycloneDxBom = supplyAppProject.tasks.register('generateCycloneDxBomData'
     group = 'reporting'
     description = 'App-owned resolver for deterministic CycloneDX 1.6 JSON.'
     notCompatibleWithConfigurationCache('The report intentionally resolves and inventories the app release runtime graph.')
-    outputs.file(new File(reportDirectory, 'mj-gallery.cdx.json'))
+    outputs.file(new File(reportDirectory, 'gallery.cdx.json'))
     outputs.upToDateWhen { false }
     doLast { executingTask ->
         reportDirectory.mkdirs()
@@ -296,17 +296,17 @@ def appCycloneDxBom = supplyAppProject.tasks.register('generateCycloneDxBomData'
             ]
         }
         components = components.sort { it['bom-ref'] }
-        String appRef = 'pkg:apk/com.mudlej.mjgallery@1.0.0'
+        String appRef = 'pkg:apk/com.samiiino.gallery@1.0.0'
         Map<String, Object> bom = [
             bomFormat: 'CycloneDX',
             specVersion: '1.6',
             version: 1,
-            metadata: [component: [type: 'application', 'bom-ref': appRef, group: 'com.mudlej', name: 'mj-gallery', version: '1.0.0', licenses: [[license: [id: 'GPL-3.0-or-later']]]]],
+            metadata: [component: [type: 'application', 'bom-ref': appRef, group: 'com.mudlej', name: 'gallery', version: '1.0.0', licenses: [[license: [id: 'GPL-3.0-or-later']]]]],
             components: components,
             dependencies: withBundledAssetEdges(releaseDependencyEdges(executingTask.project, appRef), appRef, bundledAssets(repositoryRoot),
                 nativeSourceComponents(repositoryRoot)),
         ]
-        new File(reportDirectory, 'mj-gallery.cdx.json').setText(prettyJson(bom), 'UTF-8')
+        new File(reportDirectory, 'gallery.cdx.json').setText(prettyJson(bom), 'UTF-8')
     }
 }
 
@@ -357,7 +357,7 @@ tasks.register('verifyReleaseApkPolicy', Exec) {
         '--dependency-inventory', new File(reportDirectory, 'release-dependencies.tsv'),
         '--license-inventory', new File(reportDirectory, 'release-licenses.tsv'),
         '--native-inventory', new File(reportDirectory, 'release-native.tsv'),
-        '--sbom', new File(reportDirectory, 'mj-gallery.cdx.json'),
+        '--sbom', new File(reportDirectory, 'gallery.cdx.json'),
     )
 }
 

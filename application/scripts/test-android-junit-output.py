@@ -13,12 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PARSER = ROOT / "scripts/verify-android-junit-output.py"
 PINNED_PYTHON = Path("/usr/bin/python3.11")
 EXPECTED = (
-    "com.mudlej.mjgallery.releasecontrol.ReleaseDiagnosticControlTest"
+    "com.samiiino.gallery.releasecontrol.ReleaseDiagnosticControlTest"
     "#exactMinifiedReleaseSanitizesExportsAndGrantsTheSharesheetTarget",
-    "com.mudlej.mjgallery.releasecontrol.ReleaseInstalledShellControlTest"
+    "com.samiiino.gallery.releasecontrol.ReleaseInstalledShellControlTest"
     "#minifiedProductionShellRetainsRoutesResourcesAdaptiveSemanticsAndPreferences",
 )
-EXTRA = "com.mudlej.mjgallery.releasecontrol.UnexpectedReleaseTest#forgedControl"
+EXTRA = "com.samiiino.gallery.releasecontrol.UnexpectedReleaseTest#forgedControl"
 
 
 def status_record(test: str, current: int, count: int, code: int) -> str:
@@ -35,7 +35,7 @@ def status_record(test: str, current: int, count: int, code: int) -> str:
         )
     )
 def receipt_status_record(*, code: int = 2, include_reserved_field: bool = False) -> str:
-    fields = ["INSTRUMENTATION_STATUS: mjReceipt=durable-value"]
+    fields = ["INSTRUMENTATION_STATUS: galleryReceipt=durable-value"]
     if include_reserved_field:
         fields.append("INSTRUMENTATION_STATUS: current=1")
     fields.append(f"INSTRUMENTATION_STATUS_CODE: {code}")

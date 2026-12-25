@@ -158,12 +158,12 @@ class TaggedNotesTest(unittest.TestCase):
 class ReleaseToTrackTest(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
-        self.bundle = Path(self.directory.name) / "MJ-Gallery-v1.1.0.aab"
+        self.bundle = Path(self.directory.name) / "Gallery-v1.1.0.aab"
         self.bundle.write_bytes(b"bundle")
         self.version = Version("1.1.0", 30)
         self.metadata = Path(self.directory.name) / "metadata"
         (self.metadata / "en-US").mkdir(parents=True)
-        texts = {"title.txt": "MJ Gallery", "short_description.txt": "Short", "full_description.txt": "Full"}
+        texts = {"title.txt": "Gallery", "short_description.txt": "Short", "full_description.txt": "Full"}
         for name, text in texts.items():
             (self.metadata / "en-US" / name).write_text(text, encoding="utf-8")
 
@@ -178,13 +178,13 @@ class ReleaseToTrackTest(unittest.TestCase):
         edit = FakeEdit()
         lines, live = self.release(edit)
         self.assertTrue(live)
-        self.assertEqual(["MJ-Gallery-v1.1.0.aab"], edit.uploads)
+        self.assertEqual(["Gallery-v1.1.0.aab"], edit.uploads)
         name, releases = edit.track_updates[0]
         self.assertEqual("production", name)
-        self.assertEqual({"name": "MJ Gallery v1.1.0 (30)", "versionCodes": ["30"], "status": "inProgress",
+        self.assertEqual({"name": "Gallery v1.1.0 (30)", "versionCodes": ["30"], "status": "inProgress",
                           "userFraction": 0.2, "releaseNotes": [{"language": "en-US", "text": "New"}]}, releases[-1])
         self.assertTrue(edit.committed)
-        self.assertEqual([("en-US", "MJ Gallery", "Short", "Full")], edit.listing_updates)
+        self.assertEqual([("en-US", "Gallery", "Short", "Full")], edit.listing_updates)
         self.assertIn("updated the en-US store texts", lines)
         self.assertIn("to 20%", lines[-1])
 
@@ -206,7 +206,7 @@ class ReleaseToTrackTest(unittest.TestCase):
             self.release(FakeEdit(bundles=[{**held, "sha256": "0" * 64}]))
 
     def existing(self, status: str, codes=("30",), sha256=None) -> FakeEdit:
-        release = {"name": "MJ Gallery v1.1.0 (30)", "versionCodes": list(codes), "status": status}
+        release = {"name": "Gallery v1.1.0 (30)", "versionCodes": list(codes), "status": status}
         held = {"versionCode": 30, "sha256": sha256 or play_publish.sha256(self.bundle)}
         return FakeEdit(tracks={"production": {"track": "production", "releases": [release]}}, bundles=[held])
 
@@ -277,7 +277,7 @@ class ListingTest(unittest.TestCase):
             (root / locale).mkdir()
             (root / locale / "short_description.txt").write_text(short + "\n", encoding="utf-8")
             (root / locale / "full_description.txt").write_text("Full\n", encoding="utf-8")
-        (root / "en-US" / "title.txt").write_text("MJ Gallery\n", encoding="utf-8")
+        (root / "en-US" / "title.txt").write_text("Gallery\n", encoding="utf-8")
         shots = root / "en-US" / "images" / "phoneScreenshots"
         shots.mkdir(parents=True)
         for index in (1, 2):
@@ -289,7 +289,7 @@ class ListingTest(unittest.TestCase):
             root = self.metadata(directory)
             self.assertEqual([], store_listing.listing_problems(root))
             self.assertEqual(["ar", "en-US"], [listing.language for listing in store_listing.store_listings(root)])
-            self.assertEqual("MJ Gallery", store_listing.store_listings(root)[0].title)
+            self.assertEqual("Gallery", store_listing.store_listings(root)[0].title)
 
     def test_problems_for_bad_language_long_text_and_alpha_screenshots(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -334,7 +334,7 @@ class ListingTest(unittest.TestCase):
     def test_update_changes_only_what_differs_and_a_dry_run_changes_nothing(self):
         with tempfile.TemporaryDirectory() as directory:
             root = self.metadata(directory)
-            current = {"title": "MJ Gallery", "shortDescription": "A fast gallery", "fullDescription": "Full"}
+            current = {"title": "Gallery", "shortDescription": "A fast gallery", "fullDescription": "Full"}
             shots = store_listing.screenshot_paths(root / "en-US")
             held = {("en-US", "phoneScreenshots"): [{"sha256": store_listing.sha256(path)} for path in shots]}
             dry = FakeEdit(listings={"en-US": current}, images=held)
@@ -358,8 +358,8 @@ class SecretTest(unittest.TestCase):
         with self.assertRaises(play_secret.SecretError):
             play_secret.decrypt(sealed, "another passphrase")
 
-    def test_reads_the_mj_pdf_key_format(self):
-        self.assertEqual("mj-pdf-secret-1", json.loads(play_secret.encrypt(b"k", "p" * 12, n=2 ** 10))["format"])
+    def test_reads_the_gallery_pdf_key_format(self):
+        self.assertEqual("gallery-pdf-secret-1", json.loads(play_secret.encrypt(b"k", "p" * 12, n=2 ** 10))["format"])
 
 
 class RolloutTest(unittest.TestCase):
@@ -380,7 +380,7 @@ class RolloutTest(unittest.TestCase):
         self.assertEqual(2, play_rollout.measured_days(rows, {30}))
 
     def test_rollout_and_halt_touch_only_a_release_of_exactly_this_code(self):
-        grouped = {"name": "MJ Gallery v1.1.0 (30)", "versionCodes": ["30", "31"], "status": "inProgress"}
+        grouped = {"name": "Gallery v1.1.0 (30)", "versionCodes": ["30", "31"], "status": "inProgress"}
         edit = FakeEdit(tracks={"production": {"track": "production", "releases": [grouped]}})
         with self.assertRaisesRegex(ValueError, "not only 30"):
             play_rollout.production_release(edit, Version("1.1.0", 30))
@@ -402,15 +402,15 @@ class RolloutTest(unittest.TestCase):
 class StatusTest(unittest.TestCase):
     def test_track_version_reads_codes_then_names(self):
         version = Version("1.2.0", 40)
-        track = {"releases": [{"name": "MJ Gallery v1.1.0 (30)", "versionCodes": ["30"]}]}
+        track = {"releases": [{"name": "Gallery v1.1.0 (30)", "versionCodes": ["30"]}]}
         self.assertEqual("1.1.0", release_status.track_version(track, version))
         track["releases"].append({"name": "x", "versionCodes": ["40"]})
         self.assertEqual("1.2.0", release_status.track_version(track, version))
         self.assertIsNone(release_status.track_version({"releases": []}, version))
 
     def test_a_draft_is_not_the_served_version(self):
-        track = {"releases": [{"name": "MJ Gallery v1.1.0 (30)", "versionCodes": ["30"], "status": "completed"},
-                              {"name": "MJ Gallery v1.2.0 (40)", "versionCodes": ["40"], "status": "draft"}]}
+        track = {"releases": [{"name": "Gallery v1.1.0 (30)", "versionCodes": ["30"], "status": "completed"},
+                              {"name": "Gallery v1.2.0 (40)", "versionCodes": ["40"], "status": "draft"}]}
         self.assertEqual("1.1.0", release_status.track_version(track, Version("1.2.0", 40)))
 
     def test_unchecked_channels_do_not_count(self):

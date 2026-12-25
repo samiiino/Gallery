@@ -1,38 +1,38 @@
 # Used by the release-control test APK.
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticSink {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticSink {
     public *;
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticStore {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticStore {
     public *;
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticCapability {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticCapability {
     public *;
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticEvent {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticEvent {
     public *;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticEvent$ExternalFailure {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticEvent$ExternalFailure {
     public *;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticComponent {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticComponent {
     public *;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticExternalFailureCode {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticExternalFailureCode {
     public *;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticSeverity {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticSeverity {
     public *;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticExport {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticExport {
     public *;
 }
--keep interface com.mudlej.mjgallery.diagnostics.DiagnosticExportRequest
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticExportHandle {
+-keep interface com.samiiino.gallery.diagnostics.DiagnosticExportRequest
+-keep class com.samiiino.gallery.diagnostics.DiagnosticExportHandle {
     public *;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticShareRequest {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticShareRequest {
     public *;
 }
--keep class com.mudlej.mjgallery.diagnostics.DiagnosticShareRequestFactory {
+-keep class com.samiiino.gallery.diagnostics.DiagnosticShareRequestFactory {
     public *;
 }

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "name": "MJ Gallery",
-  "packageName": "com.mudlej.mjgallery",
-  "spdxId": "SPDXRef-MJGallery",
+  "name": "Gallery",
+  "packageName": "com.samiiino.gallery",
+  "spdxId": "SPDXRef-Gallery",
   "spdxLicenseExpression": "GPL-3.0-or-later",
   "copyrightText": "Copyright (c) 2026 Mudlej",
   "authors": [
     "Mudlej"
   ],
-  "source": "https://github.com/mudlej/mj_gallery",
-  "issues": "https://github.com/mudlej/mj_gallery/issues",
+  "source": "https://github.com/mudlej/gallery",
+  "issues": "https://github.com/mudlej/gallery/issues",
   "licenseText": "LICENSES/GPL-3.0-or-later.txt"
 }

@@ -102,9 +102,9 @@ class ReleaseBuildTest(unittest.TestCase):
 
     def test_asset_names(self):
         names = list(release_build.unsigned_assets("1.0.1", Path("out")))
-        self.assertEqual(["MJ-Gallery-v1.0.1-universal-unsigned.apk",
-                          *[f"MJ-Gallery-v1.0.1-{abi}-unsigned.apk" for abi in ABIS],
-                          "MJ-Gallery-v1.0.1-unsigned.aab"], names)
+        self.assertEqual(["Gallery-v1.0.1-universal-unsigned.apk",
+                          *[f"Gallery-v1.0.1-{abi}-unsigned.apk" for abi in ABIS],
+                          "Gallery-v1.0.1-unsigned.aab"], names)
 
 
 class ReleaseTagTest(unittest.TestCase):
@@ -284,8 +284,8 @@ class BundleCheckTest(unittest.TestCase):
 
 class BundleManifestTest(unittest.TestCase):
     def test_resource_paths_do_not_count(self):
-        apk = "package: name='a' versionCode='20'\napplication: label='MJ' icon='res/NL.xml'\n"
-        bundled = apk.replace("res/NL.xml", "res/mipmap-anydpi-v33/mj_launcher.xml")
+        apk = "package: name='a' versionCode='20'\napplication: label='Gallery' icon='res/NL.xml'\n"
+        bundled = apk.replace("res/NL.xml", "res/mipmap-anydpi-v33/gallery_launcher.xml")
         self.assertEqual(bundle_content.comparable_badging(apk), bundle_content.comparable_badging(bundled))
         other_version = bundle_content.comparable_badging(bundled.replace("20", "30"))
         self.assertNotEqual(bundle_content.comparable_badging(apk), other_version)

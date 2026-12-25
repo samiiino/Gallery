@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_security">الخصوصية والقفل</string>
+    <string name="settings_security_summary">قفل التطبيق وحماية الشاشة</string>
+    <string name="settings_app_lock">قفل التطبيق</string>
+    <string name="settings_app_lock_summary">افتح ببصمة الإصبع أو الوجه أو قفل الشاشة</string>
+    <string name="settings_lock_off">إيقاف</string>
+    <string name="settings_lock_immediately">فور الخروج</string>
+    <string name="settings_lock_30s">بعد 30 ثانية</string>
+    <string name="settings_lock_1m">بعد دقيقة</string>
+    <string name="settings_lock_2m">بعد دقيقتين</string>
+    <string name="settings_lock_5m">بعد 5 دقائق</string>
+    <string name="settings_lock_10m">بعد 10 دقائق</string>
+    <string name="settings_lock_30m">بعد 30 دقيقة</string>
+    <string name="settings_lock_hide_preview">إخفاء المعاينة في التطبيقات الأخيرة</string>
+    <string name="settings_lock_hide_preview_summary">يعمل عند تفعيل قفل التطبيق</string>
+    <string name="settings_block_screenshots">منع لقطات الشاشة</string>
+    <string name="settings_block_screenshots_summary">منع اللقطات وتسجيل الشاشة داخل التطبيق</string>
+    <string name="settings_keywords_security">قفل كلمة مرور بصمة وجه خصوصية لقطة شاشة أمان</string>
+    <string name="settings_performance_mode">وضع الأداء</string>
+    <string name="settings_performance_mode_summary">موفر البطارية يستخدم ذاكرة أقل وحركة أبسط. أعد تشغيل التطبيق لتطبيقه كاملًا.</string>
+    <string name="settings_performance_auto">تلقائي</string>
+    <string name="settings_performance_saver">موفر البطارية (للهواتف الضعيفة)</string>
+    <string name="settings_performance_full">أعلى جودة</string>
+    <string name="settings_keywords_performance">سرعة بطء سلاسة ذاكرة بطارية تحديث</string>
+    <string name="settings_transition_style">نمط الانتقال</string>
+    <string name="settings_transition_style_summary">طريقة حركة الشاشات عند التنقل</string>
+    <string name="settings_transition_smooth">انزلاق سلس</string>
+    <string name="settings_transition_subtle">خفيف</string>
+    <string name="settings_transition_fade">تلاشٍ فقط</string>
+    <string name="settings_animation_speed">سرعة الحركة</string>
+    <string name="settings_animation_speed_summary">مدة الانتقال بين الشاشات</string>
+    <string name="settings_speed_fast">سريع</string>
+    <string name="settings_speed_normal">عادي</string>
+    <string name="settings_speed_relaxed">هادئ</string>
+    <string name="settings_high_refresh">أعلى معدل تحديث</string>
+    <string name="settings_high_refresh_summary">طلب 90 أو 120 هرتز على الشاشات التي تدعمه</string>
+    <string name="settings_pure_black">أسود خالص في الوضع الداكن</string>
+    <string name="settings_pure_black_summary">خلفيات سوداء توفر الطاقة على شاشات OLED</string>
+    <string name="settings_max_brightness">سطوع كامل في العارض</string>
+    <string name="settings_max_brightness_summary">زيادة سطوع الشاشة أثناء عرض الصور والفيديو</string>
+    <string name="settings_keep_awake">إبقاء الشاشة مضاءة في العارض</string>
+    <string name="settings_keep_awake_summary">لا تنطفئ الشاشة أثناء العرض</string>
+</resources>

@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "supply-chain/toolchain.sha256"
-FORMAT = "mj-gallery-toolchain-sha256-v1"
+FORMAT = "gallery-toolchain-sha256-v1"
 FIXED_RUNTIME_PATHS = (
     Path("/bin/bash"),
     Path("/bin/ls"),

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mudlej.mjgallery.feature.editor"
+    namespace = "com.samiiino.gallery.feature.editor"
     compileSdk = 37
     buildToolsVersion = "36.0.0"
     resourcePrefix = "editor_"
