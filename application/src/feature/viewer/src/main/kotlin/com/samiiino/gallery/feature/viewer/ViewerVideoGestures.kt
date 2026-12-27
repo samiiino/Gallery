@@ -39,6 +39,9 @@ private const val FULL_DRAG = 0.7f
 private const val SWIPE_SEEK_SPAN_MS = 90_000L
 private const val HUD_MILLIS = 800L
 
+/** Same value as WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE. */
+internal const val NO_BRIGHTNESS_OVERRIDE = -1f
+
 internal enum class VideoDrag { BRIGHTNESS, VOLUME, SEEK }
 
 /** Which drag a movement starts, or null to leave it to the pager and swipe-to-close. */
