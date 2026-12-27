@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +48,6 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import com.samiiino.gallery.design.GalleryEmptyState
 import com.samiiino.gallery.design.GalleryErrorState
-import com.samiiino.gallery.design.GalleryCorners
 import com.samiiino.gallery.design.GalleryHeaderScroll
 import com.samiiino.gallery.design.GalleryIconGlyph
 import com.samiiino.gallery.design.GalleryLargeHeader
@@ -311,8 +309,8 @@ internal fun TimelineSkeletonGrid(
             columns = GridCells.Fixed(resolveTimelineColumnCount(maxWidth.value, gridConfiguration)),
             modifier = Modifier.fillMaxSize().testTag("timeline-skeleton-grid"),
             contentPadding = timelineContentPadding(bottomOverlayClearanceDp, top),
-            horizontalArrangement = Arrangement.spacedBy(TIMELINE_GRID_ITEM_GAP_DP.dp),
-            verticalArrangement = Arrangement.spacedBy(TIMELINE_GRID_ITEM_GAP_DP.dp),
+            horizontalArrangement = Arrangement.spacedBy(LocalGridStyle.current.gapDp.dp),
+            verticalArrangement = Arrangement.spacedBy(LocalGridStyle.current.gapDp.dp),
             userScrollEnabled = false,
         ) {
             items(12) {
@@ -354,7 +352,8 @@ internal fun TimelineDayHeader(epochDay: Long, locale: Locale, modifier: Modifie
 
 internal val TIMELINE_DAY_HEADER_HEIGHT = 44.dp
 internal val TIMELINE_DAY_HEADER_INSET = 12.dp
-internal val TimelineTileShape = RoundedCornerShape(GalleryCorners.tile)
+internal val TimelineTileShape: Shape
+    @Composable get() = LocalGridStyle.current.tileShape
 
 @Composable
 internal fun timelineDayHeaderStyle(): TextStyle = MaterialTheme.typography.titleMediumEmphasized
@@ -413,14 +412,15 @@ internal fun TimelineTile(
     }
 }
 
+@Composable
 internal fun timelineContentPadding(bottomOverlayClearanceDp: Float, top: Dp = 0.dp) = PaddingValues(
     start = TIMELINE_GRID_HORIZONTAL_PADDING_DP.dp,
-    top = TIMELINE_GRID_ITEM_GAP_DP.dp + top,
+    top = LocalGridStyle.current.gapDp.dp + top,
     end = TIMELINE_GRID_HORIZONTAL_PADDING_DP.dp,
     bottom = if (bottomOverlayClearanceDp > 0f) {
         bottomOverlayClearanceDp.dp
     } else {
-        TIMELINE_GRID_ITEM_GAP_DP.dp
+        LocalGridStyle.current.gapDp.dp
     },
 )
 

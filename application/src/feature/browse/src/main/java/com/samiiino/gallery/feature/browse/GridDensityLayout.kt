@@ -57,7 +57,7 @@ internal fun rememberMediaGridDensityLayout(
     onReflow: suspend (GridDensityAnchor) -> Unit,
     onPersist: suspend (MediaGridDensity) -> TimelineGridPreferenceWriteResult,
     horizontalPaddingDp: Float = TIMELINE_GRID_HORIZONTAL_PADDING_DP,
-    itemGapDp: Float = TIMELINE_GRID_ITEM_GAP_DP,
+    itemGapDp: Float = LocalGridStyle.current.gapDp,
 ): GridDensityLayout {
     val profile = resolveTimelineGridProfile(availableWidthDp)
     val session = remember(contentGeneration, profile) { GridDensitySession() }

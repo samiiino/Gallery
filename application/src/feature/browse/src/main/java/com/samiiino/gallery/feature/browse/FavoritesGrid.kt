@@ -109,7 +109,7 @@ internal fun FavoritesGrid(
     BoxWithConstraints(modifier.fillMaxSize()) {
         val profile = resolveTimelineGridProfile(maxWidth.value)
         val columns = resolveMediaGridColumnCount(maxWidth.value, MediaGridConfiguration(density(profile)))
-        val gap = TIMELINE_GRID_ITEM_GAP_DP.dp
+        val gap = LocalGridStyle.current.gapDp.dp
         val padding = TIMELINE_GRID_HORIZONTAL_PADDING_DP.dp
         val tilePx = with(LocalDensity.current) { ((maxWidth - padding * 2 - gap * (columns - 1)) / columns).roundToPx() }
             .coerceAtLeast(1)
@@ -137,28 +137,30 @@ internal fun FavoritesGrid(
             placed(presentation.generation, returned >= 0)
         }
         VisiblePagingHints(items, grid, true) { (entries.getOrNull(it) as? FavoritesGridEntry.Media)?.sourceIndex }
-        LazyVerticalGrid(GridCells.Fixed(columns), state = grid,
-            modifier = Modifier.fillMaxSize().galleryUnderHeader(headerScroll).alpha(if (presentation.positioned) 1f else 0f)
-                .testTag("favorites-grid"),
-            contentPadding = PaddingValues(start = padding, end = padding, top = 0.dp, bottom = bottom.coerceAtLeast(4f).dp),
-            horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
-            items(entries.size, key = { entries[it].key },
-                span = { index -> if (entries[index] is FavoritesGridEntry.Day) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
-                contentType = { index -> entries[index]::class }) { index ->
-                when (val entry = entries[index]) {
-                    is FavoritesGridEntry.Day -> Text(dayLabel(entry.epochDay, locale, today, yesterday),
-                        style = MaterialTheme.typography.titleSmall,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 8.dp, top = 14.dp)
-                            .semantics { heading() })
-                    is FavoritesGridEntry.Media -> {
-                        val tile = items.peekOr(entry.sourceIndex, entry.tile) { it.key == entry.tile.key } ?: entry.tile
-                        FavoriteTile(tile, tilePx, preview, tile.key == glowKey)
+        DragSelectArea(grid) {
+            LazyVerticalGrid(GridCells.Fixed(columns), state = grid,
+                modifier = Modifier.fillMaxSize().galleryUnderHeader(headerScroll).alpha(if (presentation.positioned) 1f else 0f)
+                    .testTag("favorites-grid"),
+                contentPadding = PaddingValues(start = padding, end = padding, top = 0.dp, bottom = bottom.coerceAtLeast(4f).dp),
+                horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
+                items(entries.size, key = { entries[it].key },
+                    span = { index -> if (entries[index] is FavoritesGridEntry.Day) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
+                    contentType = { index -> entries[index]::class }) { index ->
+                    when (val entry = entries[index]) {
+                        is FavoritesGridEntry.Day -> Text(dayLabel(entry.epochDay, locale, today, yesterday),
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 8.dp, top = 14.dp)
+                                .semantics { heading() })
+                        is FavoritesGridEntry.Media -> {
+                            val tile = items.peekOr(entry.sourceIndex, entry.tile) { it.key == entry.tile.key } ?: entry.tile
+                            FavoriteTile(tile, tilePx, preview, tile.key == glowKey)
+                        }
                     }
                 }
-            }
-            if (items.loadState.append is LoadState.Error || items.loadState.prepend is LoadState.Error) {
-                item(key = "favorites-page-error", span = { GridItemSpan(maxLineSpan) }) {
-                    GalleryErrorState(stringResource(R.string.browse_favorites_unavailable), items::retry, Modifier.fillMaxWidth())
+                if (items.loadState.append is LoadState.Error || items.loadState.prepend is LoadState.Error) {
+                    item(key = "favorites-page-error", span = { GridItemSpan(maxLineSpan) }) {
+                        GalleryErrorState(stringResource(R.string.browse_favorites_unavailable), items::retry, Modifier.fillMaxWidth())
+                    }
                 }
             }
         }
@@ -179,7 +181,7 @@ private fun FavoriteTile(tile: MediaTile, tilePx: Int, preview: TimelinePreview,
     val lastViewed = LocalLastViewedMedia.current.value == tile.key
     val viewedDescription = if (lastViewed) stringResource(R.string.browse_last_viewed_item_description, description)
         else description
-    Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.small)
+    Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(LocalGridStyle.current.tileShape)
         .background(MaterialTheme.colorScheme.surfaceContainerHighest)
         .viewerReturnGlow(glowing, MaterialTheme.colorScheme.primary)) {
         preview(tile, viewedDescription, stringResource(R.string.browse_timeline_preview_unavailable), tilePx,

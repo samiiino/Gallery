@@ -1,5 +1,8 @@
 package com.samiiino.gallery.feature.settings
 
+import com.samiiino.gallery.preferences.SelectionStyle
+import com.samiiino.gallery.preferences.TileCorners
+import com.samiiino.gallery.preferences.GridSpacing
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -27,6 +30,8 @@ internal val SettingTarget.toggle: AppToggle?
     get() = when (this) {
         SettingTarget.ROOT_SWIPE -> AppToggle.ROOT_SWIPE
         SettingTarget.MEDIA_BADGES -> AppToggle.MEDIA_BADGES
+        SettingTarget.DAY_GROUP_CORNERS -> AppToggle.DAY_GROUP_CORNERS
+        SettingTarget.DRAG_SELECT -> AppToggle.DRAG_SELECT
         SettingTarget.LAST_VIEWED_LABEL -> AppToggle.LAST_VIEWED_LABEL
         SettingTarget.ALBUM_JUMP_BACK -> AppToggle.ALBUM_JUMP_BACK
         SettingTarget.VIDEO_KEEP_SCREEN_ON -> AppToggle.VIDEO_KEEP_SCREEN_ON
@@ -70,6 +75,9 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.VIDEO_PICTURE -> AppChoice.VIDEO_PICTURE
         SettingTarget.VIDEO_CONTROLS_TIMEOUT -> AppChoice.VIDEO_CONTROLS_TIMEOUT
         SettingTarget.VIDEO_GESTURE_SENSITIVITY -> AppChoice.VIDEO_GESTURE_SENSITIVITY
+        SettingTarget.GRID_SPACING -> AppChoice.GRID_SPACING
+        SettingTarget.TILE_CORNERS -> AppChoice.TILE_CORNERS
+        SettingTarget.SELECTION_STYLE -> AppChoice.SELECTION_STYLE
         else -> null
     }
 
@@ -93,6 +101,17 @@ internal fun choiceLabel(value: Enum<*>): Int = when (value) {
     ControlsTimeout.S2 -> R.string.settings_timeout_2
     ControlsTimeout.S4 -> R.string.settings_timeout_4
     ControlsTimeout.S8 -> R.string.settings_timeout_8
+    GridSpacing.NONE -> R.string.settings_spacing_none
+    GridSpacing.THIN -> R.string.settings_spacing_thin
+    GridSpacing.MEDIUM -> R.string.settings_spacing_medium
+    GridSpacing.WIDE -> R.string.settings_spacing_wide
+    TileCorners.SQUARE -> R.string.settings_corners_square
+    TileCorners.SOFT -> R.string.settings_corners_soft
+    TileCorners.ROUNDED -> R.string.settings_corners_rounded
+    TileCorners.EXTRA_ROUNDED -> R.string.settings_corners_extra
+    SelectionStyle.SHRINK -> R.string.settings_selection_shrink
+    SelectionStyle.OUTLINE -> R.string.settings_selection_outline
+    SelectionStyle.TINT -> R.string.settings_selection_tint
     GestureSensitivity.LOW -> R.string.settings_sensitivity_low
     GestureSensitivity.NORMAL -> R.string.settings_sensitivity_normal
     GestureSensitivity.HIGH -> R.string.settings_sensitivity_high

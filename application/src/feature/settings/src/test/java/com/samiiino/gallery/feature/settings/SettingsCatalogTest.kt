@@ -51,6 +51,11 @@ class SettingsCatalogTest {
                 SettingTarget.PINNED_MARKER,
                 SettingTarget.ALBUM_JUMP_BACK,
                 SettingTarget.MEDIA_BADGES,
+                SettingTarget.GRID_SPACING,
+                SettingTarget.TILE_CORNERS,
+                SettingTarget.DAY_GROUP_CORNERS,
+                SettingTarget.DRAG_SELECT,
+                SettingTarget.SELECTION_STYLE,
                 SettingTarget.LAST_VIEWED_LABEL,
             ),
             SettingsPage.VIEWER to listOf(

@@ -132,35 +132,37 @@ internal fun TrashGrid(presentation: TrashPresentation, items: LazyPagingItems<T
     val yesterday = stringResource(R.string.browse_timeline_yesterday)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val columns = (maxWidth.value / 132f).toInt().coerceIn(2, 10)
-        val gap = TIMELINE_GRID_ITEM_GAP_DP.dp
+        val gap = LocalGridStyle.current.gapDp.dp
         val padding = TIMELINE_GRID_HORIZONTAL_PADDING_DP.dp
         val tilePx = with(LocalDensity.current) { ((maxWidth - padding * 2 - gap * (columns - 1)) / columns).roundToPx() }
             .coerceAtLeast(1)
         VisiblePagingHints(items, grid, true) { (entries.getOrNull(it) as? TrashGridEntry.Media)?.sourceIndex }
-        LazyVerticalGrid(GridCells.Fixed(columns), state = grid,
-            modifier = Modifier.fillMaxSize().galleryUnderHeader(headerScroll).alpha(if (presentation.positioned || presentation.anchor == null) 1f else 0f).testTag("trash-grid"),
-            contentPadding = PaddingValues(start = padding, end = padding, top = 0.dp, bottom = bottom.coerceAtLeast(4f).dp),
-            horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
-            items(entries.size, key = { index -> when (val entry = entries[index]) {
-                is TrashGridEntry.Header -> "day:${entry.day}"
-                is TrashGridEntry.Media -> "media:${entry.item.media.key}"
-            } }, span = { index -> if (entries[index] is TrashGridEntry.Header) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
-                contentType = { index -> if (entries[index] is TrashGridEntry.Header) "header" else "tile" }) { index ->
-                when (val entry = entries[index]) {
-                    is TrashGridEntry.Header -> {
-                        val label = entry.day?.let { dayLabel(it.toEpochDay(), locale, today, yesterday) }
-                            ?: stringResource(R.string.browse_trash_unknown_date)
-                        TrashDayHeader(label, trashDay(field, entry.day, zone), presentation, toggles)
-                    }
-                    is TrashGridEntry.Media -> {
-                        val item = items.peekOr(entry.sourceIndex, entry.item) { it.media.key == entry.item.media.key } ?: entry.item
-                        TrashTile(item, entry.sourceIndex, items.itemCount, nowSeconds, tilePx, preview)
+        DragSelectArea(grid) {
+            LazyVerticalGrid(GridCells.Fixed(columns), state = grid,
+                modifier = Modifier.fillMaxSize().galleryUnderHeader(headerScroll).alpha(if (presentation.positioned || presentation.anchor == null) 1f else 0f).testTag("trash-grid"),
+                contentPadding = PaddingValues(start = padding, end = padding, top = 0.dp, bottom = bottom.coerceAtLeast(4f).dp),
+                horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
+                items(entries.size, key = { index -> when (val entry = entries[index]) {
+                    is TrashGridEntry.Header -> "day:${entry.day}"
+                    is TrashGridEntry.Media -> "media:${entry.item.media.key}"
+                } }, span = { index -> if (entries[index] is TrashGridEntry.Header) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
+                    contentType = { index -> if (entries[index] is TrashGridEntry.Header) "header" else "tile" }) { index ->
+                    when (val entry = entries[index]) {
+                        is TrashGridEntry.Header -> {
+                            val label = entry.day?.let { dayLabel(it.toEpochDay(), locale, today, yesterday) }
+                                ?: stringResource(R.string.browse_trash_unknown_date)
+                            TrashDayHeader(label, trashDay(field, entry.day, zone), presentation, toggles)
+                        }
+                        is TrashGridEntry.Media -> {
+                            val item = items.peekOr(entry.sourceIndex, entry.item) { it.media.key == entry.item.media.key } ?: entry.item
+                            TrashTile(item, entry.sourceIndex, items.itemCount, nowSeconds, tilePx, preview)
+                        }
                     }
                 }
-            }
-            if (items.loadState.append is LoadState.Error || items.loadState.prepend is LoadState.Error) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    GalleryErrorState(stringResource(R.string.browse_trash_unavailable), items::retry, Modifier.fillMaxWidth())
+                if (items.loadState.append is LoadState.Error || items.loadState.prepend is LoadState.Error) {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        GalleryErrorState(stringResource(R.string.browse_trash_unavailable), items::retry, Modifier.fillMaxWidth())
+                    }
                 }
             }
         }
@@ -177,7 +179,7 @@ private fun TrashTile(item: TrashItem, index: Int, count: Int, nowSeconds: Long,
     val lastViewed = LocalLastViewedMedia.current.value == item.media.key
     val viewedDescription = if (lastViewed) stringResource(R.string.browse_last_viewed_item_description, description)
         else description
-    Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.small)
+    Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(LocalGridStyle.current.tileShape)
         .background(MaterialTheme.colorScheme.surfaceContainerHighest)) {
         preview(item.media, viewedDescription, stringResource(R.string.browse_timeline_preview_unavailable),
             tilePx, Modifier.fillMaxSize().semantics(mergeDescendants = true) {})

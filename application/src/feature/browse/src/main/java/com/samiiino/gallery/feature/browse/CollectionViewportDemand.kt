@@ -44,7 +44,7 @@ internal fun CollectionViewportDemandEffect(
     var forward by remember(query) { mutableStateOf(true) }
     var previous by remember(query) { mutableStateOf<Pair<Float, Long>?>(null) }
     val currentLookup by rememberUpdatedState(neighborLookup)
-    val gapPx = with(LocalDensity.current) { TIMELINE_GRID_ITEM_GAP_DP.dp.toPx() }
+    val gapPx = with(LocalDensity.current) { LocalGridStyle.current.gapDp.dp.toPx() }
     prefetch(demand, demandActive && eligible && (!grid.isScrollInProgress || slow))
     LaunchedEffect(grid, cells, generation, query, columns, eligible, demandActive, gapPx) {
         snapshotFlow { grid.layoutInfo to grid.isScrollInProgress }.collectLatest { (layout, scrolling) ->

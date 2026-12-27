@@ -157,11 +157,13 @@ private fun HiddenGridLayout(
     BoxWithConstraints(modifier.fillMaxSize()) {
         val columns = (maxWidth.value / 132f).toInt().coerceIn(2, 10)
         val tilePx = with(LocalDensity.current) { (maxWidth / columns).roundToPx() }.coerceAtLeast(1)
-        LazyVerticalGrid(GridCells.Fixed(columns), state = grid, modifier = Modifier.fillMaxSize().testTag("hidden-grid"),
-            contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = bottom.coerceAtLeast(4f).dp),
-            horizontalArrangement = Arrangement.spacedBy(TIMELINE_GRID_ITEM_GAP_DP.dp),
-            verticalArrangement = Arrangement.spacedBy(TIMELINE_GRID_ITEM_GAP_DP.dp)) {
-            content(tilePx)
+        DragSelectArea(grid) {
+            LazyVerticalGrid(GridCells.Fixed(columns), state = grid, modifier = Modifier.fillMaxSize().testTag("hidden-grid"),
+                contentPadding = PaddingValues(start = 4.dp, end = 4.dp, top = 4.dp, bottom = bottom.coerceAtLeast(4f).dp),
+                horizontalArrangement = Arrangement.spacedBy(LocalGridStyle.current.gapDp.dp),
+                verticalArrangement = Arrangement.spacedBy(LocalGridStyle.current.gapDp.dp)) {
+                content(tilePx)
+            }
         }
     }
 }

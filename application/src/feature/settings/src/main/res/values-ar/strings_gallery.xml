@@ -87,4 +87,26 @@
     <string name="settings_sensitivity_normal">عادية</string>
     <string name="settings_sensitivity_high">عالية</string>
     <string name="settings_seconds_30">%1$d ثانية</string>
+    <string name="settings_section_grid_style">نمط الشبكة</string>
+    <string name="settings_grid_spacing">تباعد الصور</string>
+    <string name="settings_grid_spacing_summary">المسافة بين المصغرات.</string>
+    <string name="settings_tile_corners">زوايا المصغرات</string>
+    <string name="settings_tile_corners_summary">شكل كل صورة في الشبكة.</string>
+    <string name="settings_day_group_corners">مجموعات أيام مستديرة</string>
+    <string name="settings_day_group_corners_summary">تدوير الزوايا الخارجية لكل يوم في الخط الزمني.</string>
+    <string name="settings_drag_select">التمرير للتحديد</string>
+    <string name="settings_drag_select_summary">اضغط مطولًا على صورة واسحب لتحديد عدة صور.</string>
+    <string name="settings_selection_style">نمط التحديد</string>
+    <string name="settings_selection_style_summary">طريقة تمييز الصور المحددة.</string>
+    <string name="settings_spacing_none">بدون</string>
+    <string name="settings_spacing_thin">رفيعة</string>
+    <string name="settings_spacing_medium">متوسطة</string>
+    <string name="settings_spacing_wide">واسعة</string>
+    <string name="settings_corners_square">مربعة</string>
+    <string name="settings_corners_soft">ناعمة</string>
+    <string name="settings_corners_rounded">مستديرة</string>
+    <string name="settings_corners_extra">مستديرة جدًا</string>
+    <string name="settings_selection_shrink">تصغير</string>
+    <string name="settings_selection_outline">إطار</string>
+    <string name="settings_selection_tint">تلوين</string>
 </resources>

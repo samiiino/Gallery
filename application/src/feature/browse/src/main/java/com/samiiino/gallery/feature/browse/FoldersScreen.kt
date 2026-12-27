@@ -225,7 +225,7 @@ private data class FolderSlot(val value: FolderPagingItem, val pageIndex: Int, v
 private fun FolderLeadCell(pad: Int, content: @Composable () -> Unit) {
     if (pad == 0) return content()
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopEnd) {
-        Box(Modifier.width((maxWidth - TIMELINE_GRID_ITEM_GAP_DP.dp * pad) / (pad + 1))) { content() }
+        Box(Modifier.width((maxWidth - LocalGridStyle.current.gapDp.dp * pad) / (pad + 1))) { content() }
     }
 }
 
@@ -362,7 +362,7 @@ private fun FolderGrid(
         )
         val mediaColumns = densityLayout.columns
         val edge = resolveTimelineTileEdgePx(constraints.maxWidth, mediaColumns, with(density) { 8.dp.roundToPx() },
-            with(density) { TIMELINE_GRID_ITEM_GAP_DP.dp.roundToPx() })
+            with(density) { LocalGridStyle.current.gapDp.dp.roundToPx() })
         CollectionViewportDemandEffect(grid, slots.map { slot ->
             val entry = slot.value.item.entry
             PreviewCell(slot.key, when {
@@ -375,53 +375,55 @@ private fun FolderGrid(
         }, content.identity.sequence, "folder:${content.identity.query.folder}", mediaColumns,
             placed && !content.outdated && !densityLayout.interacting, prefetch)
         VisiblePagingHints(items, grid, !usingSeed && !content.outdated && !pageRefreshFailed) { slots.getOrNull(it)?.pageIndex }
-        LazyVerticalGrid(columns = GridCells.Fixed(mediaColumns), state = grid,
-            modifier = Modifier.fillMaxSize().galleryUnderHeader(headerScroll).then(densityLayout.inputModifier)
-                .testTag("folders-list"),
-            contentPadding = PaddingValues(start = 4.dp, top = 4.dp, end = 4.dp, bottom = maxOf(4f, bottom).dp),
-            horizontalArrangement = Arrangement.spacedBy(TIMELINE_GRID_ITEM_GAP_DP.dp),
-            verticalArrangement = Arrangement.spacedBy(TIMELINE_GRID_ITEM_GAP_DP.dp)) {
-            items(slots.size, key = { slots[it].key }, span = {
-                val slot = slots[it]
-                GridItemSpan(when {
-                    slot.lead % mediaColumns > 0 -> slot.lead % mediaColumns + 1
-                    slot.dayHeader || slot.value.item.entry is FolderEntry.Volume -> maxLineSpan
-                    slot.value.item.entry is FolderEntry.Directory -> maxLineSpan
-                    else -> 1
-                })
-            }) { index ->
-                val slot = slots[index]
-                val value = if (usingSeed || content.outdated || pageRefreshFailed) slot.value
-                    else items.peekOr(slot.pageIndex, slot.value) { it.item.entry.stableKey == slot.value.item.entry.stableKey } ?: slot.value
-                if (value.identity == content.identity) when (val entry = value.item.entry) {
-                    is FolderEntry.Volume -> Text(volumeLabel(entry.volumeName), style = MaterialTheme.typography.titleSmallEmphasized,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 4.dp)
-                            .semantics { heading() })
-                    is FolderEntry.Directory -> FolderRow(entry, groupPosition(slots.isDirectory(index - 1), slots.isDirectory(index + 1)),
-                        TimelinePreview { tile, label, failure, size, modifier ->
-                        if (coverPreview == null) preview(tile, label, failure, size, modifier)
-                        else coverPreview(com.samiiino.gallery.library.CoverCollection.Folder(entry.id), content.identity.revision, content.visibility,
-                            entry.itemCount, tile, label, failure, size, modifier)
-                    }, onOpenFolder, folderMenu)
-                    is FolderEntry.Media -> if (slot.dayHeader) TimelineDayHeader(entry.item.epochDay, locale)
-                        else FolderLeadCell(slot.lead % mediaColumns) {
-                            TimelineTile(entry.item, entry.directItemCount, preview, edge, false,
-                                glowing = entry.item.media.key == returnedKey, lastViewed = entry.item.media.key == lastViewed)
-                        }
-                }
-            }
-            if (pageRefreshFailed) {
-                item(key = "folder-refresh-error", span = { GridItemSpan(maxLineSpan) }) {
-                    Button(onClick = items::retry, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.browse_folder_retry_refresh))
+        DragSelectArea(grid) {
+            LazyVerticalGrid(columns = GridCells.Fixed(mediaColumns), state = grid,
+                modifier = Modifier.fillMaxSize().galleryUnderHeader(headerScroll).then(densityLayout.inputModifier)
+                    .testTag("folders-list"),
+                contentPadding = PaddingValues(start = 4.dp, top = 4.dp, end = 4.dp, bottom = maxOf(4f, bottom).dp),
+                horizontalArrangement = Arrangement.spacedBy(LocalGridStyle.current.gapDp.dp),
+                verticalArrangement = Arrangement.spacedBy(LocalGridStyle.current.gapDp.dp)) {
+                items(slots.size, key = { slots[it].key }, span = {
+                    val slot = slots[it]
+                    GridItemSpan(when {
+                        slot.lead % mediaColumns > 0 -> slot.lead % mediaColumns + 1
+                        slot.dayHeader || slot.value.item.entry is FolderEntry.Volume -> maxLineSpan
+                        slot.value.item.entry is FolderEntry.Directory -> maxLineSpan
+                        else -> 1
+                    })
+                }) { index ->
+                    val slot = slots[index]
+                    val value = if (usingSeed || content.outdated || pageRefreshFailed) slot.value
+                        else items.peekOr(slot.pageIndex, slot.value) { it.item.entry.stableKey == slot.value.item.entry.stableKey } ?: slot.value
+                    if (value.identity == content.identity) when (val entry = value.item.entry) {
+                        is FolderEntry.Volume -> Text(volumeLabel(entry.volumeName), style = MaterialTheme.typography.titleSmallEmphasized,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 4.dp)
+                                .semantics { heading() })
+                        is FolderEntry.Directory -> FolderRow(entry, groupPosition(slots.isDirectory(index - 1), slots.isDirectory(index + 1)),
+                            TimelinePreview { tile, label, failure, size, modifier ->
+                            if (coverPreview == null) preview(tile, label, failure, size, modifier)
+                            else coverPreview(com.samiiino.gallery.library.CoverCollection.Folder(entry.id), content.identity.revision, content.visibility,
+                                entry.itemCount, tile, label, failure, size, modifier)
+                        }, onOpenFolder, folderMenu)
+                        is FolderEntry.Media -> if (slot.dayHeader) TimelineDayHeader(entry.item.epochDay, locale)
+                            else FolderLeadCell(slot.lead % mediaColumns) {
+                                TimelineTile(entry.item, entry.directItemCount, preview, edge, false,
+                                    glowing = entry.item.media.key == returnedKey, lastViewed = entry.item.media.key == lastViewed)
+                            }
                     }
                 }
-            }
-            if (!content.outdated && !pageRefreshFailed && items.loadState.append is LoadState.Error) {
-                item(key = "folder-append-error", span = { GridItemSpan(maxLineSpan) }) {
-                    Button(onClick = items::retry, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.browse_timeline_retry_more))
+                if (pageRefreshFailed) {
+                    item(key = "folder-refresh-error", span = { GridItemSpan(maxLineSpan) }) {
+                        Button(onClick = items::retry, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.browse_folder_retry_refresh))
+                        }
+                    }
+                }
+                if (!content.outdated && !pageRefreshFailed && items.loadState.append is LoadState.Error) {
+                    item(key = "folder-append-error", span = { GridItemSpan(maxLineSpan) }) {
+                        Button(onClick = items::retry, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.browse_timeline_retry_more))
+                        }
                     }
                 }
             }

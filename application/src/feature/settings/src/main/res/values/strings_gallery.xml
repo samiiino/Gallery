@@ -87,4 +87,26 @@
     <string name="settings_sensitivity_normal">Normal</string>
     <string name="settings_sensitivity_high">High</string>
     <string name="settings_seconds_30">%1$d seconds</string>
+    <string name="settings_section_grid_style">Grid style</string>
+    <string name="settings_grid_spacing">Photo spacing</string>
+    <string name="settings_grid_spacing_summary">Gap between thumbnails.</string>
+    <string name="settings_tile_corners">Thumbnail corners</string>
+    <string name="settings_tile_corners_summary">Shape of each photo in the grid.</string>
+    <string name="settings_day_group_corners">Rounded day groups</string>
+    <string name="settings_day_group_corners_summary">Round the outer corners of each day in the timeline.</string>
+    <string name="settings_drag_select">Swipe to select</string>
+    <string name="settings_drag_select_summary">Hold a photo and drag to select many at once.</string>
+    <string name="settings_selection_style">Selection style</string>
+    <string name="settings_selection_style_summary">How selected photos are highlighted.</string>
+    <string name="settings_spacing_none">None</string>
+    <string name="settings_spacing_thin">Thin</string>
+    <string name="settings_spacing_medium">Medium</string>
+    <string name="settings_spacing_wide">Wide</string>
+    <string name="settings_corners_square">Square</string>
+    <string name="settings_corners_soft">Soft</string>
+    <string name="settings_corners_rounded">Rounded</string>
+    <string name="settings_corners_extra">Extra rounded</string>
+    <string name="settings_selection_shrink">Shrink</string>
+    <string name="settings_selection_outline">Outline</string>
+    <string name="settings_selection_tint">Color tint</string>
 </resources>

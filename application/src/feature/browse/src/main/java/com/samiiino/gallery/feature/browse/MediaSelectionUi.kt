@@ -1,5 +1,8 @@
 package com.samiiino.gallery.feature.browse
 
+import com.samiiino.gallery.preferences.SelectionStyle
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.border
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Favorite
@@ -202,11 +205,23 @@ internal fun rememberSelectableMediaPreview(
                 val active = selection.active
                 val selectLabel = stringResource(R.string.browse_select_item)
                 val toggleLabel = stringResource(if (selected) R.string.browse_deselect_item else R.string.browse_select_item)
-                Box(modifier.combinedClickable(
+                val style = LocalGridStyle.current
+                val area = LocalDragSelect.current
+                val dragTile = remember { DragSelectTile() }
+                SideEffect {
+                    dragTile.tile = tile
+                    dragTile.model = model
+                    dragTile.scope = scope
+                }
+                DisposableEffect(area) {
+                    area?.tiles?.add(dragTile)
+                    onDispose { area?.tiles?.remove(dragTile) }
+                }
+                Box(modifier.onGloballyPositioned { dragTile.coordinates = it }.combinedClickable(
                     role = if (active) Role.Checkbox else Role.Button,
                     onClickLabel = if (active) toggleLabel else stringResource(R.string.browse_open_item),
                     onLongClickLabel = selectLabel,
-                    onLongClick = { if (!selected) model.toggle(tile, scope) },
+                    onLongClick = { if (!selected) model.select(listOf(tile), scope) },
                     onClick = { if (model.state.value.active) model.toggle(tile, scope) else open?.invoke(tile) },
                 ).semantics {
                     this.contentDescription = contentDescription
@@ -216,18 +231,25 @@ internal fun rememberSelectableMediaPreview(
                         toggleableState = if (selected) ToggleableState.On else ToggleableState.Off
                     }
                 }.testTag("selectable-media:${tile.key.volumeName}:${tile.key.kind}:${tile.key.mediaStoreId}")) {
-                    val inset = if (active) animateFloatAsState(if (selected) 1f else 0f,
+                    val amount = if (active) animateFloatAsState(if (selected) 1f else 0f,
                         MaterialTheme.motionScheme.fastSpatialSpec(), label = "selected").value else 0f
-                    if (active) Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primaryContainer))
+                    val shrink = style.selection == SelectionStyle.SHRINK
+                    if (active && shrink) Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primaryContainer))
                     renderer(PreviewRequest(tile.toPreviewSource(settledTileEdgePx), contentDescription, failureDescription,
                         retryToken = retryToken, onFailureChange = { failed = it }),
-                        Modifier.fillMaxSize().then(if (!active) Modifier else Modifier.graphicsLayer {
-                            val scale = 1f - SELECTED_INSET * inset
+                        Modifier.fillMaxSize().then(if (!active || !shrink) Modifier else Modifier.graphicsLayer {
+                            val scale = 1f - SELECTED_INSET * amount
                             scaleX = scale
                             scaleY = scale
                             shape = SelectedShape
-                            clip = inset > 0f
+                            clip = amount > 0f
                         }).clearAndSetSemantics {})
+                    if (selected && style.selection == SelectionStyle.OUTLINE) {
+                        Box(Modifier.fillMaxSize().border(3.dp, MaterialTheme.colorScheme.primary, style.tileShape))
+                    }
+                    if (selected && style.selection == SelectionStyle.TINT) {
+                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)))
+                    }
                     if (active) GallerySelectionBadge(selected, Modifier.align(Alignment.TopEnd).padding(6.dp))
                 }
             }

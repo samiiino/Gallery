@@ -154,6 +154,8 @@ enum class AppToggle(val key: String, val default: Boolean) {
     VIDEO_SKIP_BUTTONS("video_skip_buttons", true),
     VIDEO_REMAINING_TIME("video_remaining_time", false),
     VIDEO_AUTO_ROTATE("video_auto_rotate", false),
+    DRAG_SELECT("drag_select", true),
+    DAY_GROUP_CORNERS("day_group_corners", true),
 }
 
 /** How long the app may stay in the background before it asks to be unlocked again. */
@@ -222,6 +224,15 @@ enum class StartPage(val root: RootDestination?) {
 enum class PinnedMarker { PIN, GLOW }
 
 @Serializable
+enum class GridSpacing(val dp: Float) { NONE(0f), THIN(2f), MEDIUM(4f), WIDE(8f) }
+
+@Serializable
+enum class TileCorners(val dp: Float) { SQUARE(0f), SOFT(4f), ROUNDED(10f), EXTRA_ROUNDED(18f) }
+
+@Serializable
+enum class SelectionStyle { SHRINK, OUTLINE, TINT }
+
+@Serializable
 enum class AppChoice(val key: String, val default: Enum<*>) {
     VIDEO_START("video_start", VideoStart.TAP),
     VIDEO_RESUME("video_resume", VideoResume.UNTIL_EXIT),
@@ -239,6 +250,9 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     VIDEO_PICTURE("video_picture", VideoPicture.FIT),
     VIDEO_CONTROLS_TIMEOUT("video_controls_timeout", ControlsTimeout.S4),
     VIDEO_GESTURE_SENSITIVITY("video_gesture_sensitivity", GestureSensitivity.NORMAL),
+    GRID_SPACING("grid_spacing", GridSpacing.THIN),
+    TILE_CORNERS("tile_corners", TileCorners.SOFT),
+    SELECTION_STYLE("selection_style", SelectionStyle.SHRINK),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -300,6 +314,10 @@ data class AppPreferences(
     val videoPicture: VideoPicture get() = choice(AppChoice.VIDEO_PICTURE) as VideoPicture
     val videoControlsTimeout: ControlsTimeout get() = choice(AppChoice.VIDEO_CONTROLS_TIMEOUT) as ControlsTimeout
     val videoGestureSensitivity: GestureSensitivity get() = choice(AppChoice.VIDEO_GESTURE_SENSITIVITY) as GestureSensitivity
+
+    val gridSpacing: GridSpacing get() = choice(AppChoice.GRID_SPACING) as GridSpacing
+    val tileCorners: TileCorners get() = choice(AppChoice.TILE_CORNERS) as TileCorners
+    val selectionStyle: SelectionStyle get() = choice(AppChoice.SELECTION_STYLE) as SelectionStyle
 
     fun timelineGridColumns(profile: TimelineGridProfile): TimelineGridColumnChoice = when (profile) {
         TimelineGridProfile.COMPACT -> compactTimelineGridColumns

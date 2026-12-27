@@ -1,5 +1,7 @@
 package com.samiiino.gallery.integration
 
+import com.samiiino.gallery.feature.browse.gridStyle
+import com.samiiino.gallery.feature.browse.LocalGridStyle
 import android.text.BidiFormatter
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -440,7 +442,8 @@ internal fun AppShell(
                 decision.contentRegions.map { it.bounds.toPixels(density.density) }
             }
             CompositionLocalProvider(LocalLastViewedMedia provides lastViewedKey,
-                LocalMediaTypeBadges provides preferences.isOn(AppToggle.MEDIA_BADGES)) {
+                LocalMediaTypeBadges provides preferences.isOn(AppToggle.MEDIA_BADGES),
+                LocalGridStyle provides remember(preferences.toggles, preferences.choices) { preferences.gridStyle() }) {
                 NavDisplay(
                     entries = decoratedEntries,
                     sceneStrategies = listOf(rememberBrowseRetentionStrategy(current, decoratedEntries.last().contentKey,

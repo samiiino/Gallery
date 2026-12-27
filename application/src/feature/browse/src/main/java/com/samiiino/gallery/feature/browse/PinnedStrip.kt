@@ -73,7 +73,7 @@ internal fun PinnedStrip(
     val columnsFor = LocalPinnedColumns.current
     BoxWithConstraints(modifier.fillMaxWidth().testTag("pinned-strip")) {
         val columns = columnsFor(maxWidth.value).coerceAtLeast(1)
-        val gap = TIMELINE_GRID_ITEM_GAP_DP.dp
+        val gap = LocalGridStyle.current.gapDp.dp
         val cell = (maxWidth - TIMELINE_GRID_HORIZONTAL_PADDING_DP.dp * 2 - gap * (columns - 1)) / columns
         val targetIndex = returnTarget?.let { target -> items.indexOfFirst { it.key == target.key } } ?: -1
         val beyondCollapsed = targetIndex >= pinnedShownCount(items.size, columns, false)

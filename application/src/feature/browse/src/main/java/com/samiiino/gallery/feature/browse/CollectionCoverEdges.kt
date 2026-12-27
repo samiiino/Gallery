@@ -36,13 +36,13 @@ internal fun timelineTileEdgePx(widthPx: Int, density: Float, preferences: AppPr
     val profile = resolveTimelineGridProfile(widthDp)
     val columns = resolveTimelineColumnCount(widthDp, TimelineGridConfiguration(profile, preferences.timelineGridColumns(profile)))
     return resolveTimelineTileEdgePx(widthPx, columns, (TIMELINE_GRID_HORIZONTAL_PADDING_DP * density).roundToInt(),
-        (TIMELINE_GRID_ITEM_GAP_DP * density).roundToInt())
+        (preferences.gridSpacing.dp * density).roundToInt())
 }
 
 internal fun timelineStartTileCount(widthPx: Int, heightPx: Int, density: Float, preferences: AppPreferences, pages: Int = 2): Int {
     val widthDp = widthPx / density
     val profile = resolveTimelineGridProfile(widthDp)
     val columns = resolveTimelineColumnCount(widthDp, TimelineGridConfiguration(profile, preferences.timelineGridColumns(profile)))
-    val row = timelineTileEdgePx(widthPx, density, preferences) + (TIMELINE_GRID_ITEM_GAP_DP * density).roundToInt()
+    val row = timelineTileEdgePx(widthPx, density, preferences) + (preferences.gridSpacing.dp * density).roundToInt()
     return columns * pages * ((heightPx + row - 1) / row)
 }

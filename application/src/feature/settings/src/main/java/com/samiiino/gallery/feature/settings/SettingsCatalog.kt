@@ -130,6 +130,36 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_grid,
         ),
         SettingCatalogItem(
+            target = SettingTarget.GRID_SPACING,
+            titleResource = R.string.settings_grid_spacing,
+            summaryResource = R.string.settings_grid_spacing_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.TILE_CORNERS,
+            titleResource = R.string.settings_tile_corners,
+            summaryResource = R.string.settings_tile_corners_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.DAY_GROUP_CORNERS,
+            titleResource = R.string.settings_day_group_corners,
+            summaryResource = R.string.settings_day_group_corners_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.DRAG_SELECT,
+            titleResource = R.string.settings_drag_select,
+            summaryResource = R.string.settings_drag_select_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.SELECTION_STYLE,
+            titleResource = R.string.settings_selection_style,
+            summaryResource = R.string.settings_selection_style_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.MEDIA_BADGES,
             titleResource = R.string.settings_media_badges,
             summaryResource = R.string.settings_media_badges_summary,
@@ -374,6 +404,11 @@ internal object SettingsCatalog {
             SettingTarget.ALBUM_JUMP_BACK,
             SettingTarget.MEDIA_BADGES,
             SettingTarget.LAST_VIEWED_LABEL,
+            SettingTarget.GRID_SPACING,
+            SettingTarget.TILE_CORNERS,
+            SettingTarget.DAY_GROUP_CORNERS,
+            SettingTarget.DRAG_SELECT,
+            SettingTarget.SELECTION_STYLE,
         ),
         SettingsPage.VIEWER to listOf(
             SettingTarget.VIDEO_START,

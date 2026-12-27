@@ -121,11 +121,12 @@ internal fun TimelineGrid(
         val columns = provisionalColumns?.coerceAtMost(maximumColumns) ?: configuredColumns
         val density = LocalDensity.current
         val padding = with(density) { TIMELINE_GRID_HORIZONTAL_PADDING_DP.dp.roundToPx() }
-        val gap = with(density) { TIMELINE_GRID_ITEM_GAP_DP.dp.roundToPx() }
+        val gridStyle = LocalGridStyle.current
+        val gap = with(density) { LocalGridStyle.current.gapDp.dp.roundToPx() }
         val gutter = resolveTimelineGutter(LocalGalleryVerticalHinge.current, constraints.maxWidth, columns, padding, gap,
             density.density, layoutDirection)
         val edge = gutter?.tileEdgePx ?: resolveTimelineTileEdgePx(constraints.maxWidth, columns, padding, gap)
-        val bottom = with(density) { (if (bottomOverlayClearanceDp > 0) bottomOverlayClearanceDp else TIMELINE_GRID_ITEM_GAP_DP).dp.roundToPx() }
+        val bottom = with(density) { (if (bottomOverlayClearanceDp > 0) bottomOverlayClearanceDp else gridStyle.gapDp).dp.roundToPx() }
         val top = gap
         val header = with(density) { TIMELINE_DAY_HEADER_HEIGHT.roundToPx() }
         val index = content.navigationIndex
@@ -146,7 +147,7 @@ internal fun TimelineGrid(
             }
         }
         var prepared by remember { mutableStateOf<TimelineNavigation?>(null) }
-        LaunchedEffect(index, direction, columns, edge, constraints.maxHeight, density, bottom, top, locale, headerStyle, grouped, gutter, width, headerHeightCache) {
+        LaunchedEffect(index, direction, columns, edge, constraints.maxHeight, density, bottom, top, gap, locale, headerStyle, grouped, gutter, width, headerHeightCache) {
             if (index == null || index.size == 0) return@LaunchedEffect
             prepared = withContext(Dispatchers.Default) {
                 val heights = if (!grouped) null else IntArray(index.size) { displayDay ->
@@ -166,7 +167,7 @@ internal fun TimelineGrid(
                 it.columns == columns && it.tileEdgePx == edge.toFloat() && it.viewportHeightPx == constraints.maxHeight.toFloat() &&
                 it.bottomPaddingPx == bottom.toFloat() && it.topPaddingPx == top.toFloat()
         }
-        val fallback = remember(localLayout, columns, edge, constraints.maxHeight, bottom, top, header, direction, grouped) {
+        val fallback = remember(localLayout, columns, edge, constraints.maxHeight, bottom, top, header, gap, direction, grouped) {
             val values = localLayout.slots.filterIsInstance<TimelineLocalSlot.Media>().map { it.item }
             if (values.isEmpty()) null else {
                 val builder = TimelineDayIndex.Builder(content.presentationRevision, content.generationIdentity.query.dayZoneId)

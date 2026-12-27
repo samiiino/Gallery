@@ -109,7 +109,7 @@ internal fun HiddenAlbumGrid(
         val columnCount = resolveTimelineColumnCount(maxWidth.value, configuration)
         val density = LocalDensity.current
         val padding = with(density) { TIMELINE_GRID_HORIZONTAL_PADDING_DP.dp.roundToPx() }
-        val gap = with(density) { TIMELINE_GRID_ITEM_GAP_DP.dp.roundToPx() }
+        val gap = with(density) { LocalGridStyle.current.gapDp.dp.roundToPx() }
         val gutter = resolveTimelineGutter(LocalGalleryVerticalHinge.current, constraints.maxWidth, columnCount, padding, gap,
             density.density, layoutDirection)
         val edge = gutter?.tileEdgePx ?: resolveTimelineTileEdgePx(constraints.maxWidth, columnCount, padding, gap)
