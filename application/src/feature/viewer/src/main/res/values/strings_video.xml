@@ -22,4 +22,10 @@
     <string name="viewer_unlock_screen">Unlock</string>
     <string name="viewer_brightness_level">Brightness %d%%</string>
     <string name="viewer_volume_level">Volume %d%%</string>
+    <string name="viewer_previous">Previous</string>
+    <string name="viewer_next">Next</string>
+    <string name="viewer_lock_short">Lock</string>
+    <string name="viewer_loop_short">Loop</string>
+    <string name="viewer_sleep_short">Sleep</string>
+    <string name="viewer_more">More</string>
 </resources>

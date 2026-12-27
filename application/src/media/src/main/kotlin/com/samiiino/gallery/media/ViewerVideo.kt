@@ -13,6 +13,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.compose.ContentFrame
 import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
@@ -44,6 +45,8 @@ data class ViewerVideoState(
     val speed: Float = 1f,
     val loop: Boolean = false,
     val scaling: VideoScaling = VideoScaling.FIT,
+    /** Whether the picture is wider than it is tall, once the player knows. */
+    val wide: Boolean? = null,
 )
 
 @Singleton
@@ -115,6 +118,12 @@ internal class ViewerVideo(context: Context, private val positions: VideoPositio
             val observer = object : Player.Listener {
                 private fun current() = callbacks.accepts(generation) && player.currentMediaItem?.mediaId == identity
                 override fun onEvents(player: Player, events: Player.Events) { if (current()) sample() }
+                override fun onVideoSizeChanged(videoSize: VideoSize) {
+                    if (current() && videoSize.width > 0 && videoSize.height > 0) {
+                        mutableState.value = state.value.copy(
+                            wide = videoSize.width * videoSize.pixelWidthHeightRatio > videoSize.height)
+                    }
+                }
                 override fun onRenderedFirstFrame() {
                     if (current()) mutableState.value = state.value.copy(firstFrame = true, firstFrames = state.value.firstFrames + 1)
                 }

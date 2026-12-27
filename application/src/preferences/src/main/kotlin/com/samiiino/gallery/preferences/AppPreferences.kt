@@ -151,6 +151,9 @@ enum class AppToggle(val key: String, val default: Boolean) {
     VIDEO_SWIPE_SEEK("video_swipe_seek", false),
     VIDEO_HOLD_SPEED("video_hold_speed", true),
     VIDEO_LOOP("video_loop", false),
+    VIDEO_SKIP_BUTTONS("video_skip_buttons", true),
+    VIDEO_REMAINING_TIME("video_remaining_time", false),
+    VIDEO_AUTO_ROTATE("video_auto_rotate", false),
 }
 
 /** How long the app may stay in the background before it asks to be unlocked again. */
@@ -194,7 +197,14 @@ enum class VideoResume { UNTIL_EXIT, RESTART, REMEMBER }
 enum class DoubleTapZoom(val scale: Float) { FILL(0f), X2(2f), X3(3f), X4(4f) }
 
 @Serializable
-enum class SeekStep(val seconds: Int) { S5(5), S10(10), S15(15) }
+enum class SeekStep(val seconds: Int) { S5(5), S10(10), S15(15), S30(30) }
+
+@Serializable
+enum class ControlsTimeout(val seconds: Int) { NEVER(0), S2(2), S4(4), S8(8) }
+
+/** The share of the screen height a drag must cover to go from nothing to full. */
+@Serializable
+enum class GestureSensitivity(val span: Float) { LOW(1f), NORMAL(0.7f), HIGH(0.45f) }
 
 @Serializable
 enum class MemoryPhotoTime(val seconds: Int) { S3(3), S5(5), S8(8) }
@@ -227,6 +237,8 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     VIDEO_SPEED("video_speed", PlaybackRate.X100),
     VIDEO_HOLD_RATE("video_hold_rate", HoldRate.X200),
     VIDEO_PICTURE("video_picture", VideoPicture.FIT),
+    VIDEO_CONTROLS_TIMEOUT("video_controls_timeout", ControlsTimeout.S4),
+    VIDEO_GESTURE_SENSITIVITY("video_gesture_sensitivity", GestureSensitivity.NORMAL),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -286,6 +298,8 @@ data class AppPreferences(
     val videoSpeed: PlaybackRate get() = choice(AppChoice.VIDEO_SPEED) as PlaybackRate
     val videoHoldRate: HoldRate get() = choice(AppChoice.VIDEO_HOLD_RATE) as HoldRate
     val videoPicture: VideoPicture get() = choice(AppChoice.VIDEO_PICTURE) as VideoPicture
+    val videoControlsTimeout: ControlsTimeout get() = choice(AppChoice.VIDEO_CONTROLS_TIMEOUT) as ControlsTimeout
+    val videoGestureSensitivity: GestureSensitivity get() = choice(AppChoice.VIDEO_GESTURE_SENSITIVITY) as GestureSensitivity
 
     fun timelineGridColumns(profile: TimelineGridProfile): TimelineGridColumnChoice = when (profile) {
         TimelineGridProfile.COMPACT -> compactTimelineGridColumns

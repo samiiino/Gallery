@@ -274,6 +274,25 @@ fun ViewerScreen(
             }
         }
     }
+    val wide by remember(model.video, request.item.key) {
+        val key = request.item.key
+        model.video?.state?.map { if (it.key == key) it.wide else null }?.distinctUntilChanged() ?: flowOf(null)
+    }.collectAsStateWithLifecycle(null)
+    // Remembers which video was already turned, so a manual rotation is not undone when the screen is recreated.
+    var rotatedFor by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(request.item.key, wide, settings.autoRotate) {
+        val activity = context.findActivity() ?: return@LaunchedEffect
+        val landscape = wide
+        val key = request.item.key.toString()
+        if (!onVideo) {
+            if (rotatedFor != null) activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            rotatedFor = null
+        } else if (settings.autoRotate && landscape != null && rotatedFor != key) {
+            rotatedFor = key
+            activity.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                else ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+        }
+    }
     val swipe = remember { ViewerSwipeState() }
     val zoomControl = remember { ViewerZoomControl() }
     val move: (Int) -> Unit = { delta ->
@@ -449,7 +468,14 @@ fun ViewerScreen(
                             if (selected && state.confirmed && video != null && !pager.isScrollInProgress && !locked) {
                                 ViewerVideoControls(video, chrome, chromeInsets, onShowControls = { chrome = true },
                                     modifier = Modifier.fillMaxSize(), seekStepSeconds = settings.seekStepSeconds,
-                                    onToggleMute = model::toggleMute, extras = extras)
+                                    onToggleMute = model::toggleMute, extras = extras,
+                                    style = VideoPanelStyle(settings.controlsTimeoutSeconds, settings.skipButtons,
+                                        settings.remainingTime),
+                                    neighbours = VideoNeighbours(
+                                        previous = if (index > 0) ({ move(-1) }) else null,
+                                        next = if (index < shown.pages.lastIndex) ({ move(1) }) else null,
+                                    ),
+                                    onHideControls = { chrome = false })
                             }
                             if (selected && locked) {
                                 // Swallows every touch so nothing changes until the user unlocks.

@@ -14,6 +14,8 @@ import com.samiiino.gallery.preferences.DoubleTapZoom
 import com.samiiino.gallery.preferences.MemoryPhotoTime
 import com.samiiino.gallery.preferences.PinnedMarker
 import com.samiiino.gallery.preferences.SeekStep
+import com.samiiino.gallery.preferences.GestureSensitivity
+import com.samiiino.gallery.preferences.ControlsTimeout
 import com.samiiino.gallery.preferences.VideoPicture
 import com.samiiino.gallery.preferences.HoldRate
 import com.samiiino.gallery.preferences.PlaybackRate
@@ -44,6 +46,9 @@ internal val SettingTarget.toggle: AppToggle?
         SettingTarget.VIDEO_SWIPE_SEEK -> AppToggle.VIDEO_SWIPE_SEEK
         SettingTarget.VIDEO_HOLD_SPEED -> AppToggle.VIDEO_HOLD_SPEED
         SettingTarget.VIDEO_LOOP -> AppToggle.VIDEO_LOOP
+        SettingTarget.VIDEO_SKIP_BUTTONS -> AppToggle.VIDEO_SKIP_BUTTONS
+        SettingTarget.VIDEO_REMAINING_TIME -> AppToggle.VIDEO_REMAINING_TIME
+        SettingTarget.VIDEO_AUTO_ROTATE -> AppToggle.VIDEO_AUTO_ROTATE
         else -> null
     }
 
@@ -63,6 +68,8 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.VIDEO_SPEED -> AppChoice.VIDEO_SPEED
         SettingTarget.VIDEO_HOLD_RATE -> AppChoice.VIDEO_HOLD_RATE
         SettingTarget.VIDEO_PICTURE -> AppChoice.VIDEO_PICTURE
+        SettingTarget.VIDEO_CONTROLS_TIMEOUT -> AppChoice.VIDEO_CONTROLS_TIMEOUT
+        SettingTarget.VIDEO_GESTURE_SENSITIVITY -> AppChoice.VIDEO_GESTURE_SENSITIVITY
         else -> null
     }
 
@@ -81,6 +88,14 @@ internal fun choiceLabel(value: Enum<*>): Int = when (value) {
     SeekStep.S5 -> R.string.settings_seconds_5
     SeekStep.S10 -> R.string.settings_seconds_10
     SeekStep.S15 -> R.string.settings_seconds_15
+    SeekStep.S30 -> R.string.settings_seconds_30
+    ControlsTimeout.NEVER -> R.string.settings_timeout_never
+    ControlsTimeout.S2 -> R.string.settings_timeout_2
+    ControlsTimeout.S4 -> R.string.settings_timeout_4
+    ControlsTimeout.S8 -> R.string.settings_timeout_8
+    GestureSensitivity.LOW -> R.string.settings_sensitivity_low
+    GestureSensitivity.NORMAL -> R.string.settings_sensitivity_normal
+    GestureSensitivity.HIGH -> R.string.settings_sensitivity_high
     MemoryPhotoTime.S3 -> R.string.settings_seconds_3
     MemoryPhotoTime.S5 -> R.string.settings_seconds_5
     MemoryPhotoTime.S8 -> R.string.settings_seconds_8

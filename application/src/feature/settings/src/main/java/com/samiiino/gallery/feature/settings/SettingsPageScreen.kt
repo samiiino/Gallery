@@ -307,6 +307,9 @@ private fun SettingItem(
         SettingTarget.VIDEO_SWIPE_SEEK,
         SettingTarget.VIDEO_HOLD_SPEED,
         SettingTarget.VIDEO_LOOP,
+        SettingTarget.VIDEO_SKIP_BUTTONS,
+        SettingTarget.VIDEO_REMAINING_TIME,
+        SettingTarget.VIDEO_AUTO_ROTATE,
         -> {
             val toggle = requireNotNull(item.target.toggle)
             SwitchSection(
@@ -331,6 +334,8 @@ private fun SettingItem(
         SettingTarget.VIDEO_SPEED,
         SettingTarget.VIDEO_HOLD_RATE,
         SettingTarget.VIDEO_PICTURE,
+        SettingTarget.VIDEO_CONTROLS_TIMEOUT,
+        SettingTarget.VIDEO_GESTURE_SENSITIVITY,
         -> {
             val choice = requireNotNull(item.target.choice)
             DialogChoiceSection(

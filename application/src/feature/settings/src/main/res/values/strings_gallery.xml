@@ -69,4 +69,22 @@
     <string name="settings_picture_fit">Fit</string>
     <string name="settings_picture_fill">Fill (crop)</string>
     <string name="settings_picture_stretch">Stretch</string>
+    <string name="settings_video_controls_timeout">Hide controls after</string>
+    <string name="settings_video_controls_timeout_summary">How long the video buttons stay while playing</string>
+    <string name="settings_video_gesture_sensitivity">Swipe sensitivity</string>
+    <string name="settings_video_gesture_sensitivity_summary">How far you swipe to change brightness or volume</string>
+    <string name="settings_video_skip_buttons">Previous and next buttons</string>
+    <string name="settings_video_skip_buttons_summary">Show them beside the play button</string>
+    <string name="settings_video_remaining_time">Show time left</string>
+    <string name="settings_video_remaining_time_summary">Show the remaining time instead of the length</string>
+    <string name="settings_video_auto_rotate">Rotate to match the video</string>
+    <string name="settings_video_auto_rotate_summary">Turn the screen for wide and tall videos</string>
+    <string name="settings_timeout_never">Never</string>
+    <string name="settings_timeout_2">2 seconds</string>
+    <string name="settings_timeout_4">4 seconds</string>
+    <string name="settings_timeout_8">8 seconds</string>
+    <string name="settings_sensitivity_low">Low</string>
+    <string name="settings_sensitivity_normal">Normal</string>
+    <string name="settings_sensitivity_high">High</string>
+    <string name="settings_seconds_30">%1$d seconds</string>
 </resources>

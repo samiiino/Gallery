@@ -35,7 +35,6 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
 private const val SIDE_ZONE = 0.35f
-private const val FULL_DRAG = 0.7f
 private const val SWIPE_SEEK_SPAN_MS = 90_000L
 private const val HUD_MILLIS = 800L
 
@@ -153,12 +152,12 @@ internal fun ViewerVideoGestures(
                         change.consume()
                         when (kind) {
                             VideoDrag.BRIGHTNESS -> {
-                                level = (level - step.y / (size.height * FULL_DRAG)).coerceIn(0.01f, 1f)
+                                level = (level - step.y / (size.height * currentSettings.gestureSpan)).coerceIn(0.01f, 1f)
                                 currentBrightness(level)
                                 show(brightnessLabel.format((level * 100).roundToInt()))
                             }
                             VideoDrag.VOLUME -> {
-                                level = (level - step.y / (size.height * FULL_DRAG)).coerceIn(0f, 1f)
+                                level = (level - step.y / (size.height * currentSettings.gestureSpan)).coerceIn(0f, 1f)
                                 try {
                                     audio?.setStreamVolume(AudioManager.STREAM_MUSIC, (level * maximum).roundToInt(), 0)
                                 } catch (_: SecurityException) {

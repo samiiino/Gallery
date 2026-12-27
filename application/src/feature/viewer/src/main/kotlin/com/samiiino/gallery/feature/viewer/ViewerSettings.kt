@@ -27,6 +27,11 @@ data class ViewerSettings(
     val videoLoop: Boolean = false,
     val videoSpeed: Float = 1f,
     val videoScaling: VideoScaling = VideoScaling.FIT,
+    val controlsTimeoutSeconds: Int = 4,
+    val gestureSpan: Float = 0.7f,
+    val skipButtons: Boolean = true,
+    val remainingTime: Boolean = false,
+    val autoRotate: Boolean = false,
 ) {
     fun statusBarVisible(chrome: Boolean): Boolean = chrome || keepSystemBars
 
@@ -53,6 +58,11 @@ fun AppPreferences.viewerSettings() = ViewerSettings(
     swipeSeek = isOn(AppToggle.VIDEO_SWIPE_SEEK),
     holdSpeed = isOn(AppToggle.VIDEO_HOLD_SPEED),
     holdRate = videoHoldRate.speed,
+    controlsTimeoutSeconds = videoControlsTimeout.seconds,
+    gestureSpan = videoGestureSensitivity.span,
+    skipButtons = isOn(AppToggle.VIDEO_SKIP_BUTTONS),
+    remainingTime = isOn(AppToggle.VIDEO_REMAINING_TIME),
+    autoRotate = isOn(AppToggle.VIDEO_AUTO_ROTATE),
     videoLoop = isOn(AppToggle.VIDEO_LOOP),
     videoSpeed = videoSpeed.speed,
     videoScaling = when (videoPicture) {

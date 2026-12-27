@@ -22,4 +22,10 @@
     <string name="viewer_unlock_screen">فتح القفل</string>
     <string name="viewer_brightness_level">السطوع %d%%</string>
     <string name="viewer_volume_level">الصوت %d%%</string>
+    <string name="viewer_previous">السابق</string>
+    <string name="viewer_next">التالي</string>
+    <string name="viewer_lock_short">قفل</string>
+    <string name="viewer_loop_short">تكرار</string>
+    <string name="viewer_sleep_short">النوم</string>
+    <string name="viewer_more">المزيد</string>
 </resources>

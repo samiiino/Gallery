@@ -311,8 +311,43 @@ internal object SettingsCatalog {
         ),
         SettingCatalogItem(
             target = SettingTarget.VIDEO_PICTURE,
+ SettingTarget.VIDEO_CONTROLS_TIMEOUT,
+ SettingTarget.VIDEO_GESTURE_SENSITIVITY,
+ SettingTarget.VIDEO_SKIP_BUTTONS,
+ SettingTarget.VIDEO_REMAINING_TIME,
+ SettingTarget.VIDEO_AUTO_ROTATE,
             titleResource = R.string.settings_video_picture,
             summaryResource = R.string.settings_video_picture_summary,
+            keywordsResource = R.string.settings_keywords_video,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.VIDEO_CONTROLS_TIMEOUT,
+            titleResource = R.string.settings_video_controls_timeout,
+            summaryResource = R.string.settings_video_controls_timeout_summary,
+            keywordsResource = R.string.settings_keywords_video,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.VIDEO_GESTURE_SENSITIVITY,
+            titleResource = R.string.settings_video_gesture_sensitivity,
+            summaryResource = R.string.settings_video_gesture_sensitivity_summary,
+            keywordsResource = R.string.settings_keywords_video,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.VIDEO_SKIP_BUTTONS,
+            titleResource = R.string.settings_video_skip_buttons,
+            summaryResource = R.string.settings_video_skip_buttons_summary,
+            keywordsResource = R.string.settings_keywords_video,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.VIDEO_REMAINING_TIME,
+            titleResource = R.string.settings_video_remaining_time,
+            summaryResource = R.string.settings_video_remaining_time_summary,
+            keywordsResource = R.string.settings_keywords_video,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.VIDEO_AUTO_ROTATE,
+            titleResource = R.string.settings_video_auto_rotate,
+            summaryResource = R.string.settings_video_auto_rotate_summary,
             keywordsResource = R.string.settings_keywords_video,
         ),
     )

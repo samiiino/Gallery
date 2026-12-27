@@ -72,6 +72,11 @@ enum class SettingTarget(val page: SettingsPage) {
     VIDEO_SPEED(SettingsPage.VIEWER),
     VIDEO_HOLD_RATE(SettingsPage.VIEWER),
     VIDEO_PICTURE(SettingsPage.VIEWER),
+    VIDEO_CONTROLS_TIMEOUT(SettingsPage.VIEWER),
+    VIDEO_GESTURE_SENSITIVITY(SettingsPage.VIEWER),
+    VIDEO_SKIP_BUTTONS(SettingsPage.VIEWER),
+    VIDEO_REMAINING_TIME(SettingsPage.VIEWER),
+    VIDEO_AUTO_ROTATE(SettingsPage.VIEWER),
 }
 
 @Serializable

@@ -95,7 +95,7 @@ internal fun ViewerVideoOptions(
     }
 }
 
-private const val MIN_RANGE_MS = 500L
+internal const val MIN_RANGE_MS = 500L
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

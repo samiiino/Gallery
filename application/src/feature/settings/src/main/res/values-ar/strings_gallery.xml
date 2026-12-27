@@ -69,4 +69,22 @@
     <string name="settings_picture_fit">ملاءمة</string>
     <string name="settings_picture_fill">ملء (قص)</string>
     <string name="settings_picture_stretch">تمديد</string>
+    <string name="settings_video_controls_timeout">إخفاء أزرار التحكم بعد</string>
+    <string name="settings_video_controls_timeout_summary">مدة بقاء أزرار الفيديو أثناء التشغيل</string>
+    <string name="settings_video_gesture_sensitivity">حساسية السحب</string>
+    <string name="settings_video_gesture_sensitivity_summary">مسافة السحب لتغيير السطوع أو الصوت</string>
+    <string name="settings_video_skip_buttons">زرا السابق والتالي</string>
+    <string name="settings_video_skip_buttons_summary">إظهارهما بجانب زر التشغيل</string>
+    <string name="settings_video_remaining_time">عرض الوقت المتبقي</string>
+    <string name="settings_video_remaining_time_summary">عرض الوقت المتبقي بدل المدة</string>
+    <string name="settings_video_auto_rotate">تدوير الشاشة حسب الفيديو</string>
+    <string name="settings_video_auto_rotate_summary">تدوير الشاشة للفيديو العريض أو الطويل</string>
+    <string name="settings_timeout_never">أبدًا</string>
+    <string name="settings_timeout_2">ثانيتان</string>
+    <string name="settings_timeout_4">4 ثوانٍ</string>
+    <string name="settings_timeout_8">8 ثوانٍ</string>
+    <string name="settings_sensitivity_low">منخفضة</string>
+    <string name="settings_sensitivity_normal">عادية</string>
+    <string name="settings_sensitivity_high">عالية</string>
+    <string name="settings_seconds_30">%1$d ثانية</string>
 </resources>
