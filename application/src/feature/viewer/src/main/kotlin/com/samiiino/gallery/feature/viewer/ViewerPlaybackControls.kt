@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -80,6 +79,7 @@ internal fun ViewerPlaybackControls(
     onSeek: (Long) -> Unit,
     modifier: Modifier = Modifier,
     seekStepSeconds: Int = 5,
+    leadingControl: @Composable () -> Unit = {},
     trailingControl: @Composable () -> Unit,
 ) {
     var scrub by remember(state.key, visible) { mutableStateOf<Long?>(null) }
@@ -117,7 +117,10 @@ internal fun ViewerPlaybackControls(
                     if (state.failed) PlaybackFailure()
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically) {
-                        Spacer(Modifier.weight(1f))
+                        Box(Modifier.weight(1f).heightIn(min = GallerySizes.minimumTouchTarget),
+                            contentAlignment = Alignment.CenterStart) {
+                            leadingControl()
+                        }
                         ViewerControlButton(seekIcon(seekStepSeconds, forward = false),
                             pluralStringResource(R.plurals.viewer_rewind, seekStepSeconds, seekStepSeconds),
                             enabled = seekable) { onSeek(seekTarget(state.positionMs, seekStepSeconds, forward = false)) }

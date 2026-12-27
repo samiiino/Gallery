@@ -4,9 +4,13 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,7 +30,9 @@ internal fun ViewerVideoControls(
     modifier: Modifier = Modifier,
     seekStepSeconds: Int = 5,
     onToggleMute: () -> Unit = video::toggleMute,
+    extras: VideoExtras? = null,
 ) {
+    var options by rememberSaveable { mutableStateOf(false) }
     val state by video.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(state.key, state.playing, visible, lifecycle) {
@@ -54,6 +60,11 @@ internal fun ViewerVideoControls(
         onSeek = video::seek,
         modifier = modifier,
         seekStepSeconds = seekStepSeconds,
+        leadingControl = {
+            if (extras != null) {
+                ViewerControlButton(Icons.Rounded.Tune, stringResource(R.string.viewer_video_options)) { options = true }
+            }
+        },
     ) {
         ViewerControlButton(
             if (state.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
@@ -61,4 +72,24 @@ internal fun ViewerVideoControls(
             onClick = onToggleMute,
         )
     }
+    if (options && extras != null) {
+        ViewerVideoOptions(
+            speed = state.speed,
+            scaling = state.scaling,
+            loop = state.loop,
+            positionMs = state.positionMs,
+            extras = extras,
+            onSpeed = video::setSpeed,
+            onScaling = video::setScaling,
+            onLoop = video::setLoop,
+            onStep = { forward ->
+                video.pause()
+                video.sample()
+                video.seek(video.state.value.positionMs + if (forward) FRAME_MS else -FRAME_MS)
+            },
+            onDismiss = { options = false },
+        )
+    }
 }
+
+private const val FRAME_MS = 33L

@@ -63,6 +63,15 @@ enum class SettingTarget(val page: SettingsPage) {
     PURE_BLACK(SettingsPage.APPEARANCE),
     VIEWER_MAX_BRIGHTNESS(SettingsPage.VIEWER),
     VIEWER_KEEP_AWAKE(SettingsPage.VIEWER),
+    VIDEO_GESTURE_BRIGHTNESS(SettingsPage.VIEWER),
+    VIDEO_GESTURE_VOLUME(SettingsPage.VIEWER),
+    VIDEO_DOUBLE_TAP_SEEK(SettingsPage.VIEWER),
+    VIDEO_SWIPE_SEEK(SettingsPage.VIEWER),
+    VIDEO_HOLD_SPEED(SettingsPage.VIEWER),
+    VIDEO_LOOP(SettingsPage.VIEWER),
+    VIDEO_SPEED(SettingsPage.VIEWER),
+    VIDEO_HOLD_RATE(SettingsPage.VIEWER),
+    VIDEO_PICTURE(SettingsPage.VIEWER),
 }
 
 @Serializable

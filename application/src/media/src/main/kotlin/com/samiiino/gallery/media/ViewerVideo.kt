@@ -4,6 +4,8 @@ package com.samiiino.gallery.media
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.media3.common.AudioAttributes
@@ -25,6 +27,8 @@ import kotlinx.coroutines.asExecutor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+enum class VideoScaling { FIT, FILL, STRETCH }
+
 data class ViewerVideoState(
     val key: MediaKey? = null,
     val playing: Boolean = false,
@@ -37,6 +41,9 @@ data class ViewerVideoState(
     val playbackRequested: Boolean = false,
     val playWhenReady: Boolean = false,
     val firstFrames: Int = 0,
+    val speed: Float = 1f,
+    val loop: Boolean = false,
+    val scaling: VideoScaling = VideoScaling.FIT,
 )
 
 @Singleton
@@ -100,7 +107,8 @@ internal class ViewerVideo(context: Context, private val positions: VideoPositio
         mutableState.value = ViewerVideoState(key = source?.key, muted = state.value.muted,
             positionMs = source?.let { positions.start(resume, it.key, it.durationMillis) } ?: 0,
             durationMs = source?.durationMillis ?: 0,
-            firstFrames = state.value.firstFrames)
+            firstFrames = state.value.firstFrames,
+            speed = state.value.speed, loop = state.value.loop, scaling = state.value.scaling)
         if (source != null) {
             val identity = "${source.key}|${source.generationModified}|${source.size}"
             val generation = callbacks.generation
@@ -154,6 +162,24 @@ internal class ViewerVideo(context: Context, private val positions: VideoPositio
         player.setAudioAttributes(audio, !muted && player.playWhenReady && foreground)
     }
 
+    override fun setSpeed(speed: Float) {
+        if (closed) return
+        val bounded = speed.coerceIn(0.25f, 3f)
+        player.setPlaybackSpeed(bounded)
+        mutableState.value = state.value.copy(speed = bounded)
+    }
+
+    override fun setLoop(loop: Boolean) {
+        if (closed) return
+        player.repeatMode = if (loop) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
+        mutableState.value = state.value.copy(loop = loop)
+    }
+
+    override fun setScaling(scaling: VideoScaling) {
+        if (closed) return
+        mutableState.value = state.value.copy(scaling = scaling)
+    }
+
     override fun seek(position: Long) {
         if (closed) return
         seeked = true
@@ -186,8 +212,13 @@ internal class ViewerVideo(context: Context, private val positions: VideoPositio
 
     @Composable
     override fun Surface(modifier: Modifier, shutter: @Composable () -> Unit) {
+        val current by state.collectAsState()
         ContentFrame(player, modifier = modifier, surfaceType = SURFACE_TYPE_SURFACE_VIEW,
-            contentScale = ContentScale.Fit, shutter = shutter)
+            contentScale = when (current.scaling) {
+                VideoScaling.FIT -> ContentScale.Fit
+                VideoScaling.FILL -> ContentScale.Crop
+                VideoScaling.STRETCH -> ContentScale.FillBounds
+            }, shutter = shutter)
     }
 
     override fun close() {

@@ -145,6 +145,12 @@ enum class AppToggle(val key: String, val default: Boolean) {
     HIGH_REFRESH("high_refresh", true),
     VIEWER_MAX_BRIGHTNESS("viewer_max_brightness", false),
     VIEWER_KEEP_AWAKE("viewer_keep_awake", false),
+    VIDEO_GESTURE_BRIGHTNESS("video_gesture_brightness", true),
+    VIDEO_GESTURE_VOLUME("video_gesture_volume", true),
+    VIDEO_DOUBLE_TAP_SEEK("video_double_tap_seek", true),
+    VIDEO_SWIPE_SEEK("video_swipe_seek", false),
+    VIDEO_HOLD_SPEED("video_hold_speed", true),
+    VIDEO_LOOP("video_loop", false),
 }
 
 /** How long the app may stay in the background before it asks to be unlocked again. */
@@ -168,6 +174,15 @@ enum class AnimationSpeed(val durationScale: Float) { FAST(0.7f), NORMAL(1f), RE
 
 @Serializable
 enum class PerformanceMode { AUTO, BATTERY_SAVER, FULL_QUALITY }
+
+@Serializable
+enum class PlaybackRate(val speed: Float) { X050(0.5f), X075(0.75f), X100(1f), X125(1.25f), X150(1.5f), X200(2f) }
+
+@Serializable
+enum class HoldRate(val speed: Float) { X150(1.5f), X200(2f), X300(3f) }
+
+@Serializable
+enum class VideoPicture { FIT, FILL, STRETCH }
 
 @Serializable
 enum class VideoStart { TAP, AUTOPLAY_MUTED, AUTOPLAY_SOUND }
@@ -209,6 +224,9 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     TRANSITION_STYLE("transition_style", TransitionStyle.SMOOTH),
     ANIMATION_SPEED("animation_speed", AnimationSpeed.NORMAL),
     PERFORMANCE_MODE("performance_mode", PerformanceMode.AUTO),
+    VIDEO_SPEED("video_speed", PlaybackRate.X100),
+    VIDEO_HOLD_RATE("video_hold_rate", HoldRate.X200),
+    VIDEO_PICTURE("video_picture", VideoPicture.FIT),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -265,6 +283,9 @@ data class AppPreferences(
     val transitionStyle: TransitionStyle get() = choice(AppChoice.TRANSITION_STYLE) as TransitionStyle
     val animationSpeed: AnimationSpeed get() = choice(AppChoice.ANIMATION_SPEED) as AnimationSpeed
     val performanceMode: PerformanceMode get() = choice(AppChoice.PERFORMANCE_MODE) as PerformanceMode
+    val videoSpeed: PlaybackRate get() = choice(AppChoice.VIDEO_SPEED) as PlaybackRate
+    val videoHoldRate: HoldRate get() = choice(AppChoice.VIDEO_HOLD_RATE) as HoldRate
+    val videoPicture: VideoPicture get() = choice(AppChoice.VIDEO_PICTURE) as VideoPicture
 
     fun timelineGridColumns(profile: TimelineGridProfile): TimelineGridColumnChoice = when (profile) {
         TimelineGridProfile.COMPACT -> compactTimelineGridColumns

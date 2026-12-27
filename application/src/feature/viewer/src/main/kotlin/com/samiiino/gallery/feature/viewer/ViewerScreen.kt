@@ -1,6 +1,16 @@
 package com.samiiino.gallery.feature.viewer
 
 import android.text.BidiFormatter
+import kotlinx.coroutines.delay
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.material3.FilledTonalButton
+import android.os.SystemClock
+import android.content.res.Configuration
+import android.content.pm.ActivityInfo
 import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -199,7 +209,71 @@ fun ViewerScreen(
     val messages = snackbar ?: ownSnackbar
     ViewerMessages(model, messages)
     ViewerUnhideConfirmation(model)
-    BackHandler { close() }
+    var locked by rememberSaveable { mutableStateOf(false) }
+    if (locked && request.item.key.kind != MediaKind.VIDEO) locked = false
+    BackHandler { if (locked) locked = false else close() }
+    val context = LocalContext.current
+    val onVideo = request.item.key.kind == MediaKind.VIDEO
+    var brightness by rememberSaveable { mutableFloatStateOf(NO_BRIGHTNESS_OVERRIDE) }
+    DisposableEffect(context, onVideo) {
+        val activity = context.findActivity()
+        val previous = activity?.window?.attributes?.screenBrightness ?: NO_BRIGHTNESS_OVERRIDE
+        onDispose {
+            if (onVideo && brightness >= 0f) activity?.setWindowBrightness(previous)
+        }
+    }
+    LifecycleResumeEffect(onVideo) {
+        if (onVideo && brightness >= 0f) context.findActivity()?.setWindowBrightness(brightness)
+        onPauseOrDispose {}
+    }
+    var range by remember(request.item.key) { mutableStateOf(RepeatRange()) }
+    var sleepMinutes by rememberSaveable { mutableIntStateOf(0) }
+    var sleepAt by rememberSaveable { mutableLongStateOf(0L) }
+    LaunchedEffect(sleepAt) {
+        if (sleepAt > 0L) {
+            delay((sleepAt - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+            model.video?.pause()
+            sleepMinutes = 0
+            sleepAt = 0L
+        }
+    }
+    LaunchedEffect(range, model.video) {
+        val engine = model.video ?: return@LaunchedEffect
+        while (range.active) {
+            if (engine.state.value.playWhenReady) {
+                engine.sample()
+                val now = engine.state.value
+                val end = if (now.durationMs > 0) minOf(range.endMs, now.durationMs - 150) else range.endMs
+                if (now.positionMs >= end || now.positionMs < range.startMs - 500) engine.seek(range.startMs)
+            } else engine.sample()
+            delay(50)
+        }
+    }
+    val extras = VideoExtras(
+        range = range,
+        sleepMinutes = sleepMinutes,
+        onRange = { range = it },
+        onSleep = { minutes ->
+            sleepMinutes = minutes
+            sleepAt = if (minutes == 0) 0L else SystemClock.elapsedRealtime() + minutes * 60_000L
+        },
+        onRotate = {
+            context.findActivity()?.let { activity ->
+                val landscape = activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                activity.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+                    else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            }
+        },
+        onLock = { locked = true; chrome = false },
+    )
+    DisposableEffect(context) {
+        val activity = context.findActivity()
+        onDispose {
+            if (activity != null && !activity.isChangingConfigurations) {
+                activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            }
+        }
+    }
     val swipe = remember { ViewerSwipeState() }
     val zoomControl = remember { ViewerZoomControl() }
     val move: (Int) -> Unit = { delta ->
@@ -232,7 +306,7 @@ fun ViewerScreen(
         val chromeInsets = WindowInsets.systemBarsIgnoringVisibility.union(WindowInsets.displayCutout)
         SideEffect { swipe.extent = height.toFloat() }
         HorizontalPager(pager, key = { shown.pages[it].media.key.toString() }, beyondViewportPageCount = 1,
-            userScrollEnabled = !swipe.closing, modifier = Modifier.fillMaxSize()) { index ->
+            userScrollEnabled = !swipe.closing && !locked, modifier = Modifier.fillMaxSize()) { index ->
             val shownPage = shown.pages[index]
             val page = if (shownPage.media.key == request.item.key)
                 state.pages.firstOrNull { it.media.key == request.item.key } ?: shownPage else shownPage
@@ -267,6 +341,7 @@ fun ViewerScreen(
                 val swipeable = if (!selected) Modifier else Modifier
                     .swipeToClose(swipe, scope,
                         enabled = { swipeCloseEligible(page.media.key.kind, swipeReady.value, fitted || zoomControl.fitted) &&
+                            !locked &&
                             !exiting && !pager.isScrollInProgress },
                         onClose = close)
                     .graphicsLayer { translationY = swipe.offset; scaleX = swipe.scale; scaleY = swipe.scale }
@@ -362,14 +437,31 @@ fun ViewerScreen(
                                         playback.playing -> R.string.viewer_playing
                                         else -> R.string.viewer_paused
                                     }))
-                                Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null,
-                                    onClickLabel = toggleLabel) { chrome = !chrome }
-                                    .semantics { contentDescription = description })
+                                ViewerVideoGestures(video, settings, description, toggleLabel,
+                                    onTap = { chrome = !chrome },
+                                    onBrightness = {
+                                        brightness = it
+                                        context.findActivity()?.setWindowBrightness(it)
+                                    },
+                                    onToggleMute = model::toggleMute,
+                                    modifier = Modifier.fillMaxSize())
                             }
-                            if (selected && state.confirmed && video != null && !pager.isScrollInProgress) {
+                            if (selected && state.confirmed && video != null && !pager.isScrollInProgress && !locked) {
                                 ViewerVideoControls(video, chrome, chromeInsets, onShowControls = { chrome = true },
                                     modifier = Modifier.fillMaxSize(), seekStepSeconds = settings.seekStepSeconds,
-                                    onToggleMute = model::toggleMute)
+                                    onToggleMute = model::toggleMute, extras = extras)
+                            }
+                            if (selected && locked) {
+                                // Swallows every touch so nothing changes until the user unlocks.
+                                Box(Modifier.fillMaxSize().pointerInput(Unit) {
+                                    awaitPointerEventScope {
+                                        while (true) awaitPointerEvent().changes.forEach { it.consume() }
+                                    }
+                                })
+                                FilledTonalButton(onClick = { locked = false; chrome = true },
+                                    modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(bottom = 24.dp)) {
+                                    Text(stringResource(R.string.viewer_unlock_screen))
+                                }
                             }
                             if (previewState.failed && !playback.playbackRequested) {
                                 Text(stringResource(R.string.viewer_poster_unavailable), color = Color.White,
@@ -407,7 +499,7 @@ fun ViewerScreen(
                 false
             }
         }
-        if (chrome) {
+        if (chrome && !locked) {
             val position = stringResource(R.string.viewer_position,
                 (shown.firstOrdinal + pager.currentPage + 1).coerceAtLeast(1), shown.count)
             Box(Modifier.matchParentSize().graphicsLayer { alpha = 1f - swipe.fraction }) {

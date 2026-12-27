@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_video_options">Playback options</string>
+    <string name="viewer_speed">Speed</string>
+    <string name="viewer_picture">Picture</string>
+    <string name="viewer_fit">Fit</string>
+    <string name="viewer_fill">Fill</string>
+    <string name="viewer_stretch">Stretch</string>
+    <string name="viewer_repeat">Repeat</string>
+    <string name="viewer_loop">Loop video</string>
+    <string name="viewer_set_a">Set A</string>
+    <string name="viewer_set_b">Set B</string>
+    <string name="viewer_clear_ab">Clear A-B</string>
+    <string name="viewer_sleep_timer">Sleep timer</string>
+    <string name="viewer_off">Off</string>
+    <string name="viewer_minutes">%1$d min</string>
+    <string name="viewer_tools">Tools</string>
+    <string name="viewer_frame_back">Frame back</string>
+    <string name="viewer_frame_forward">Frame forward</string>
+    <string name="viewer_rotate">Rotate</string>
+    <string name="viewer_lock_screen">Lock touch</string>
+    <string name="viewer_unlock_screen">Unlock</string>
+    <string name="viewer_brightness_level">Brightness %d%%</string>
+    <string name="viewer_volume_level">Volume %d%%</string>
+</resources>

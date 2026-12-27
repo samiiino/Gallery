@@ -88,5 +88,5 @@ jobs:
       - name: Unit tests
         run: |
           application/gradlew -p application --continue \
-            :domain:testDebugUnitTest :preferences:testDebugUnitTest :media:testDebugUnitTest \
+            :domain:testDebugUnitTest :feature:viewer:testDebugUnitTest :preferences:testDebugUnitTest :media:testDebugUnitTest \
             :feature:settings:testDebugUnitTest :feature:editor:testDebugUnitTest :app:testDebugUnitTest

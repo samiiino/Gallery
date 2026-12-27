@@ -301,6 +301,12 @@ private fun SettingItem(
         SettingTarget.HIGH_REFRESH,
         SettingTarget.VIEWER_MAX_BRIGHTNESS,
         SettingTarget.VIEWER_KEEP_AWAKE,
+        SettingTarget.VIDEO_GESTURE_BRIGHTNESS,
+        SettingTarget.VIDEO_GESTURE_VOLUME,
+        SettingTarget.VIDEO_DOUBLE_TAP_SEEK,
+        SettingTarget.VIDEO_SWIPE_SEEK,
+        SettingTarget.VIDEO_HOLD_SPEED,
+        SettingTarget.VIDEO_LOOP,
         -> {
             val toggle = requireNotNull(item.target.toggle)
             SwitchSection(
@@ -322,6 +328,9 @@ private fun SettingItem(
         SettingTarget.TRANSITION_STYLE,
         SettingTarget.ANIMATION_SPEED,
         SettingTarget.PERFORMANCE_MODE,
+        SettingTarget.VIDEO_SPEED,
+        SettingTarget.VIDEO_HOLD_RATE,
+        SettingTarget.VIDEO_PICTURE,
         -> {
             val choice = requireNotNull(item.target.choice)
             DialogChoiceSection(

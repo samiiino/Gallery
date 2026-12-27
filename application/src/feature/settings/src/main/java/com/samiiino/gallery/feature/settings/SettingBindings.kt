@@ -14,6 +14,9 @@ import com.samiiino.gallery.preferences.DoubleTapZoom
 import com.samiiino.gallery.preferences.MemoryPhotoTime
 import com.samiiino.gallery.preferences.PinnedMarker
 import com.samiiino.gallery.preferences.SeekStep
+import com.samiiino.gallery.preferences.VideoPicture
+import com.samiiino.gallery.preferences.HoldRate
+import com.samiiino.gallery.preferences.PlaybackRate
 import com.samiiino.gallery.preferences.StartPage
 import com.samiiino.gallery.preferences.VideoResume
 import com.samiiino.gallery.preferences.VideoStart
@@ -35,6 +38,12 @@ internal val SettingTarget.toggle: AppToggle?
         SettingTarget.HIGH_REFRESH -> AppToggle.HIGH_REFRESH
         SettingTarget.VIEWER_MAX_BRIGHTNESS -> AppToggle.VIEWER_MAX_BRIGHTNESS
         SettingTarget.VIEWER_KEEP_AWAKE -> AppToggle.VIEWER_KEEP_AWAKE
+        SettingTarget.VIDEO_GESTURE_BRIGHTNESS -> AppToggle.VIDEO_GESTURE_BRIGHTNESS
+        SettingTarget.VIDEO_GESTURE_VOLUME -> AppToggle.VIDEO_GESTURE_VOLUME
+        SettingTarget.VIDEO_DOUBLE_TAP_SEEK -> AppToggle.VIDEO_DOUBLE_TAP_SEEK
+        SettingTarget.VIDEO_SWIPE_SEEK -> AppToggle.VIDEO_SWIPE_SEEK
+        SettingTarget.VIDEO_HOLD_SPEED -> AppToggle.VIDEO_HOLD_SPEED
+        SettingTarget.VIDEO_LOOP -> AppToggle.VIDEO_LOOP
         else -> null
     }
 
@@ -51,6 +60,9 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.TRANSITION_STYLE -> AppChoice.TRANSITION_STYLE
         SettingTarget.ANIMATION_SPEED -> AppChoice.ANIMATION_SPEED
         SettingTarget.PERFORMANCE_MODE -> AppChoice.PERFORMANCE_MODE
+        SettingTarget.VIDEO_SPEED -> AppChoice.VIDEO_SPEED
+        SettingTarget.VIDEO_HOLD_RATE -> AppChoice.VIDEO_HOLD_RATE
+        SettingTarget.VIDEO_PICTURE -> AppChoice.VIDEO_PICTURE
         else -> null
     }
 
@@ -96,6 +108,18 @@ internal fun choiceLabel(value: Enum<*>): Int = when (value) {
     PerformanceMode.AUTO -> R.string.settings_performance_auto
     PerformanceMode.BATTERY_SAVER -> R.string.settings_performance_saver
     PerformanceMode.FULL_QUALITY -> R.string.settings_performance_full
+    PlaybackRate.X050 -> R.string.settings_rate_050
+    PlaybackRate.X075 -> R.string.settings_rate_075
+    PlaybackRate.X100 -> R.string.settings_rate_100
+    PlaybackRate.X125 -> R.string.settings_rate_125
+    PlaybackRate.X150 -> R.string.settings_rate_150
+    PlaybackRate.X200 -> R.string.settings_rate_200
+    HoldRate.X150 -> R.string.settings_rate_150
+    HoldRate.X200 -> R.string.settings_rate_200
+    HoldRate.X300 -> R.string.settings_rate_300
+    VideoPicture.FIT -> R.string.settings_picture_fit
+    VideoPicture.FILL -> R.string.settings_picture_fill
+    VideoPicture.STRETCH -> R.string.settings_picture_stretch
     else -> error("No label for $value")
 }
 

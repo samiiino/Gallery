@@ -31,6 +31,7 @@ internal class ViewerPlaybackSession(
     private var autoplayDecided = false
     private var resumeApplied: VideoResumePolicy? = null
     private var muteChosen = false
+    private var playerDefaultsApplied = false
 
     fun select(source: MediaTile?) {
         if (closed) return
@@ -51,6 +52,7 @@ internal class ViewerPlaybackSession(
             val engine = videoFactory.create()
             video = engine
             applyResumePolicy()
+            applyPlayerDefaults()
             engine.setForeground(foreground)
         }
         if (animatedSource != null && animated == null) {
@@ -68,6 +70,7 @@ internal class ViewerPlaybackSession(
     fun settingsChanged() {
         if (closed || !settingsReady()) return
         applyResumePolicy()
+        applyPlayerDefaults()
         val current = settings()
         animated?.setAutoplay(current.animatedAutoplay)
         animated?.setDoubleTapZoom(current.doubleTapZoom, current.doubleTapSteps)
@@ -81,6 +84,16 @@ internal class ViewerPlaybackSession(
         if (resumeApplied == policy) return
         resumeApplied = policy
         engine.setResumePolicy(policy)
+    }
+
+    private fun applyPlayerDefaults() {
+        if (playerDefaultsApplied || !settingsReady()) return
+        val engine = video ?: return
+        playerDefaultsApplied = true
+        val current = settings()
+        engine.setSpeed(current.videoSpeed)
+        engine.setLoop(current.videoLoop)
+        engine.setScaling(current.videoScaling)
     }
 
     private fun applyAutoplay() {

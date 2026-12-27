@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_video_options">خيارات التشغيل</string>
+    <string name="viewer_speed">السرعة</string>
+    <string name="viewer_picture">الصورة</string>
+    <string name="viewer_fit">ملاءمة</string>
+    <string name="viewer_fill">ملء</string>
+    <string name="viewer_stretch">تمديد</string>
+    <string name="viewer_repeat">التكرار</string>
+    <string name="viewer_loop">تكرار الفيديو</string>
+    <string name="viewer_set_a">تحديد A</string>
+    <string name="viewer_set_b">تحديد B</string>
+    <string name="viewer_clear_ab">مسح A-B</string>
+    <string name="viewer_sleep_timer">مؤقت النوم</string>
+    <string name="viewer_off">إيقاف</string>
+    <string name="viewer_minutes">%1$d دقيقة</string>
+    <string name="viewer_tools">أدوات</string>
+    <string name="viewer_frame_back">الإطار السابق</string>
+    <string name="viewer_frame_forward">الإطار التالي</string>
+    <string name="viewer_rotate">تدوير</string>
+    <string name="viewer_lock_screen">قفل اللمس</string>
+    <string name="viewer_unlock_screen">فتح القفل</string>
+    <string name="viewer_brightness_level">السطوع %d%%</string>
+    <string name="viewer_volume_level">الصوت %d%%</string>
+</resources>
