@@ -156,7 +156,7 @@ class ViewerActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= 34) window.colorMode = ActivityInfo.COLOR_MODE_HDR
         if (Build.VERSION.SDK_INT >= 35) window.setDesiredHdrHeadroom(0f)
         @Suppress("DEPRECATION")
-        overridePendingTransition(0, 0)
+        overridePendingTransition(fade(R.anim.gallery_viewer_enter), R.anim.gallery_viewer_hold)
         val request = intent.getBundleExtra(EXTRA_REQUEST)?.viewerRequest()
         val locked = request?.collection?.membership == MediaCollectionMembership.Locked
         if (request == null || !hiddenAccess.allows(request.collection) || locked != shareLock.active.value) { finish(); return }
@@ -342,8 +342,11 @@ class ViewerActivity : AppCompatActivity() {
                 com.samiiino.gallery.integration.encodeAlbumOpen(it.album, it.position)) } })
         finish()
         @Suppress("DEPRECATION")
-        overridePendingTransition(0, 0)
+        overridePendingTransition(R.anim.gallery_viewer_hold, fade(R.anim.gallery_viewer_exit))
     }
+
+    /** No animation when the user has switched animations off. */
+    private fun fade(animation: Int): Int = if (appearance.latest?.navigationAnimations != false) animation else 0
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)

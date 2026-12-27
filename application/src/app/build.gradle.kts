@@ -79,7 +79,7 @@ android {
     }
 
     packaging {
-        dex { useLegacyPackaging = true }
+        dex { useLegacyPackaging = false }
     }
 
     sourceSets.getByName("main").assets.srcDir(

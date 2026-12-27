@@ -324,7 +324,13 @@ fun ViewerScreen(
         val height = with(density) { maxHeight.roundToPx() }.coerceAtLeast(1)
         val chromeInsets = WindowInsets.systemBarsIgnoringVisibility.union(WindowInsets.displayCutout)
         SideEffect { swipe.extent = height.toFloat() }
-        HorizontalPager(pager, key = { shown.pages[it].media.key.toString() }, beyondViewportPageCount = 1,
+        // Neighbouring pages are prepared after the opened item is on screen, not in the same frame.
+        var neighbourPages by remember { mutableIntStateOf(0) }
+        LaunchedEffect(Unit) {
+            delay(350)
+            neighbourPages = 1
+        }
+        HorizontalPager(pager, key = { shown.pages[it].media.key.toString() }, beyondViewportPageCount = neighbourPages,
             userScrollEnabled = !swipe.closing && !locked, modifier = Modifier.fillMaxSize()) { index ->
             val shownPage = shown.pages[index]
             val page = if (shownPage.media.key == request.item.key)
@@ -436,7 +442,11 @@ fun ViewerScreen(
                         }
                         else -> {
                             val video = model.video
-                            val playback = video?.state?.collectAsStateWithLifecycle()?.value ?: ViewerVideoState()
+                            val live = video?.state?.collectAsStateWithLifecycle()
+                            // Nothing here shows the position, so its updates must not redraw the page.
+                            val playback by remember(live) {
+                                derivedStateOf { live?.value?.copy(positionMs = 0) ?: ViewerVideoState() }
+                            }
                             val posterModifier = Modifier.fillMaxSize().background(Color.Black)
                             val poster: @Composable () -> Unit = {
                                 Box(posterModifier) { if (ready != null) images.Fit(ready, Modifier.fillMaxSize()) }

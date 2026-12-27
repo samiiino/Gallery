@@ -2,3 +2,6 @@
 # androidx.baselineprofile 1.4.1 remains catalog-pinned but unapplied because it is incompatible with AGP 9.1.0.
 Lcom/samiiino/gallery/GalleryApplication;
 Lcom/samiiino/gallery/MainActivity;
+# Compile the app's own code ahead of time instead of while things are first opened.
+HSPLcom/samiiino/gallery/**->**(**)**
+Lcom/samiiino/gallery/**;
