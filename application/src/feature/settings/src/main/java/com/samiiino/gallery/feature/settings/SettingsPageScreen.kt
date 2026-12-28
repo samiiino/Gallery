@@ -192,6 +192,7 @@ private fun settingGroupTitle(target: SettingTarget): Int? = when (target) {
     SettingTarget.PINNED_MARKER -> R.string.settings_section_collections
     SettingTarget.MEDIA_BADGES -> R.string.settings_section_thumbnails
     SettingTarget.GRID_SPACING -> R.string.settings_section_grid_style
+    SettingTarget.COLOR_STYLE -> R.string.settings_section_look
     SettingTarget.VIDEO_START -> R.string.settings_section_videos
     SettingTarget.DOUBLE_TAP_ZOOM -> R.string.settings_section_photos
     SettingTarget.MEMORY_PHOTO_TIME -> R.string.settings_section_memories
@@ -290,6 +291,9 @@ private fun SettingItem(
         )
         SettingTarget.ROOT_SWIPE,
         SettingTarget.MEDIA_BADGES,
+        SettingTarget.NAV_LABELS,
+        SettingTarget.FILE_NAMES,
+        SettingTarget.SELECTION_HAPTICS,
         SettingTarget.DAY_GROUP_CORNERS,
         SettingTarget.DRAG_SELECT,
         SettingTarget.LAST_VIEWED_LABEL,
@@ -342,6 +346,12 @@ private fun SettingItem(
         SettingTarget.GRID_SPACING,
         SettingTarget.TILE_CORNERS,
         SettingTarget.SELECTION_STYLE,
+        SettingTarget.APP_FONT,
+        SettingTarget.TEXT_SIZE,
+        SettingTarget.APP_CORNERS,
+        SettingTarget.COLOR_STYLE,
+        SettingTarget.DAY_HEADER_SIZE,
+        SettingTarget.DRAG_SCROLL_SPEED,
         -> {
             val choice = requireNotNull(item.target.choice)
             DialogChoiceSection(

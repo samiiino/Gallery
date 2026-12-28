@@ -1,5 +1,10 @@
 package com.samiiino.gallery.integration
 
+import com.samiiino.gallery.preferences.ColorStyle
+import com.samiiino.gallery.preferences.CornerStyle
+import com.samiiino.gallery.preferences.TextSize
+import com.samiiino.gallery.preferences.AppFont
+import com.samiiino.gallery.design.GalleryFont
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.Application
@@ -58,6 +63,11 @@ internal data class DeviceOptions(
     val transition: TransitionStyle = TransitionStyle.SMOOTH,
     val speed: AnimationSpeed = AnimationSpeed.NORMAL,
     val performance: PerformanceMode = PerformanceMode.AUTO,
+    val font: AppFont = AppFont.RUBIK,
+    val textSize: TextSize = TextSize.DEFAULT,
+    val corners: CornerStyle = CornerStyle.ROUND,
+    val colorStyle: ColorStyle = ColorStyle.NORMAL,
+    val navigationLabels: Boolean = true,
 ) {
     companion object {
         /** Set while the settings ask for secure windows, so the hidden-items screen does not lift it. */
@@ -74,6 +84,11 @@ internal data class DeviceOptions(
             transition = preferences.transitionStyle,
             speed = preferences.animationSpeed,
             performance = preferences.performanceMode,
+            font = preferences.appFont,
+            textSize = preferences.textSize,
+            corners = preferences.appCorners,
+            colorStyle = preferences.colorStyle,
+            navigationLabels = preferences.isOn(AppToggle.NAV_LABELS),
         )
     }
 }
@@ -163,6 +178,11 @@ class AppLock @Inject constructor(
         val saving = savesPower()
         DeviceOptions.keepSecure = options.blockScreenshots
         GalleryDisplayOptions.pureBlack = options.pureBlack
+        GalleryDisplayOptions.font = GalleryFont.valueOf(options.font.name)
+        GalleryDisplayOptions.textScale = options.textSize.scale
+        GalleryDisplayOptions.cornerScale = options.corners.scale
+        GalleryDisplayOptions.saturation = options.colorStyle.saturation
+        GalleryDisplayOptions.navigationLabels = options.navigationLabels
         RouteMotionTuning.style =
             if (saving && options.transition == TransitionStyle.SMOOTH) TransitionStyle.SUBTLE else options.transition
         RouteMotionTuning.durationScale = options.speed.durationScale * if (saving) 0.8f else 1f
@@ -215,6 +235,11 @@ class AppLock @Inject constructor(
             transition = named("transition_style", fallback.transition),
             speed = named("animation_speed", fallback.speed),
             performance = named("performance_mode", fallback.performance),
+            font = named("app_font", fallback.font),
+            textSize = named("text_size", fallback.textSize),
+            corners = named("app_corners", fallback.corners),
+            colorStyle = named("color_style", fallback.colorStyle),
+            navigationLabels = stored.getBoolean("nav_labels", fallback.navigationLabels),
         )
     }
 
@@ -235,6 +260,11 @@ class AppLock @Inject constructor(
             .putString("transition_style", next.transition.name)
             .putString("animation_speed", next.speed.name)
             .putString("performance_mode", next.performance.name)
+            .putString("app_font", next.font.name)
+            .putString("text_size", next.textSize.name)
+            .putString("app_corners", next.corners.name)
+            .putString("color_style", next.colorStyle.name)
+            .putBoolean("nav_labels", next.navigationLabels)
             .apply()
     }
 

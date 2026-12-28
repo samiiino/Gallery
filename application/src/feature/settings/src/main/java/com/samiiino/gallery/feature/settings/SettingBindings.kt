@@ -1,5 +1,11 @@
 package com.samiiino.gallery.feature.settings
 
+import com.samiiino.gallery.preferences.DragScrollSpeed
+import com.samiiino.gallery.preferences.DayHeaderSize
+import com.samiiino.gallery.preferences.ColorStyle
+import com.samiiino.gallery.preferences.CornerStyle
+import com.samiiino.gallery.preferences.TextSize
+import com.samiiino.gallery.preferences.AppFont
 import com.samiiino.gallery.preferences.SelectionStyle
 import com.samiiino.gallery.preferences.TileCorners
 import com.samiiino.gallery.preferences.GridSpacing
@@ -30,6 +36,9 @@ internal val SettingTarget.toggle: AppToggle?
     get() = when (this) {
         SettingTarget.ROOT_SWIPE -> AppToggle.ROOT_SWIPE
         SettingTarget.MEDIA_BADGES -> AppToggle.MEDIA_BADGES
+        SettingTarget.NAV_LABELS -> AppToggle.NAV_LABELS
+        SettingTarget.FILE_NAMES -> AppToggle.FILE_NAMES
+        SettingTarget.SELECTION_HAPTICS -> AppToggle.SELECTION_HAPTICS
         SettingTarget.DAY_GROUP_CORNERS -> AppToggle.DAY_GROUP_CORNERS
         SettingTarget.DRAG_SELECT -> AppToggle.DRAG_SELECT
         SettingTarget.LAST_VIEWED_LABEL -> AppToggle.LAST_VIEWED_LABEL
@@ -78,6 +87,12 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.GRID_SPACING -> AppChoice.GRID_SPACING
         SettingTarget.TILE_CORNERS -> AppChoice.TILE_CORNERS
         SettingTarget.SELECTION_STYLE -> AppChoice.SELECTION_STYLE
+        SettingTarget.APP_FONT -> AppChoice.APP_FONT
+        SettingTarget.TEXT_SIZE -> AppChoice.TEXT_SIZE
+        SettingTarget.APP_CORNERS -> AppChoice.APP_CORNERS
+        SettingTarget.COLOR_STYLE -> AppChoice.COLOR_STYLE
+        SettingTarget.DAY_HEADER_SIZE -> AppChoice.DAY_HEADER_SIZE
+        SettingTarget.DRAG_SCROLL_SPEED -> AppChoice.DRAG_SCROLL_SPEED
         else -> null
     }
 
@@ -112,6 +127,27 @@ internal fun choiceLabel(value: Enum<*>): Int = when (value) {
     SelectionStyle.SHRINK -> R.string.settings_selection_shrink
     SelectionStyle.OUTLINE -> R.string.settings_selection_outline
     SelectionStyle.TINT -> R.string.settings_selection_tint
+    AppFont.RUBIK -> R.string.settings_font_rubik
+    AppFont.SYSTEM -> R.string.settings_font_system
+    AppFont.SERIF -> R.string.settings_font_serif
+    AppFont.MONOSPACE -> R.string.settings_font_mono
+    TextSize.SMALL -> R.string.settings_text_small
+    TextSize.DEFAULT -> R.string.settings_text_default
+    TextSize.LARGE -> R.string.settings_text_large
+    TextSize.EXTRA_LARGE -> R.string.settings_text_extra
+    CornerStyle.SHARP -> R.string.settings_style_sharp
+    CornerStyle.SUBTLE -> R.string.settings_style_subtle
+    CornerStyle.ROUND -> R.string.settings_style_round
+    ColorStyle.MONOCHROME -> R.string.settings_color_mono
+    ColorStyle.MUTED -> R.string.settings_color_muted
+    ColorStyle.NORMAL -> R.string.settings_color_normal
+    ColorStyle.VIVID -> R.string.settings_color_vivid
+    DayHeaderSize.SMALL -> R.string.settings_header_small
+    DayHeaderSize.NORMAL -> R.string.settings_header_normal
+    DayHeaderSize.LARGE -> R.string.settings_header_large
+    DragScrollSpeed.SLOW -> R.string.settings_scroll_slow
+    DragScrollSpeed.NORMAL -> R.string.settings_scroll_normal
+    DragScrollSpeed.FAST -> R.string.settings_scroll_fast
     GestureSensitivity.LOW -> R.string.settings_sensitivity_low
     GestureSensitivity.NORMAL -> R.string.settings_sensitivity_normal
     GestureSensitivity.HIGH -> R.string.settings_sensitivity_high

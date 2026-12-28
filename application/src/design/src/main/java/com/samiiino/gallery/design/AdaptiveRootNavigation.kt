@@ -495,22 +495,24 @@ private fun RootNavigationItem(
     ) {
         Icon(
             imageVector = iconImage,
-            contentDescription = null,
+            contentDescription = if (GalleryDisplayOptions.navigationLabels) null else label,
             tint = contentColor,
             modifier = Modifier.size(GallerySizes.navigationIcon).graphicsLayer {
                 scaleX = iconScale
                 scaleY = iconScale
             },
         )
-        Text(
-            text = label,
-            style = navigationLabelStyle().copy(fontWeight = labelWeight),
-            color = contentColor,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.wrapContentWidth(unbounded = true),
-        )
+        if (GalleryDisplayOptions.navigationLabels) {
+            Text(
+                text = label,
+                style = navigationLabelStyle().copy(fontWeight = labelWeight),
+                color = contentColor,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.wrapContentWidth(unbounded = true),
+            )
+        }
     }
 }
 
@@ -530,9 +532,12 @@ fun measuredRootNavigationItemHeightDp(): Float {
     val style = navigationLabelStyle()
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    return remember(labels, style, measurer, density) {
+    val showLabels = GalleryDisplayOptions.navigationLabels
+    return remember(labels, style, measurer, density, showLabels) {
         val labelHeight = labels.maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.height } / density.density
-        GallerySizes.navigationItemVerticalPadding.value * 2f + GallerySizes.navigationIcon.value + GallerySizes.navigationLabelGap.value + labelHeight
+        val icon = GallerySizes.navigationItemVerticalPadding.value * 2f + GallerySizes.navigationIcon.value
+        if (showLabels) icon + GallerySizes.navigationLabelGap.value + labelHeight
+        else maxOf(icon, GallerySizes.minimumTouchTarget.value)
     }
 }
 

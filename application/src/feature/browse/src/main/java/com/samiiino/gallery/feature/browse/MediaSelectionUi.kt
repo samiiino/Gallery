@@ -1,5 +1,9 @@
 package com.samiiino.gallery.feature.browse
 
+import com.samiiino.gallery.design.GalleryMediaOverlay
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.Text
 import com.samiiino.gallery.preferences.SelectionStyle
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.foundation.border
@@ -249,6 +253,13 @@ internal fun rememberSelectableMediaPreview(
                     }
                     if (selected && style.selection == SelectionStyle.TINT) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)))
+                    }
+                    if (style.fileNames) {
+                        Text(tile.displayName, color = GalleryMediaOverlay.content, style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth()
+                                .background(GalleryMediaOverlay.container).padding(horizontal = 4.dp, vertical = 1.dp)
+                                .clearAndSetSemantics {})
                     }
                     if (active) GallerySelectionBadge(selected, Modifier.align(Alignment.TopEnd).padding(6.dp))
                 }

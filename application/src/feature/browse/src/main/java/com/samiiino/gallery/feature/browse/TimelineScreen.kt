@@ -1,5 +1,6 @@
 package com.samiiino.gallery.feature.browse
 
+import com.samiiino.gallery.preferences.DayHeaderSize
 import androidx.compose.runtime.SideEffect
 import android.text.BidiFormatter
 import androidx.compose.foundation.background
@@ -356,7 +357,11 @@ internal val TimelineTileShape: Shape
     @Composable get() = LocalGridStyle.current.tileShape
 
 @Composable
-internal fun timelineDayHeaderStyle(): TextStyle = MaterialTheme.typography.titleMediumEmphasized
+internal fun timelineDayHeaderStyle(): TextStyle = when (LocalGridStyle.current.headerSize) {
+    DayHeaderSize.SMALL -> MaterialTheme.typography.titleSmallEmphasized
+    DayHeaderSize.NORMAL -> MaterialTheme.typography.titleMediumEmphasized
+    DayHeaderSize.LARGE -> MaterialTheme.typography.headlineSmallEmphasized
+}
 
 @Composable
 internal fun TimelineTile(

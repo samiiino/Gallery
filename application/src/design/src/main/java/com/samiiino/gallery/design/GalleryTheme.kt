@@ -1,5 +1,8 @@
 package com.samiiino.gallery.design
 
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,6 +33,8 @@ import androidx.compose.ui.unit.sp
 enum class GalleryPalette { DYNAMIC, VIOLET, INDIGO, BLUE, OCEAN, TEAL, FOREST, LIME, AMBER, ORANGE, RED, ROSE }
 
 enum class GalleryThemeMode { SYSTEM, LIGHT, DARK }
+
+enum class GalleryFont { RUBIK, SYSTEM, SERIF, MONOSPACE }
 
 internal fun resolveDarkTheme(themeMode: GalleryThemeMode, systemDark: Boolean): Boolean = when (themeMode) {
     GalleryThemeMode.SYSTEM -> systemDark
@@ -137,7 +142,58 @@ private val ArabicTypography = DefaultTypography.let { base ->
 internal fun resolveTypography(language: String): Typography =
     if (language == "ar") ArabicTypography else DefaultTypography
 
-internal val GalleryDisplayFont: FontFamily get() = Rubik
+internal val GalleryDisplayFont: FontFamily get() = familyOf(GalleryDisplayOptions.font)
+
+private fun familyOf(font: GalleryFont): FontFamily = when (font) {
+    GalleryFont.RUBIK -> Rubik
+    GalleryFont.SYSTEM -> FontFamily.Default
+    GalleryFont.SERIF -> FontFamily.Serif
+    GalleryFont.MONOSPACE -> FontFamily.Monospace
+}
+
+private fun Typography.withFont(family: FontFamily): Typography {
+    fun TextStyle.swap() = copy(fontFamily = family)
+    return copy(
+        displayLarge = displayLarge.swap(),
+        displayMedium = displayMedium.swap(),
+        displaySmall = displaySmall.swap(),
+        headlineLarge = headlineLarge.swap(),
+        headlineMedium = headlineMedium.swap(),
+        headlineSmall = headlineSmall.swap(),
+        titleLarge = titleLarge.swap(),
+        titleMedium = titleMedium.swap(),
+        titleSmall = titleSmall.swap(),
+        bodyLarge = bodyLarge.swap(),
+        bodyMedium = bodyMedium.swap(),
+        bodySmall = bodySmall.swap(),
+        labelLarge = labelLarge.swap(),
+        labelMedium = labelMedium.swap(),
+        labelSmall = labelSmall.swap(),
+        displayLargeEmphasized = displayLargeEmphasized.swap(),
+        displayMediumEmphasized = displayMediumEmphasized.swap(),
+        displaySmallEmphasized = displaySmallEmphasized.swap(),
+        headlineLargeEmphasized = headlineLargeEmphasized.swap(),
+        headlineMediumEmphasized = headlineMediumEmphasized.swap(),
+        headlineSmallEmphasized = headlineSmallEmphasized.swap(),
+        titleLargeEmphasized = titleLargeEmphasized.swap(),
+        titleMediumEmphasized = titleMediumEmphasized.swap(),
+        titleSmallEmphasized = titleSmallEmphasized.swap(),
+        bodyLargeEmphasized = bodyLargeEmphasized.swap(),
+        bodyMediumEmphasized = bodyMediumEmphasized.swap(),
+        bodySmallEmphasized = bodySmallEmphasized.swap(),
+        labelLargeEmphasized = labelLargeEmphasized.swap(),
+        labelMediumEmphasized = labelMediumEmphasized.swap(),
+        labelSmallEmphasized = labelSmallEmphasized.swap(),
+    )
+}
+
+private fun shapesScaled(scale: Float) = Shapes(
+    extraSmall = RoundedCornerShape(8.dp * scale),
+    small = RoundedCornerShape(12.dp * scale),
+    medium = RoundedCornerShape(16.dp * scale),
+    large = RoundedCornerShape(24.dp * scale),
+    extraLarge = RoundedCornerShape(32.dp * scale),
+)
 
 internal val GalleryExpressiveShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
@@ -155,20 +211,34 @@ fun GalleryTheme(
 ) {
     val dark = resolveDarkTheme(themeMode, isSystemInDarkTheme())
     val scheme = resolveColorScheme(palette, dark)
-    val colors = if (dark && GalleryDisplayOptions.pureBlack) scheme.pureBlack() else scheme
-    val typography = resolveTypography(LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.language ?: "en")
-    MaterialExpressiveTheme(
-        colorScheme = colors,
-        motionScheme = MotionScheme.expressive(),
-        shapes = GalleryExpressiveShapes,
-        typography = typography,
-        content = content,
-    )
+    val tinted = GalleryDisplayOptions.saturation.let { if (it == 1f) scheme else scheme.saturated(it) }
+    val colors = if (dark && GalleryDisplayOptions.pureBlack) tinted.pureBlack() else tinted
+    val base = resolveTypography(LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.language ?: "en")
+    val font = GalleryDisplayOptions.font
+    val typography = remember(base, font) { if (font == GalleryFont.RUBIK) base else base.withFont(familyOf(font)) }
+    val corners = GalleryDisplayOptions.cornerScale
+    val shapes = remember(corners) { if (corners == 1f) GalleryExpressiveShapes else shapesScaled(corners) }
+    val density = LocalDensity.current
+    val textScale = GalleryDisplayOptions.textScale
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * textScale)) {
+        MaterialExpressiveTheme(
+            colorScheme = colors,
+            motionScheme = MotionScheme.expressive(),
+            shapes = shapes,
+            typography = typography,
+            content = content,
+        )
+    }
 }
 
 /** Display choices that apply to every screen, kept current by the app module. */
 object GalleryDisplayOptions {
     var pureBlack by mutableStateOf(false)
+    var font by mutableStateOf(GalleryFont.RUBIK)
+    var textScale by mutableStateOf(1f)
+    var cornerScale by mutableStateOf(1f)
+    var saturation by mutableStateOf(1f)
+    var navigationLabels by mutableStateOf(true)
 }
 
 private fun ColorScheme.pureBlack(): ColorScheme = copy(
@@ -179,6 +249,21 @@ private fun ColorScheme.pureBlack(): ColorScheme = copy(
     surfaceContainerLow = Color(0xFF080808),
     surfaceContainer = Color(0xFF0E0E0E),
 )
+
+/** Pushes accent colors towards grey below 1 and further from grey above it. */
+private fun ColorScheme.saturated(amount: Float): ColorScheme {
+    fun Color.tune(): Color {
+        val gray = red * 0.299f + green * 0.587f + blue * 0.114f
+        fun channel(value: Float) = (gray + (value - gray) * amount).coerceIn(0f, 1f)
+        return Color(channel(red), channel(green), channel(blue), alpha)
+    }
+    return copy(
+        primary = primary.tune(), onPrimaryContainer = onPrimaryContainer.tune(), primaryContainer = primaryContainer.tune(),
+        inversePrimary = inversePrimary.tune(), surfaceTint = surfaceTint.tune(),
+        secondary = secondary.tune(), onSecondaryContainer = onSecondaryContainer.tune(), secondaryContainer = secondaryContainer.tune(),
+        tertiary = tertiary.tune(), onTertiaryContainer = onTertiaryContainer.tune(), tertiaryContainer = tertiaryContainer.tune(),
+    )
+}
 
 @Composable
 private fun resolveColorScheme(palette: GalleryPalette, dark: Boolean): ColorScheme {

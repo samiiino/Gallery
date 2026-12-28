@@ -69,6 +69,8 @@ internal fun DragSelectArea(state: ScrollableState, modifier: Modifier = Modifie
     val enabled by rememberUpdatedState(LocalGridStyle.current.dragSelect)
     val rtl by rememberUpdatedState(LocalLayoutDirection.current == LayoutDirection.Rtl)
     val haptics = LocalHapticFeedback.current
+    val vibrate by rememberUpdatedState(LocalGridStyle.current.haptics)
+    val scrollFactor by rememberUpdatedState(LocalGridStyle.current.scrollSpeed.factor)
     val coroutines = rememberCoroutineScope()
     Box(modifier
         .onGloballyPositioned { registry.coordinates = it }
@@ -110,10 +112,10 @@ internal fun DragSelectArea(state: ScrollableState, modifier: Modifier = Modifie
                     val visible = registry.visible(rtl).filter { it.first.model === model && it.first.scope == scope }
                     val under = visible.firstOrNull { it.second.contains(finger) }?.first?.tile
                     if (drag.update(visible.mapNotNull { it.first.tile }, under)) {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (vibrate) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     }
                 }
-                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                if (vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 drag.start()
                 try {
                     scrolling = coroutines.launch {
@@ -131,7 +133,7 @@ internal fun DragSelectArea(state: ScrollableState, modifier: Modifier = Modifie
                             // Only scroll once the finger has moved, so holding a tile near an edge stays still.
                             if (pull != 0f && (finger - down.position).getDistance() > viewConfiguration.touchSlop) {
                                 drag.forward = pull > 0f
-                                state.dispatchRawDelta(pull * speed * seconds)
+                                state.dispatchRawDelta(pull * speed * scrollFactor * seconds)
                             }
                             extend()
                         }

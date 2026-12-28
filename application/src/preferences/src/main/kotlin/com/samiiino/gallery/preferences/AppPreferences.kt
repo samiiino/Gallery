@@ -156,6 +156,9 @@ enum class AppToggle(val key: String, val default: Boolean) {
     VIDEO_AUTO_ROTATE("video_auto_rotate", false),
     DRAG_SELECT("drag_select", true),
     DAY_GROUP_CORNERS("day_group_corners", true),
+    NAV_LABELS("nav_labels", true),
+    FILE_NAMES("file_names", false),
+    SELECTION_HAPTICS("selection_haptics", true),
 }
 
 /** How long the app may stay in the background before it asks to be unlocked again. */
@@ -233,6 +236,24 @@ enum class TileCorners(val dp: Float) { SQUARE(0f), SOFT(4f), ROUNDED(10f), EXTR
 enum class SelectionStyle { SHRINK, OUTLINE, TINT }
 
 @Serializable
+enum class AppFont { RUBIK, SYSTEM, SERIF, MONOSPACE }
+
+@Serializable
+enum class TextSize(val scale: Float) { SMALL(0.9f), DEFAULT(1f), LARGE(1.12f), EXTRA_LARGE(1.25f) }
+
+@Serializable
+enum class CornerStyle(val scale: Float) { SHARP(0.25f), SUBTLE(0.6f), ROUND(1f) }
+
+@Serializable
+enum class ColorStyle(val saturation: Float) { MONOCHROME(0f), MUTED(0.6f), NORMAL(1f), VIVID(1.4f) }
+
+@Serializable
+enum class DayHeaderSize { SMALL, NORMAL, LARGE }
+
+@Serializable
+enum class DragScrollSpeed(val factor: Float) { SLOW(0.5f), NORMAL(1f), FAST(1.8f) }
+
+@Serializable
 enum class AppChoice(val key: String, val default: Enum<*>) {
     VIDEO_START("video_start", VideoStart.TAP),
     VIDEO_RESUME("video_resume", VideoResume.UNTIL_EXIT),
@@ -253,6 +274,12 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     GRID_SPACING("grid_spacing", GridSpacing.THIN),
     TILE_CORNERS("tile_corners", TileCorners.SOFT),
     SELECTION_STYLE("selection_style", SelectionStyle.SHRINK),
+    APP_FONT("app_font", AppFont.RUBIK),
+    TEXT_SIZE("text_size", TextSize.DEFAULT),
+    APP_CORNERS("app_corners", CornerStyle.ROUND),
+    COLOR_STYLE("color_style", ColorStyle.NORMAL),
+    DAY_HEADER_SIZE("day_header_size", DayHeaderSize.NORMAL),
+    DRAG_SCROLL_SPEED("drag_scroll_speed", DragScrollSpeed.NORMAL),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -318,6 +345,13 @@ data class AppPreferences(
     val gridSpacing: GridSpacing get() = choice(AppChoice.GRID_SPACING) as GridSpacing
     val tileCorners: TileCorners get() = choice(AppChoice.TILE_CORNERS) as TileCorners
     val selectionStyle: SelectionStyle get() = choice(AppChoice.SELECTION_STYLE) as SelectionStyle
+
+    val appFont: AppFont get() = choice(AppChoice.APP_FONT) as AppFont
+    val textSize: TextSize get() = choice(AppChoice.TEXT_SIZE) as TextSize
+    val appCorners: CornerStyle get() = choice(AppChoice.APP_CORNERS) as CornerStyle
+    val colorStyle: ColorStyle get() = choice(AppChoice.COLOR_STYLE) as ColorStyle
+    val dayHeaderSize: DayHeaderSize get() = choice(AppChoice.DAY_HEADER_SIZE) as DayHeaderSize
+    val dragScrollSpeed: DragScrollSpeed get() = choice(AppChoice.DRAG_SCROLL_SPEED) as DragScrollSpeed
 
     fun timelineGridColumns(profile: TimelineGridProfile): TimelineGridColumnChoice = when (profile) {
         TimelineGridProfile.COMPACT -> compactTimelineGridColumns
