@@ -43,6 +43,7 @@ internal class DragSelectTile {
 internal class DragSelectRegistry {
     val tiles = mutableSetOf<DragSelectTile>()
     var coordinates: LayoutCoordinates? = null
+    var dragging = false
 
     /** Attached tiles with their bounds in the area's space, in reading order. */
     fun visible(rtl: Boolean): List<Pair<DragSelectTile, Rect>> {
@@ -85,7 +86,9 @@ internal fun DragSelectArea(state: ScrollableState, modifier: Modifier = Modifie
                 val anchorTile = anchor.tile ?: return@awaitEachGesture
                 val model = anchor.model ?: return@awaitEachGesture
                 val scope = anchor.scope ?: return@awaitEachGesture
-                val selecting = model.state.value.active
+                // Read before the long press is due, so the tile reacting to it first cannot flip the drag to deselecting.
+                val before = model.state.value.items.keys.toSet()
+                val selecting = before.isNotEmpty()
                 // Null means the press was held long enough.
                 val started = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
                     var result: Boolean? = null
@@ -105,7 +108,7 @@ internal fun DragSelectArea(state: ScrollableState, modifier: Modifier = Modifie
                 } ?: true
                 if (!started) return@awaitEachGesture
 
-                val drag = DragSelection(model, scope, anchorTile)
+                val drag = DragSelection(model, scope, anchorTile, before)
                 var finger: Offset = down.position
                 var scrolling: Job? = null
                 fun extend() {
@@ -116,8 +119,9 @@ internal fun DragSelectArea(state: ScrollableState, modifier: Modifier = Modifie
                     }
                 }
                 if (vibrate) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                drag.start()
+                registry.dragging = true
                 try {
+                    drag.start()
                     scrolling = coroutines.launch {
                         var last = withFrameNanos { it }
                         while (true) {
@@ -148,6 +152,7 @@ internal fun DragSelectArea(state: ScrollableState, modifier: Modifier = Modifie
                         extend()
                     }
                 } finally {
+                    registry.dragging = false
                     scrolling?.cancel()
                 }
             }
@@ -161,8 +166,8 @@ private class DragSelection(
     private val model: MediaSelectionViewModel,
     private val scope: MediaSelectionScope,
     private val anchor: MediaTile,
+    private val before: Set<MediaKey>,
 ) {
-    private val before = model.state.value.items.keys.toSet()
     private val selecting = anchor.key !in before
     private val order = mutableListOf<MediaKey>(anchor.key)
     private val known = mutableMapOf(anchor.key to anchor)

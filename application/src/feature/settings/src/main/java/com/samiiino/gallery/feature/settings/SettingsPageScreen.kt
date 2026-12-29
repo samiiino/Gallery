@@ -1,5 +1,7 @@
 package com.samiiino.gallery.feature.settings
 
+import androidx.compose.ui.platform.LocalConfiguration
+import com.samiiino.gallery.domain.navigation.SettingsPage
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -103,6 +105,11 @@ fun SettingsPageScreen(
                 title = null,
             )
             return@Column
+        }
+        // Pinned above the list so the effect of an option can be seen while changing it.
+        if ((state.page == SettingsPage.APPEARANCE || state.page == SettingsPage.BROWSING) &&
+            LocalConfiguration.current.screenHeightDp >= PREVIEW_MIN_SCREEN_HEIGHT_DP) {
+            LookPreview(state, Modifier.padding(horizontal = GallerySpacing.md, vertical = GallerySpacing.xs))
         }
         Box(modifier = Modifier.weight(1f)) {
             LazyColumn(
@@ -291,6 +298,7 @@ private fun SettingItem(
         )
         SettingTarget.ROOT_SWIPE,
         SettingTarget.MEDIA_BADGES,
+        SettingTarget.TILE_BORDER,
         SettingTarget.NAV_LABELS,
         SettingTarget.FILE_NAMES,
         SettingTarget.SELECTION_HAPTICS,
@@ -346,6 +354,10 @@ private fun SettingItem(
         SettingTarget.GRID_SPACING,
         SettingTarget.TILE_CORNERS,
         SettingTarget.SELECTION_STYLE,
+        SettingTarget.DATE_ALIGNMENT,
+        SettingTarget.CHECK_POSITION,
+        SettingTarget.DAY_GROUP_RADIUS,
+        SettingTarget.TAB_SHAPE,
         SettingTarget.APP_FONT,
         SettingTarget.TEXT_SIZE,
         SettingTarget.APP_CORNERS,
@@ -427,3 +439,5 @@ private fun paletteLabel(palette: AppPalette): String = stringResource(
         AppPalette.ROSE -> R.string.settings_palette_rose
     },
 )
+
+private const val PREVIEW_MIN_SCREEN_HEIGHT_DP = 560

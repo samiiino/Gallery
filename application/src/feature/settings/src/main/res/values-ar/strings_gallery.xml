@@ -149,4 +149,26 @@
     <string name="settings_scroll_slow">بطيء</string>
     <string name="settings_scroll_normal">عادي</string>
     <string name="settings_scroll_fast">سريع</string>
+    <string name="settings_preview_date">اليوم</string>
+    <string name="settings_preview_description">معاينة المظهر الحالي</string>
+    <string name="settings_date_alignment">موضع التاريخ</string>
+    <string name="settings_date_alignment_summary">مكان التاريخ فوق كل يوم.</string>
+    <string name="settings_check_position">موضع علامة التحديد</string>
+    <string name="settings_check_position_summary">الزاوية المستخدمة أثناء التحديد.</string>
+    <string name="settings_day_group_radius">استدارة مجموعات الأيام</string>
+    <string name="settings_day_group_radius_summary">مدى استدارة كل يوم.</string>
+    <string name="settings_tab_shape">شكل شريط التبويبات</string>
+    <string name="settings_tab_shape_summary">شكل الشريط والتمييز.</string>
+    <string name="settings_tile_border">إطار المصغرات</string>
+    <string name="settings_tile_border_summary">رسم خط رفيع حول كل صورة.</string>
+    <string name="settings_align_start">البداية</string>
+    <string name="settings_align_center">الوسط</string>
+    <string name="settings_check_end">أعلى النهاية</string>
+    <string name="settings_check_start">أعلى البداية</string>
+    <string name="settings_radius_small">صغير</string>
+    <string name="settings_radius_medium">متوسط</string>
+    <string name="settings_radius_large">كبير</string>
+    <string name="settings_tab_pill">بيضوي</string>
+    <string name="settings_tab_rounded">مستدير</string>
+    <string name="settings_tab_square">مربع</string>
 </resources>

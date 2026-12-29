@@ -1,5 +1,6 @@
 package com.samiiino.gallery.integration
 
+import com.samiiino.gallery.preferences.TabShape
 import com.samiiino.gallery.preferences.ColorStyle
 import com.samiiino.gallery.preferences.CornerStyle
 import com.samiiino.gallery.preferences.TextSize
@@ -68,6 +69,7 @@ internal data class DeviceOptions(
     val corners: CornerStyle = CornerStyle.ROUND,
     val colorStyle: ColorStyle = ColorStyle.NORMAL,
     val navigationLabels: Boolean = true,
+    val tabShape: TabShape = TabShape.PILL,
 ) {
     companion object {
         /** Set while the settings ask for secure windows, so the hidden-items screen does not lift it. */
@@ -89,6 +91,7 @@ internal data class DeviceOptions(
             corners = preferences.appCorners,
             colorStyle = preferences.colorStyle,
             navigationLabels = preferences.isOn(AppToggle.NAV_LABELS),
+            tabShape = preferences.tabShape,
         )
     }
 }
@@ -183,6 +186,7 @@ class AppLock @Inject constructor(
         GalleryDisplayOptions.cornerScale = options.corners.scale
         GalleryDisplayOptions.saturation = options.colorStyle.saturation
         GalleryDisplayOptions.navigationLabels = options.navigationLabels
+        GalleryDisplayOptions.tabCornerPercent = options.tabShape.percent
         RouteMotionTuning.style =
             if (saving && options.transition == TransitionStyle.SMOOTH) TransitionStyle.SUBTLE else options.transition
         RouteMotionTuning.durationScale = options.speed.durationScale * if (saving) 0.8f else 1f
@@ -240,6 +244,7 @@ class AppLock @Inject constructor(
             corners = named("app_corners", fallback.corners),
             colorStyle = named("color_style", fallback.colorStyle),
             navigationLabels = stored.getBoolean("nav_labels", fallback.navigationLabels),
+            tabShape = named("tab_shape", fallback.tabShape),
         )
     }
 
@@ -265,6 +270,7 @@ class AppLock @Inject constructor(
             .putString("app_corners", next.corners.name)
             .putString("color_style", next.colorStyle.name)
             .putBoolean("nav_labels", next.navigationLabels)
+            .putString("tab_shape", next.tabShape.name)
             .apply()
     }
 

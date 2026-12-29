@@ -54,6 +54,7 @@ internal fun TimelineRows(
     val page = MaterialTheme.colorScheme.surface
     val split = gutter?.startColumns ?: 0
     val groupCorners = LocalGridStyle.current.dayGroupCorners
+    val dayRadius = LocalGridStyle.current.dayRadius.dp.dp
     DragSelectArea(state, modifier) {
         LazyColumn(
             state = state,
@@ -92,7 +93,7 @@ internal fun TimelineRows(
                             if (gutter != null && column == gutter.startColumns) Spacer(Modifier.weight(1f))
                             val corners = if (inDay) timelineTileCorners(row, rows, column, navigation.columns, lastRowCount, split) else 0
                             val rounded = if (groupCorners) corners else 0
-                            Box((if (gutter == null) Modifier.weight(1f) else Modifier.width(edge)).timelineDayBlockCorners(rounded, page)) {
+                            Box((if (gutter == null) Modifier.weight(1f) else Modifier.width(edge)).timelineDayBlockCorners(rounded, page, dayRadius)) {
                                 if (item != null) {
                                     val tile = remember(item.media.key) {
                                         tiles.getOrPut(item.media.key) {

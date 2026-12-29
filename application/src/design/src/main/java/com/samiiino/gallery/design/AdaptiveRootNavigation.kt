@@ -106,8 +106,8 @@ enum class GalleryRootDestination(@StringRes val labelResource: Int) {
     TRASH(R.string.design_nav_trash),
 }
 private val NavigationContainerShape = RoundedCornerShape(GallerySizes.navigationContainerCornerRadius)
-private val NavigationRowShape = RoundedCornerShape(percent = 50)
-private val NavigationIndicatorShape = RoundedCornerShape(percent = 50)
+private val NavigationRowShape get() = RoundedCornerShape(percent = GalleryDisplayOptions.tabCornerPercent)
+private val NavigationIndicatorShape get() = RoundedCornerShape(percent = GalleryDisplayOptions.tabCornerPercent)
 private val IndicatorLeadSpring = spring<Float>(dampingRatio = 0.72f, stiffness = 900f)
 private val IndicatorTrailSpring = spring<Float>(dampingRatio = 0.85f, stiffness = 340f)
 private val PressSpring = spring<Float>(dampingRatio = 0.6f, stiffness = 1200f)
@@ -561,7 +561,7 @@ private val GalleryRootDestination.selectedIcon: ImageVector
 
 private fun Modifier.indicatorClip(bounds: RootIndicatorBounds?, op: ClipOp): Modifier = if (bounds == null) this else drawWithContent {
     val path = Path().apply {
-        addRoundRect(RoundRect(bounds.left, bounds.top, bounds.right, bounds.bottom, CornerRadius(bounds.height / 2f)))
+        addRoundRect(RoundRect(bounds.left, bounds.top, bounds.right, bounds.bottom, CornerRadius(bounds.height * GalleryDisplayOptions.tabCornerPercent / 100f)))
     }
     clipPath(path, op) { this@drawWithContent.drawContent() }
 }

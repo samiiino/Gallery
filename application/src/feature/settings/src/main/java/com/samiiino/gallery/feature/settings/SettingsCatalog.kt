@@ -214,6 +214,36 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_grid,
         ),
         SettingCatalogItem(
+            target = SettingTarget.DATE_ALIGNMENT,
+            titleResource = R.string.settings_date_alignment,
+            summaryResource = R.string.settings_date_alignment_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.CHECK_POSITION,
+            titleResource = R.string.settings_check_position,
+            summaryResource = R.string.settings_check_position_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.DAY_GROUP_RADIUS,
+            titleResource = R.string.settings_day_group_radius,
+            summaryResource = R.string.settings_day_group_radius_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.TAB_SHAPE,
+            titleResource = R.string.settings_tab_shape,
+            summaryResource = R.string.settings_tab_shape_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.TILE_BORDER,
+            titleResource = R.string.settings_tile_border,
+            summaryResource = R.string.settings_tile_border_summary,
+            keywordsResource = R.string.settings_keywords_grid,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.MEDIA_BADGES,
             titleResource = R.string.settings_media_badges,
             summaryResource = R.string.settings_media_badges_summary,
@@ -451,6 +481,7 @@ internal object SettingsCatalog {
             SettingTarget.TEXT_SIZE,
             SettingTarget.APP_CORNERS,
             SettingTarget.NAV_LABELS,
+            SettingTarget.TAB_SHAPE,
         ),
         SettingsPage.BROWSING to listOf(
             SettingTarget.START_PAGE,
@@ -472,6 +503,10 @@ internal object SettingsCatalog {
             SettingTarget.FILE_NAMES,
             SettingTarget.SELECTION_HAPTICS,
             SettingTarget.DRAG_SCROLL_SPEED,
+            SettingTarget.DATE_ALIGNMENT,
+            SettingTarget.CHECK_POSITION,
+            SettingTarget.DAY_GROUP_RADIUS,
+            SettingTarget.TILE_BORDER,
         ),
         SettingsPage.VIEWER to listOf(
             SettingTarget.VIDEO_START,

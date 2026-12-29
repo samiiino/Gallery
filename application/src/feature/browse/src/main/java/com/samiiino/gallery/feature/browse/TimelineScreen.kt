@@ -1,5 +1,6 @@
 package com.samiiino.gallery.feature.browse
 
+import com.samiiino.gallery.preferences.DateAlignment
 import com.samiiino.gallery.preferences.DayHeaderSize
 import androidx.compose.runtime.SideEffect
 import android.text.BidiFormatter
@@ -336,7 +337,8 @@ internal fun TimelineDayHeader(epochDay: Long, locale: Locale, modifier: Modifie
             .fillMaxWidth()
             .heightIn(min = TIMELINE_DAY_HEADER_HEIGHT)
             .padding(horizontal = TIMELINE_DAY_HEADER_INSET),
-        contentAlignment = Alignment.CenterStart,
+        contentAlignment = if (LocalGridStyle.current.dateAlignment == DateAlignment.CENTER) Alignment.Center
+            else Alignment.CenterStart,
     ) {
         Text(
             text = dayLabel(

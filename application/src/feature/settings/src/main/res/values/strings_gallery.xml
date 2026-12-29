@@ -149,4 +149,26 @@
     <string name="settings_scroll_slow">Slow</string>
     <string name="settings_scroll_normal">Normal</string>
     <string name="settings_scroll_fast">Fast</string>
+    <string name="settings_preview_date">Today</string>
+    <string name="settings_preview_description">Preview of the current look</string>
+    <string name="settings_date_alignment">Date position</string>
+    <string name="settings_date_alignment_summary">Where dates sit above each day.</string>
+    <string name="settings_check_position">Checkmark position</string>
+    <string name="settings_check_position_summary">Corner used while selecting.</string>
+    <string name="settings_day_group_radius">Day group rounding</string>
+    <string name="settings_day_group_radius_summary">How round each day block is.</string>
+    <string name="settings_tab_shape">Tab bar shape</string>
+    <string name="settings_tab_shape_summary">Shape of the bar and its highlight.</string>
+    <string name="settings_tile_border">Thumbnail outline</string>
+    <string name="settings_tile_border_summary">Draw a thin line around each photo.</string>
+    <string name="settings_align_start">Start</string>
+    <string name="settings_align_center">Center</string>
+    <string name="settings_check_end">Top right</string>
+    <string name="settings_check_start">Top left</string>
+    <string name="settings_radius_small">Small</string>
+    <string name="settings_radius_medium">Medium</string>
+    <string name="settings_radius_large">Large</string>
+    <string name="settings_tab_pill">Pill</string>
+    <string name="settings_tab_rounded">Rounded</string>
+    <string name="settings_tab_square">Square</string>
 </resources>

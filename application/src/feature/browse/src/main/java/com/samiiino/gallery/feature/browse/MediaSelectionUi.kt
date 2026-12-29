@@ -1,5 +1,6 @@
 package com.samiiino.gallery.feature.browse
 
+import com.samiiino.gallery.preferences.CheckPosition
 import com.samiiino.gallery.design.GalleryMediaOverlay
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.text.style.TextOverflow
@@ -225,7 +226,7 @@ internal fun rememberSelectableMediaPreview(
                     role = if (active) Role.Checkbox else Role.Button,
                     onClickLabel = if (active) toggleLabel else stringResource(R.string.browse_open_item),
                     onLongClickLabel = selectLabel,
-                    onLongClick = { if (!selected) model.select(listOf(tile), scope) },
+                    onLongClick = { if (!selected && area?.dragging != true) model.select(listOf(tile), scope) },
                     onClick = { if (model.state.value.active) model.toggle(tile, scope) else open?.invoke(tile) },
                 ).semantics {
                     this.contentDescription = contentDescription
@@ -254,6 +255,9 @@ internal fun rememberSelectableMediaPreview(
                     if (selected && style.selection == SelectionStyle.TINT) {
                         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)))
                     }
+                    if (style.tileBorder) {
+                        Box(Modifier.fillMaxSize().border(1.dp, MaterialTheme.colorScheme.outline, style.tileShape))
+                    }
                     if (style.fileNames) {
                         Text(tile.displayName, color = GalleryMediaOverlay.content, style = MaterialTheme.typography.labelSmall,
                             maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -261,7 +265,8 @@ internal fun rememberSelectableMediaPreview(
                                 .background(GalleryMediaOverlay.container).padding(horizontal = 4.dp, vertical = 1.dp)
                                 .clearAndSetSemantics {})
                     }
-                    if (active) GallerySelectionBadge(selected, Modifier.align(Alignment.TopEnd).padding(6.dp))
+                    if (active) GallerySelectionBadge(selected, Modifier.align(
+                        if (style.checkPosition == CheckPosition.TOP_START) Alignment.TopStart else Alignment.TopEnd).padding(6.dp))
                 }
             }
         }

@@ -239,6 +239,7 @@ object GalleryDisplayOptions {
     var cornerScale by mutableStateOf(1f)
     var saturation by mutableStateOf(1f)
     var navigationLabels by mutableStateOf(true)
+    var tabCornerPercent by mutableStateOf(50)
 }
 
 private fun ColorScheme.pureBlack(): ColorScheme = copy(

@@ -1,5 +1,8 @@
 package com.samiiino.gallery.feature.browse
 
+import com.samiiino.gallery.preferences.DayRadius
+import com.samiiino.gallery.preferences.CheckPosition
+import com.samiiino.gallery.preferences.DateAlignment
 import com.samiiino.gallery.preferences.DragScrollSpeed
 import com.samiiino.gallery.preferences.DayHeaderSize
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,6 +25,10 @@ data class GridStyle(
     val fileNames: Boolean = false,
     val haptics: Boolean = true,
     val scrollSpeed: DragScrollSpeed = DragScrollSpeed.NORMAL,
+    val dateAlignment: DateAlignment = DateAlignment.START,
+    val checkPosition: CheckPosition = CheckPosition.TOP_END,
+    val dayRadius: DayRadius = DayRadius.MEDIUM,
+    val tileBorder: Boolean = false,
 ) {
     val gapDp: Float get() = spacing.dp
     val tileShape = RoundedCornerShape(corners.dp.dp)
@@ -31,4 +38,5 @@ val LocalGridStyle = staticCompositionLocalOf { GridStyle() }
 
 fun AppPreferences.gridStyle() = GridStyle(gridSpacing, tileCorners, selectionStyle,
     isOn(AppToggle.DAY_GROUP_CORNERS), isOn(AppToggle.DRAG_SELECT),
-    dayHeaderSize, isOn(AppToggle.FILE_NAMES), isOn(AppToggle.SELECTION_HAPTICS), dragScrollSpeed)
+    dayHeaderSize, isOn(AppToggle.FILE_NAMES), isOn(AppToggle.SELECTION_HAPTICS), dragScrollSpeed,
+    dateAlignment, checkPosition, dayGroupRadius, isOn(AppToggle.TILE_BORDER))

@@ -1,5 +1,9 @@
 package com.samiiino.gallery.feature.settings
 
+import com.samiiino.gallery.preferences.TabShape
+import com.samiiino.gallery.preferences.DayRadius
+import com.samiiino.gallery.preferences.CheckPosition
+import com.samiiino.gallery.preferences.DateAlignment
 import com.samiiino.gallery.preferences.DragScrollSpeed
 import com.samiiino.gallery.preferences.DayHeaderSize
 import com.samiiino.gallery.preferences.ColorStyle
@@ -36,6 +40,7 @@ internal val SettingTarget.toggle: AppToggle?
     get() = when (this) {
         SettingTarget.ROOT_SWIPE -> AppToggle.ROOT_SWIPE
         SettingTarget.MEDIA_BADGES -> AppToggle.MEDIA_BADGES
+        SettingTarget.TILE_BORDER -> AppToggle.TILE_BORDER
         SettingTarget.NAV_LABELS -> AppToggle.NAV_LABELS
         SettingTarget.FILE_NAMES -> AppToggle.FILE_NAMES
         SettingTarget.SELECTION_HAPTICS -> AppToggle.SELECTION_HAPTICS
@@ -87,6 +92,10 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.GRID_SPACING -> AppChoice.GRID_SPACING
         SettingTarget.TILE_CORNERS -> AppChoice.TILE_CORNERS
         SettingTarget.SELECTION_STYLE -> AppChoice.SELECTION_STYLE
+        SettingTarget.DATE_ALIGNMENT -> AppChoice.DATE_ALIGNMENT
+        SettingTarget.CHECK_POSITION -> AppChoice.CHECK_POSITION
+        SettingTarget.DAY_GROUP_RADIUS -> AppChoice.DAY_GROUP_RADIUS
+        SettingTarget.TAB_SHAPE -> AppChoice.TAB_SHAPE
         SettingTarget.APP_FONT -> AppChoice.APP_FONT
         SettingTarget.TEXT_SIZE -> AppChoice.TEXT_SIZE
         SettingTarget.APP_CORNERS -> AppChoice.APP_CORNERS
@@ -148,6 +157,16 @@ internal fun choiceLabel(value: Enum<*>): Int = when (value) {
     DragScrollSpeed.SLOW -> R.string.settings_scroll_slow
     DragScrollSpeed.NORMAL -> R.string.settings_scroll_normal
     DragScrollSpeed.FAST -> R.string.settings_scroll_fast
+    DateAlignment.START -> R.string.settings_align_start
+    DateAlignment.CENTER -> R.string.settings_align_center
+    CheckPosition.TOP_END -> R.string.settings_check_end
+    CheckPosition.TOP_START -> R.string.settings_check_start
+    DayRadius.SMALL -> R.string.settings_radius_small
+    DayRadius.MEDIUM -> R.string.settings_radius_medium
+    DayRadius.LARGE -> R.string.settings_radius_large
+    TabShape.PILL -> R.string.settings_tab_pill
+    TabShape.ROUNDED -> R.string.settings_tab_rounded
+    TabShape.SQUARE -> R.string.settings_tab_square
     GestureSensitivity.LOW -> R.string.settings_sensitivity_low
     GestureSensitivity.NORMAL -> R.string.settings_sensitivity_normal
     GestureSensitivity.HIGH -> R.string.settings_sensitivity_high

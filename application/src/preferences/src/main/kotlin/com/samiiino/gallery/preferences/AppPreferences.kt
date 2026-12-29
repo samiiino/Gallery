@@ -159,6 +159,7 @@ enum class AppToggle(val key: String, val default: Boolean) {
     NAV_LABELS("nav_labels", true),
     FILE_NAMES("file_names", false),
     SELECTION_HAPTICS("selection_haptics", true),
+    TILE_BORDER("tile_border", false),
 }
 
 /** How long the app may stay in the background before it asks to be unlocked again. */
@@ -254,6 +255,18 @@ enum class DayHeaderSize { SMALL, NORMAL, LARGE }
 enum class DragScrollSpeed(val factor: Float) { SLOW(0.5f), NORMAL(1f), FAST(1.8f) }
 
 @Serializable
+enum class DateAlignment { START, CENTER }
+
+@Serializable
+enum class CheckPosition { TOP_END, TOP_START }
+
+@Serializable
+enum class DayRadius(val dp: Float) { SMALL(10f), MEDIUM(20f), LARGE(32f) }
+
+@Serializable
+enum class TabShape(val percent: Int) { PILL(50), ROUNDED(30), SQUARE(12) }
+
+@Serializable
 enum class AppChoice(val key: String, val default: Enum<*>) {
     VIDEO_START("video_start", VideoStart.TAP),
     VIDEO_RESUME("video_resume", VideoResume.UNTIL_EXIT),
@@ -280,6 +293,10 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     COLOR_STYLE("color_style", ColorStyle.NORMAL),
     DAY_HEADER_SIZE("day_header_size", DayHeaderSize.NORMAL),
     DRAG_SCROLL_SPEED("drag_scroll_speed", DragScrollSpeed.NORMAL),
+    DATE_ALIGNMENT("date_alignment", DateAlignment.START),
+    CHECK_POSITION("check_position", CheckPosition.TOP_END),
+    DAY_GROUP_RADIUS("day_group_radius", DayRadius.MEDIUM),
+    TAB_SHAPE("tab_shape", TabShape.PILL),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -352,6 +369,10 @@ data class AppPreferences(
     val colorStyle: ColorStyle get() = choice(AppChoice.COLOR_STYLE) as ColorStyle
     val dayHeaderSize: DayHeaderSize get() = choice(AppChoice.DAY_HEADER_SIZE) as DayHeaderSize
     val dragScrollSpeed: DragScrollSpeed get() = choice(AppChoice.DRAG_SCROLL_SPEED) as DragScrollSpeed
+    val dateAlignment: DateAlignment get() = choice(AppChoice.DATE_ALIGNMENT) as DateAlignment
+    val checkPosition: CheckPosition get() = choice(AppChoice.CHECK_POSITION) as CheckPosition
+    val dayGroupRadius: DayRadius get() = choice(AppChoice.DAY_GROUP_RADIUS) as DayRadius
+    val tabShape: TabShape get() = choice(AppChoice.TAB_SHAPE) as TabShape
 
     fun timelineGridColumns(profile: TimelineGridProfile): TimelineGridColumnChoice = when (profile) {
         TimelineGridProfile.COMPACT -> compactTimelineGridColumns
