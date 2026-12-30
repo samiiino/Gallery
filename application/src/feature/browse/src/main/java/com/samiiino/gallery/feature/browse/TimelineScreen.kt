@@ -435,22 +435,30 @@ internal fun Float.toMillionths(): TimelineFractionMillionths = TimelineFraction
     (coerceIn(0f, 1f) * TimelineFractionMillionths.MAX_VALUE).roundToInt(),
 )
 
+internal class TimelineDayLabelFormatter(
+    private val locale: Locale,
+    private val zoneId: ZoneId = ZoneId.systemDefault(),
+) {
+    private val dateFormat = DateFormat.getDateInstance(DateFormat.LONG, locale)
+
+    @Synchronized
+    fun label(epochDay: Long, todayLabel: String, yesterdayLabel: String): String {
+        val date = LocalDate.ofEpochDay(epochDay)
+        val today = LocalDate.now(zoneId)
+        return when (date) {
+            today -> todayLabel
+            today.minusDays(1) -> yesterdayLabel
+            else -> dateFormat.format(Date.from(date.atStartOfDay(zoneId).toInstant()))
+        }
+    }
+}
+
 internal fun dayLabel(
     epochDay: Long,
     locale: Locale,
     todayLabel: String,
     yesterdayLabel: String,
-): String {
-    val date = LocalDate.ofEpochDay(epochDay)
-    val today = LocalDate.now(ZoneId.systemDefault())
-    return when (date) {
-        today -> todayLabel
-        today.minusDays(1) -> yesterdayLabel
-        else -> DateFormat.getDateInstance(DateFormat.LONG, locale).format(
-            Date.from(date.atStartOfDay(ZoneId.systemDefault()).toInstant()),
-        )
-    }
-}
+): String = TimelineDayLabelFormatter(locale).label(epochDay, todayLabel, yesterdayLabel)
 
 private fun renderIdentityColor(mediaStoreId: Long): Color {
     val token = (mediaStoreId and 0x3ffL).toInt()
