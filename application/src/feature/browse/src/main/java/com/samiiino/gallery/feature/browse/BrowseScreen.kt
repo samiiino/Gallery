@@ -248,12 +248,12 @@ private fun <K : Any> BrowseReady(
                 verticalArrangement = Arrangement.spacedBy(GallerySizes.gridGap),
             ) {
                 sections.forEach { section ->
-                    item(key = "heading:${section.stableId}", span = { GridItemSpan(maxLineSpan) }) {
+                    item(key = "heading:${section.stableId}", span = { GridItemSpan(maxLineSpan) }, contentType = "browse-section-heading") {
                         SectionHeading(section)
                     }
                     section.entries.forEach { entry ->
                         val entryOrdinal = globalOrdinals.getValue(entry.stableId)
-                        item(key = entry.stableId) {
+                        item(key = entry.stableId, contentType = if (entry is BrowseEntry.Media) "browse-media" else "browse-collection") {
                             BrowseGridEntry(
                                 entry = entry,
                                 ordinal = entryOrdinal,
@@ -270,7 +270,7 @@ private fun <K : Any> BrowseReady(
                 contentPadding = PaddingValues(bottom = bottomPadding),
             ) {
                 sections.forEach { section ->
-                    item(key = "heading:${section.stableId}") { SectionHeading(section) }
+                    item(key = "heading:${section.stableId}", contentType = "browse-section-heading") { SectionHeading(section) }
                     section.entries.forEach { entry ->
                         val entryOrdinal = globalOrdinals.getValue(entry.stableId)
                         item(key = entry.stableId) {
