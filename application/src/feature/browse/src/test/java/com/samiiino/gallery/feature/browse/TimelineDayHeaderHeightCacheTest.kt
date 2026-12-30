@@ -1,5 +1,10 @@
 package com.samiiino.gallery.feature.browse
 
+import java.text.DateFormat
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.Date
+import java.util.Locale
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -48,4 +53,20 @@ class TimelineDayHeaderHeightCacheTest {
         assertEquals(320, cache.height("Monday", 320, 3f, 2f, 0))
         assertEquals(4, calls)
     }
+    @Test
+    fun `formatter reuses locale date formatting and handles today and yesterday`() {
+        val locale = Locale.US
+        val zoneId = ZoneId.of("UTC")
+        val formatter = TimelineDayLabelFormatter(locale, zoneId)
+        val today = LocalDate.of(2024, 6, 15)
+
+        assertEquals("Today", formatter.label(today.toEpochDay(), "Today", "Yesterday"))
+        assertEquals("Yesterday", formatter.label(today.minusDays(1).toEpochDay(), "Today", "Yesterday"))
+
+        val olderDate = today.minusDays(30)
+        val expected = DateFormat.getDateInstance(DateFormat.LONG, locale)
+            .format(Date.from(olderDate.atStartOfDay(zoneId).toInstant()))
+        assertEquals(expected, formatter.label(olderDate.toEpochDay(), "Today", "Yesterday"))
+    }
+
 }
