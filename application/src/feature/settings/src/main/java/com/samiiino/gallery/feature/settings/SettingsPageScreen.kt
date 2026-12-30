@@ -200,6 +200,7 @@ private fun settingGroupTitle(target: SettingTarget): Int? = when (target) {
     SettingTarget.MEDIA_BADGES -> R.string.settings_section_thumbnails
     SettingTarget.GRID_SPACING -> R.string.settings_section_grid_style
     SettingTarget.COLOR_STYLE -> R.string.settings_section_look
+    SettingTarget.DESIGN_BACKUP -> R.string.settings_section_backup
     SettingTarget.VIDEO_START -> R.string.settings_section_videos
     SettingTarget.DOUBLE_TAP_ZOOM -> R.string.settings_section_photos
     SettingTarget.MEMORY_PHOTO_TIME -> R.string.settings_section_memories
@@ -296,6 +297,16 @@ private fun SettingItem(
             position = position,
             modifier = targetModifier,
         )
+        SettingTarget.DESIGN_BACKUP -> DesignBackupSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            enabled = enabled,
+            onExport = callbacks.onExportDesign,
+            onImport = callbacks.onImportDesign,
+            position = position,
+            modifier = targetModifier,
+        )
+        SettingTarget.DELETE_WAIT,
         SettingTarget.ROOT_SWIPE,
         SettingTarget.MEDIA_BADGES,
         SettingTarget.TILE_BORDER,
@@ -345,6 +356,7 @@ private fun SettingItem(
         SettingTarget.APP_LOCK,
         SettingTarget.TRANSITION_STYLE,
         SettingTarget.ANIMATION_SPEED,
+        SettingTarget.DELETE_MODE,
         SettingTarget.PERFORMANCE_MODE,
         SettingTarget.VIDEO_SPEED,
         SettingTarget.VIDEO_HOLD_RATE,

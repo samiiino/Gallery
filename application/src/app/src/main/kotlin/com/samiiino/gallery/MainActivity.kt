@@ -30,6 +30,7 @@ import com.samiiino.gallery.integration.toGalleryThemeMode
 import com.samiiino.gallery.integration.toGalleryPalette
 import com.samiiino.gallery.library.StartupPreviewWarmupReader
 import com.samiiino.gallery.library.LibraryCoordinator
+import com.samiiino.gallery.library.RefreshTrigger
 import com.samiiino.gallery.media.PreviewRenderer
 import com.samiiino.gallery.media.PreviewPerformanceCounters
 import com.samiiino.gallery.media.PreviewPrefetchLifecycle
@@ -127,28 +128,45 @@ class MainActivity : AppCompatActivity() {
             val foldingFeature = rememberFoldingFeature(this)
             GalleryTheme(themeMode = preferences.theme.toGalleryThemeMode(), palette = preferences.palette.toGalleryPalette()) {
                 ApplySystemBarAppearance(this)
-                MediaManagementGate(mediaManagement, contentRegion = { w, h -> hingeSafeContentRegion(this@MainActivity, w, h) }) {
-                    val library by libraryCoordinator.state.collectAsStateWithLifecycle()
-                    AppShell(
-                        activity = this@MainActivity,
-                        hiltViewModelFactory = defaultViewModelProviderFactory,
-                        initialPreferences = initial,
-                        freshLaunch = !sessionRestored,
+                var setupDone by remember { mutableStateOf(SetupFlag.isDone(this@MainActivity)) }
+                if (!setupDone) {
+                    SetupScreen(
                         preferences = preferences,
-                        preferenceLoadState = loaded,
-                        preferenceStore = preferenceStore,
-                        lastViewed = lastViewed,
-                        processSummaryController = processSummaryController,
-                        libraryCoordinator = libraryCoordinator,
-                        previewRenderer = previewRenderer,
-                        previewPrefetchLifecycle = previewPrefetchLifecycle,
-                        hiddenAccess = hiddenAccess,
-                        shareLocking = shareLocking,
-                        foldingFeature = foldingFeature,
-                        startupWarmup = { preferences, rootWidthPx, rootHeightPx ->
-                            StartupBrowsePreviewWarmup(library, preferences, rootWidthPx, rootHeightPx, warmupReader, previewPrefetchLifecycle)
+                        store = preferenceStore,
+                        onPermissionsChanged = {
+                            mediaManagement.refresh()
+                            libraryCoordinator.requestRefresh(RefreshTrigger.PERMISSION_RESULT)
+                        },
+                        onFinished = {
+                            SetupFlag.markDone(this@MainActivity)
+                            mediaManagement.refresh()
+                            setupDone = true
                         },
                     )
+                } else {
+                    MediaManagementGate(mediaManagement, contentRegion = { w, h -> hingeSafeContentRegion(this@MainActivity, w, h) }) {
+                        val library by libraryCoordinator.state.collectAsStateWithLifecycle()
+                        AppShell(
+                            activity = this@MainActivity,
+                            hiltViewModelFactory = defaultViewModelProviderFactory,
+                            initialPreferences = initial,
+                            freshLaunch = !sessionRestored,
+                            preferences = preferences,
+                            preferenceLoadState = loaded,
+                            preferenceStore = preferenceStore,
+                            lastViewed = lastViewed,
+                            processSummaryController = processSummaryController,
+                            libraryCoordinator = libraryCoordinator,
+                            previewRenderer = previewRenderer,
+                            previewPrefetchLifecycle = previewPrefetchLifecycle,
+                            hiddenAccess = hiddenAccess,
+                            shareLocking = shareLocking,
+                            foldingFeature = foldingFeature,
+                            startupWarmup = { preferences, rootWidthPx, rootHeightPx ->
+                                StartupBrowsePreviewWarmup(library, preferences, rootWidthPx, rootHeightPx, warmupReader, previewPrefetchLifecycle)
+                            },
+                        )
+                    }
                 }
             }
         }

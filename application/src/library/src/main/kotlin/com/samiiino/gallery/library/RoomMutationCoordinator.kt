@@ -74,8 +74,8 @@ class RoomMutationCoordinator @Inject internal constructor(
             if (unique.isEmpty()) return@storageCall Either.Left(MutationFailure.EMPTY)
             val sources = mutableListOf<MutationSource>()
             val rejected = mutableListOf<MutationRejectedItem>()
-            for (key in unique) {
-                when (val source = authority.source(action, key)) {
+            unique.zip(authority.sources(action, unique)).forEach { (key, source) ->
+                when (source) {
                     is Either.Left -> rejected += MutationRejectedItem(key, source.value.reason)
                     is Either.Right -> sources += source.value
                 }
@@ -97,8 +97,7 @@ class RoomMutationCoordinator @Inject internal constructor(
                     Either.Right(operationId(existing.id))
                 } else Either.Left(MutationFailure.BUSY)
             }
-            for (source in review.sources) {
-                val current = authority.source(review.action, source.key)
+            for ((source, current) in review.sources.zip(authority.sources(review.action, keys))) {
                 if (current is Either.Left) return@withLock Either.Left(current.value.failure)
                 if (!source.sameIdentity((current as Either.Right).value)) return@withLock Either.Left(MutationFailure.SOURCE_CHANGED)
             }
@@ -155,8 +154,7 @@ class RoomMutationCoordinator @Inject internal constructor(
             val batch = journal.batches(id.value).firstOrNull { it.phase == "QUEUED" } ?: return@withLock Either.Right(null)
             val items = journal.items(id.value).filter { it.batchId == batch.batchId }
             val action = MutationAction.valueOf(operation.action)
-            for (item in items) {
-                val source = authority.source(action, item.key())
+            for ((item, source) in items.zip(authority.sources(action, items.map { it.key() }))) {
                 if (source is Either.Left || !item.matches((source as Either.Right).value)) {
                     val rejected = (source as? Either.Left)?.value
                     database.withTransaction {

@@ -81,6 +81,8 @@ data class SettingsPageCallbacks(
     val onSetToggle: (AppToggle, Boolean) -> Unit = { _, _ -> },
     val onSelectChoice: (AppChoice, Enum<*>) -> Unit = { _, _ -> },
     val onSetDoubleTap: (Boolean, DoubleTapZoom) -> Unit = { _, _ -> },
+    val onExportDesign: () -> Unit = {},
+    val onImportDesign: () -> Unit = {},
     val onRetry: () -> Unit = {},
 )
 @Immutable

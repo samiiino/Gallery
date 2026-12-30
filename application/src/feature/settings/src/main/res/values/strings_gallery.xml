@@ -171,4 +171,19 @@
     <string name="settings_tab_pill">Pill</string>
     <string name="settings_tab_rounded">Rounded</string>
     <string name="settings_tab_square">Square</string>
+    <string name="settings_delete_mode">When you delete</string>
+    <string name="settings_delete_mode_summary">Move to the trash, ask each time, or delete permanently</string>
+    <string name="settings_delete_mode_trash">Move to trash</string>
+    <string name="settings_delete_mode_ask">Ask every time</string>
+    <string name="settings_delete_mode_permanent">Delete permanently</string>
+    <string name="settings_delete_wait">Pause before permanent delete</string>
+    <string name="settings_delete_wait_summary">A short countdown so you can change your mind. Turn off for faster deleting.</string>
+    <string name="settings_section_backup">Backup</string>
+    <string name="settings_design_backup">Export and import designs</string>
+    <string name="settings_design_backup_summary">Save your look, grid and viewer settings to a file. Security and delete settings are not included.</string>
+    <string name="settings_design_export">Export</string>
+    <string name="settings_design_import">Import</string>
+    <string name="settings_design_exported">Designs saved</string>
+    <string name="settings_design_imported">Designs applied</string>
+    <string name="settings_design_failed">That file could not be used</string>
 </resources>

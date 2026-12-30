@@ -23,6 +23,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -135,9 +138,31 @@ fun MediaMutationDialogs(
             } }, confirmButton = { TextButton(onClick = model::dismiss) { Text(stringResource(R.string.browse_mutation_done)) } })
         return
     }
+    if (state is MediaMutationState.Choose) {
+        val count = (state as? MediaMutationState.Choose)?.keys?.size ?: return
+        AlertDialog(
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
+            onDismissRequest = model::dismiss,
+            title = { Text(pluralStringResource(R.plurals.browse_delete_choose_title, count, numbers.format(count))) },
+            text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onClick = { model.choose(permanent = false) },
+                    modifier = Modifier.fillMaxWidth().testTag("mutation-choose-trash")) {
+                    Text(stringResource(R.string.browse_delete_choose_trash))
+                }
+                Button(onClick = { model.choose(permanent = true) },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError),
+                    modifier = Modifier.fillMaxWidth().testTag("mutation-choose-permanent")) {
+                    Text(stringResource(R.string.browse_permanent_delete))
+                }
+            } },
+            confirmButton = { TextButton(onClick = model::dismiss) { Text(stringResource(R.string.browse_delete_choose_cancel)) } },
+        )
+        return
+    }
     val review = state as? MediaMutationState.Review
     val delete = review?.review?.action == MutationAction.PERMANENT_DELETE && review.review.items.isNotEmpty()
-    val remaining = if (delete) rememberDeleteCountdown(requireNotNull(review)) else 0
+    val remaining = if (delete && review?.waits == true) rememberDeleteCountdown(requireNotNull(review)) else 0
     val action = when (val current = state) {
         is MediaMutationState.Checking -> current.action
         is MediaMutationState.Review -> current.review.action

@@ -171,4 +171,19 @@
     <string name="settings_tab_pill">بيضوي</string>
     <string name="settings_tab_rounded">مستدير</string>
     <string name="settings_tab_square">مربع</string>
+    <string name="settings_delete_mode">عند الحذف</string>
+    <string name="settings_delete_mode_summary">النقل إلى المهملات أو السؤال كل مرة أو الحذف نهائيًا</string>
+    <string name="settings_delete_mode_trash">نقل إلى المهملات</string>
+    <string name="settings_delete_mode_ask">اسأل كل مرة</string>
+    <string name="settings_delete_mode_permanent">حذف نهائي</string>
+    <string name="settings_delete_wait">مهلة قبل الحذف النهائي</string>
+    <string name="settings_delete_wait_summary">عد تنازلي قصير لتتمكن من التراجع. أوقفه لحذف أسرع.</string>
+    <string name="settings_section_backup">النسخ الاحتياطي</string>
+    <string name="settings_design_backup">تصدير واستيراد التصاميم</string>
+    <string name="settings_design_backup_summary">احفظ إعدادات المظهر والشبكة والعارض في ملف. لا تشمل إعدادات الأمان والحذف.</string>
+    <string name="settings_design_export">تصدير</string>
+    <string name="settings_design_import">استيراد</string>
+    <string name="settings_design_exported">تم حفظ التصاميم</string>
+    <string name="settings_design_imported">تم تطبيق التصاميم</string>
+    <string name="settings_design_failed">تعذر استخدام هذا الملف</string>
 </resources>

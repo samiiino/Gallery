@@ -160,6 +160,7 @@ enum class AppToggle(val key: String, val default: Boolean) {
     FILE_NAMES("file_names", false),
     SELECTION_HAPTICS("selection_haptics", true),
     TILE_BORDER("tile_border", false),
+    DELETE_WAIT("delete_wait", true),
 }
 
 /** How long the app may stay in the background before it asks to be unlocked again. */
@@ -266,6 +267,10 @@ enum class DayRadius(val dp: Float) { SMALL(10f), MEDIUM(20f), LARGE(32f) }
 @Serializable
 enum class TabShape(val percent: Int) { PILL(50), ROUNDED(30), SQUARE(12) }
 
+/** What the trash button does: move to the trash, ask, or delete for good. */
+@Serializable
+enum class DeleteMode { TRASH, ASK, PERMANENT }
+
 @Serializable
 enum class AppChoice(val key: String, val default: Enum<*>) {
     VIDEO_START("video_start", VideoStart.TAP),
@@ -297,6 +302,7 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     CHECK_POSITION("check_position", CheckPosition.TOP_END),
     DAY_GROUP_RADIUS("day_group_radius", DayRadius.MEDIUM),
     TAB_SHAPE("tab_shape", TabShape.PILL),
+    DELETE_MODE("delete_mode", DeleteMode.TRASH),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -373,6 +379,7 @@ data class AppPreferences(
     val checkPosition: CheckPosition get() = choice(AppChoice.CHECK_POSITION) as CheckPosition
     val dayGroupRadius: DayRadius get() = choice(AppChoice.DAY_GROUP_RADIUS) as DayRadius
     val tabShape: TabShape get() = choice(AppChoice.TAB_SHAPE) as TabShape
+    val deleteMode: DeleteMode get() = choice(AppChoice.DELETE_MODE) as DeleteMode
 
     fun timelineGridColumns(profile: TimelineGridProfile): TimelineGridColumnChoice = when (profile) {
         TimelineGridProfile.COMPACT -> compactTimelineGridColumns

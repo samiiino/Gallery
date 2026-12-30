@@ -19,4 +19,14 @@
         <item quantity="many">ستظهر مجددًا في المخطط الزمني وفي ألبوماتها.</item>
         <item quantity="other">ستظهر مجددًا في المخطط الزمني وفي ألبوماتها.</item>
     </plurals>
+    <string name="browse_delete_choose_trash">نقل إلى المهملات</string>
+    <string name="browse_delete_choose_cancel">إلغاء</string>
+    <plurals name="browse_delete_choose_title">
+        <item quantity="zero">حذف %1$s عنصر؟</item>
+        <item quantity="one">حذف %1$s عنصر؟</item>
+        <item quantity="two">حذف %1$s عنصر؟</item>
+        <item quantity="few">حذف %1$s عناصر؟</item>
+        <item quantity="many">حذف %1$s عنصرًا؟</item>
+        <item quantity="other">حذف %1$s عنصر؟</item>
+    </plurals>
 </resources>

@@ -17,6 +17,8 @@ import com.samiiino.gallery.library.MutationOperation
 import com.samiiino.gallery.library.MutationPhase
 import com.samiiino.gallery.library.MutationReview
 import com.samiiino.gallery.library.Pins
+import com.samiiino.gallery.preferences.AppToggle
+import com.samiiino.gallery.preferences.DeleteMode
 import com.samiiino.gallery.preferences.PreferenceLoadState
 import com.samiiino.gallery.preferences.PreferenceStore
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -37,6 +39,7 @@ internal sealed interface MediaMutationState {
     data object Idle : MediaMutationState
     data object History : MediaMutationState
     data class Checking(val action: MutationAction) : MediaMutationState
+    data class Choose(val keys: List<MediaKey>) : MediaMutationState
     data class Review(
         val review: MutationReview,
         val sequence: Long,
@@ -45,6 +48,7 @@ internal sealed interface MediaMutationState {
         val dontAskAgain: Boolean = false,
         val pinned: Int = 0,
         val unpin: Boolean = false,
+        val waits: Boolean = true,
     ) : MediaMutationState
     data class Failure(val action: MutationAction, val keys: List<MediaKey>, val reason: MutationFailure) : MediaMutationState
     data class Operation(val operation: MutationOperation) : MediaMutationState
@@ -81,6 +85,12 @@ class MediaMutationViewModel @Inject constructor(
     private val confirmTrash = preferences.state
         .mapNotNull { (it as? PreferenceLoadState.Ready)?.preferences?.confirmTrash }
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    private val deleteMode = preferences.state
+        .mapNotNull { (it as? PreferenceLoadState.Ready)?.preferences?.deleteMode }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, DeleteMode.TRASH)
+    private val deleteWait = preferences.state
+        .mapNotNull { (it as? PreferenceLoadState.Ready)?.preferences?.isOn(AppToggle.DELETE_WAIT) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     init {
         savedState.get<String>(OPERATION)?.let { OperationId.create(it).getOrNull() }?.let { observe(it, false) }
@@ -89,10 +99,26 @@ class MediaMutationViewModel @Inject constructor(
     fun review(action: MutationAction, items: List<MediaTile>) {
         if (state.value != MediaMutationState.Idle || completion.value != null || items.isEmpty()) return
         knownNames = items.associate { it.key to it.displayName }
-        prepare(action, items.map { it.key }.distinct())
+        val keys = items.map { it.key }.distinct()
+        when {
+            action != MutationAction.TRASH || deleteMode.value == DeleteMode.TRASH -> prepare(action, keys)
+            deleteMode.value == DeleteMode.PERMANENT -> prepare(MutationAction.PERMANENT_DELETE, keys)
+            else -> mutableState.value = MediaMutationState.Choose(keys)
+        }
     }
 
-    private fun prepare(action: MutationAction, keys: List<MediaKey>, requireReview: Boolean = false) {
+    internal fun choose(permanent: Boolean) {
+        val current = state.value as? MediaMutationState.Choose ?: return
+        if (permanent) prepare(MutationAction.PERMANENT_DELETE, current.keys)
+        else prepare(MutationAction.TRASH, current.keys, chosen = true)
+    }
+
+    private fun prepare(
+        action: MutationAction,
+        keys: List<MediaKey>,
+        requireReview: Boolean = false,
+        chosen: Boolean = false,
+    ) {
         work?.cancel()
         observing?.cancel()
         allowConsent = false
@@ -105,12 +131,12 @@ class MediaMutationViewModel @Inject constructor(
                 }
                 is Either.Right -> {
                     val review = result.value
-                    val pinned = if (action == MutationAction.TRASH) pinnedCount(review.items.map { it.key }) else 0
+                    val pinned = if (action != MutationAction.RESTORE) pinnedCount(review.items.map { it.key }) else 0
                     if (sequence != request) return@launch
-                    val asks = confirmTrash.value
+                    val asks = !chosen && confirmTrash.value
                     mutableState.value = MediaMutationState.Review(review, request, knownNames,
                         offersOptOut = asks && pinned == 0 && mutationOffersOptOut(action, review.items.size, review.rejected.size),
-                        pinned = pinned ?: 0, unpin = pinned != 0)
+                        pinned = pinned ?: 0, unpin = pinned != 0, waits = deleteWait.value)
                     if (!requireReview && pinned == 0 && !mutationNeedsReview(action, review.items.size, review.rejected.size, asks)) confirm()
                 }
             }

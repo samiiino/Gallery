@@ -36,6 +36,8 @@ data class ViewerOpeningState(
     val failed: Boolean = false,
 )
 
+private const val HANDOFF_WAIT_MS = 200L
+
 @HiltViewModel
 class ViewerOpeningViewModel @Inject constructor(private val images: PreviewLoader) : ViewModel() {
     private val mutableState = MutableStateFlow(ViewerOpeningState())
@@ -76,9 +78,17 @@ class ViewerOpeningViewModel @Inject constructor(private val images: PreviewLoad
                 mutableState.value = pending.copy(ready = true)
             }
         }
-        deadline = viewModelScope.launch { delay(10_000); fail(generation, pending) }
+        // A quick decode is handed to the viewer. A slow one must not hold up the tap: open now
+        // and let the viewer load the photo itself.
+        deadline = viewModelScope.launch { delay(HANDOFF_WAIT_MS); openWithoutHandoff(generation, pending) }
         work?.start()
         return null
+    }
+
+    private fun openWithoutHandoff(generation: Long, pending: ViewerOpeningState) {
+        if (generation != epoch || !foreground || launched || state.value.ready) return
+        work?.cancel()
+        mutableState.value = pending.copy(ready = true)
     }
 
     fun takePrepared(): ViewerLaunch? {

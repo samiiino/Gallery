@@ -1,6 +1,18 @@
 package com.samiiino.gallery.feature.settings
 
 import android.text.BidiFormatter
+import org.json.JSONObject
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import java.io.IOException
+import com.samiiino.gallery.preferences.DesignBackup
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import android.widget.Toast
+import android.net.Uri
+import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -175,6 +187,43 @@ internal class SettingsPageViewModel @Inject constructor(
             }
         }
     }
+
+    fun designText(): String? = state.value.preferences?.let(DesignBackup::encode)
+
+    fun importDesign(design: JSONObject, onDone: (Boolean) -> Unit) {
+        viewModelScope.launch { onDone(DesignBackup.apply(design, store) is Either.Right) }
+    }
+}
+
+private const val DESIGN_FILE_NAME = "gallery-design.json"
+
+private suspend fun writeDesign(context: Context, uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
+    try {
+        context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } != null
+    } catch (_: IOException) {
+        false
+    } catch (_: SecurityException) {
+        false
+    }
+}
+
+private suspend fun readDesign(context: Context, uri: Uri): String? = withContext(Dispatchers.IO) {
+    try {
+        context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
+            val buffer = CharArray(DesignBackup.MAX_CHARS + 1)
+            var length = 0
+            while (length < buffer.size) {
+                val count = reader.read(buffer, length, buffer.size - length)
+                if (count < 0) break
+                length += count
+            }
+            String(buffer, 0, length)
+        }
+    } catch (_: IOException) {
+        null
+    } catch (_: SecurityException) {
+        null
+    }
 }
 
 @Composable
@@ -187,6 +236,29 @@ fun SettingsPageRoute(
     val model: SettingsPageViewModel = viewModel(factory = hiltViewModelFactory)
     val workflow by model.state.collectAsStateWithLifecycle()
     val preferences = workflow.preferences
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    fun announce(message: Int) = Toast.makeText(context.applicationContext, message, Toast.LENGTH_SHORT).show()
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        val text = model.designText()
+        if (uri != null && text != null) scope.launch {
+            announce(
+                if (writeDesign(context, uri, text)) R.string.settings_design_exported
+                else R.string.settings_design_failed,
+            )
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val design = readDesign(context, uri)?.let(DesignBackup::decode)
+            if (design == null) announce(R.string.settings_design_failed)
+            else model.importDesign(design) { applied ->
+                announce(if (applied) R.string.settings_design_imported else R.string.settings_design_failed)
+            }
+        }
+    }
     if (preferences == null) {
         Column(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
             SettingsHeader(
@@ -259,6 +331,8 @@ fun SettingsPageRoute(
             onSetToggle = model::setToggle,
             onSelectChoice = model::selectChoice,
             onSetDoubleTap = model::setDoubleTap,
+            onExportDesign = { exportLauncher.launch(DESIGN_FILE_NAME) },
+            onImportDesign = { importLauncher.launch(arrayOf("*/*")) },
             onRetry = model::retry,
         ),
     )

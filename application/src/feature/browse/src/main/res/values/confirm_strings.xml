@@ -11,4 +11,10 @@
         <item quantity="one">It shows again in the Timeline and its album.</item>
         <item quantity="other">They show again in the Timeline and their albums.</item>
     </plurals>
+    <string name="browse_delete_choose_trash">Move to trash</string>
+    <string name="browse_delete_choose_cancel">Cancel</string>
+    <plurals name="browse_delete_choose_title">
+        <item quantity="one">Delete %1$s item?</item>
+        <item quantity="other">Delete %1$s items?</item>
+    </plurals>
 </resources>

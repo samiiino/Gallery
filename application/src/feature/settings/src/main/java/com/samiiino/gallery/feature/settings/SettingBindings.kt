@@ -23,6 +23,7 @@ import com.samiiino.gallery.preferences.AppLockTimeout
 import com.samiiino.gallery.preferences.PerformanceMode
 import com.samiiino.gallery.preferences.TransitionStyle
 import com.samiiino.gallery.preferences.AppToggle
+import com.samiiino.gallery.preferences.DeleteMode
 import com.samiiino.gallery.preferences.DoubleTapZoom
 import com.samiiino.gallery.preferences.MemoryPhotoTime
 import com.samiiino.gallery.preferences.PinnedMarker
@@ -38,6 +39,7 @@ import com.samiiino.gallery.preferences.VideoStart
 
 internal val SettingTarget.toggle: AppToggle?
     get() = when (this) {
+        SettingTarget.DELETE_WAIT -> AppToggle.DELETE_WAIT
         SettingTarget.ROOT_SWIPE -> AppToggle.ROOT_SWIPE
         SettingTarget.MEDIA_BADGES -> AppToggle.MEDIA_BADGES
         SettingTarget.TILE_BORDER -> AppToggle.TILE_BORDER
@@ -73,6 +75,7 @@ internal val SettingTarget.toggle: AppToggle?
 
 internal val SettingTarget.choice: AppChoice?
     get() = when (this) {
+        SettingTarget.DELETE_MODE -> AppChoice.DELETE_MODE
         SettingTarget.START_PAGE -> AppChoice.START_PAGE
         SettingTarget.VIDEO_START -> AppChoice.VIDEO_START
         SettingTarget.VIDEO_RESUME -> AppChoice.VIDEO_RESUME
@@ -107,6 +110,9 @@ internal val SettingTarget.choice: AppChoice?
 
 @StringRes
 internal fun choiceLabel(value: Enum<*>): Int = when (value) {
+    DeleteMode.TRASH -> R.string.settings_delete_mode_trash
+    DeleteMode.ASK -> R.string.settings_delete_mode_ask
+    DeleteMode.PERMANENT -> R.string.settings_delete_mode_permanent
     VideoStart.TAP -> R.string.settings_video_start_tap
     VideoStart.AUTOPLAY_MUTED -> R.string.settings_video_start_muted
     VideoStart.AUTOPLAY_SOUND -> R.string.settings_video_start_sound

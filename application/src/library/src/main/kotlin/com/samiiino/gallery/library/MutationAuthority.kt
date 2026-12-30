@@ -14,8 +14,21 @@ import com.samiiino.gallery.library.db.MutationItemEntity
 import com.samiiino.gallery.library.db.advanceExactCommits
 import com.samiiino.gallery.library.db.applyExactCommits
 import javax.inject.Inject
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 
 internal const val MUTATION_VERIFY_CHUNK = 200
+private const val MUTATION_PARALLELISM = 8
+
+/** Permanent delete works from the library as well as from the trash. */
+private fun MutationAction.accepts(trashed: Boolean): Boolean = when (this) {
+    MutationAction.TRASH -> !trashed
+    MutationAction.RESTORE -> trashed
+    MutationAction.PERMANENT_DELETE -> true
+}
 
 internal class MutationAuthority @Inject constructor(
     private val database: LibraryDatabase,
@@ -25,32 +38,77 @@ internal class MutationAuthority @Inject constructor(
     private val gates: VolumeGateRegistry,
 ) {
     suspend fun source(action: MutationAction, key: MediaKey): Either<MutationSourceFailure, MutationSource> =
-        gates.withVolume(key.volumeName) {
-            val scope = permissions.currentScope()
-            val projection = database.libraryDao().readPublishedProjection()
-                ?: return@withVolume rejected(MutationReason.PROVIDER_UNAVAILABLE)
-            if (scope != projection.scope || !scope.allows(key.kind)) {
-                return@withVolume rejected(MutationReason.PERMISSION_LOST)
+        sources(action, listOf(key)).single()
+
+    /**
+     * Validates many keys at once, in order. Each chunk of one volume takes the gate and reads the
+     * fences once, then queries the items side by side, so large selections don't cost several
+     * provider round trips per item.
+     */
+    suspend fun sources(
+        action: MutationAction,
+        keys: List<MediaKey>,
+    ): List<Either<MutationSourceFailure, MutationSource>> {
+        val results = arrayOfNulls<Either<MutationSourceFailure, MutationSource>>(keys.size)
+        keys.withIndex().groupBy { it.value.volumeName }.forEach { (volume, grouped) ->
+            grouped.chunked(MUTATION_VERIFY_CHUNK).forEach { chunk ->
+                val checked = gates.withVolume(volume) { sourceChunk(action, volume, chunk.map { it.value }) }
+                chunk.forEachIndexed { offset, entry -> results[entry.index] = checked[offset] }
             }
-            if (key.volumeName !in mounts.currentSpecificVolumes()) return@withVolume rejected(MutationReason.VOLUME_UNAVAILABLE)
-            val checkpoint = projection.checkpoints.firstOrNull { it.volumeName == key.volumeName }
-                ?: return@withVolume rejected(MutationReason.PROVIDER_UNAVAILABLE)
-            if (!checkpoint.isTimelineReady(projection.accessEpoch)) {
-                return@withVolume rejected(MutationReason.PROVIDER_UNAVAILABLE)
-            }
-            val exact = readStable(key, checkpoint.opaqueVersion)
-            if (exact is Either.Left) return@withVolume rejected(exact.value)
-            val read = (exact as Either.Right).value
-            val row = read.row ?: return@withVolume rejected(MutationReason.ITEM_MISSING)
-            if (!row.matches(key) || row.isPending || row.isTrashed != (action != MutationAction.TRASH)) {
-                return@withVolume rejected(MutationReason.SOURCE_CHANGED)
-            }
-            if (permissions.currentScope() != scope ||
-                key.volumeName !in mounts.currentSpecificVolumes() ||
-                database.libraryDao().accessState()?.accessEpoch != projection.accessEpoch
-            ) return@withVolume rejected(MutationReason.SOURCE_CHANGED)
-            Either.Right(MutationSource(key, row, read.fence.opaqueVersion, projection.accessEpoch, scope.images.name, scope.videos.name))
         }
+        return results.map { requireNotNull(it) }
+    }
+
+    private suspend fun sourceChunk(
+        action: MutationAction,
+        volume: String,
+        keys: List<MediaKey>,
+    ): List<Either<MutationSourceFailure, MutationSource>> {
+        fun all(reason: MutationReason) = keys.map { rejected(reason) }
+        val scope = permissions.currentScope()
+        val projection = database.libraryDao().readPublishedProjection()
+            ?: return all(MutationReason.PROVIDER_UNAVAILABLE)
+        if (scope != projection.scope) return all(MutationReason.PERMISSION_LOST)
+        if (volume !in mounts.currentSpecificVolumes()) return all(MutationReason.VOLUME_UNAVAILABLE)
+        val checkpoint = projection.checkpoints.firstOrNull { it.volumeName == volume }
+            ?: return all(MutationReason.PROVIDER_UNAVAILABLE)
+        if (!checkpoint.isTimelineReady(projection.accessEpoch)) return all(MutationReason.PROVIDER_UNAVAILABLE)
+        val before = mediaStore.currentFence(setOf(volume)).getOrNull()?.volumes?.get(volume)
+            ?: return all(MutationReason.PROVIDER_UNAVAILABLE)
+        if (before.opaqueVersion != checkpoint.opaqueVersion) return all(MutationReason.SOURCE_CHANGED)
+        val rows = concurrently(keys) { key -> if (scope.allows(key.kind)) mediaStore.queryExact(key) else null }
+        val after = mediaStore.currentFence(setOf(volume)).getOrNull()?.volumes?.get(volume)
+            ?: return all(MutationReason.PROVIDER_UNAVAILABLE)
+        if (after.opaqueVersion != checkpoint.opaqueVersion || after.generation < before.generation) {
+            return all(MutationReason.SOURCE_CHANGED)
+        }
+        if (permissions.currentScope() != scope ||
+            volume !in mounts.currentSpecificVolumes() ||
+            database.libraryDao().accessState()?.accessEpoch != projection.accessEpoch
+        ) return all(MutationReason.SOURCE_CHANGED)
+        return keys.mapIndexed { index, key ->
+            val exact = rows[index]
+            when {
+                exact == null -> rejected(MutationReason.PERMISSION_LOST)
+                exact is Either.Left -> rejected(exact.value.reason())
+                else -> {
+                    val row = (exact as Either.Right).value
+                    when {
+                        row == null -> rejected(MutationReason.ITEM_MISSING)
+                        !row.matches(key) || row.isPending || !action.accepts(row.isTrashed) ->
+                            rejected(MutationReason.SOURCE_CHANGED)
+                        else -> Either.Right(MutationSource(key, row, after.opaqueVersion, projection.accessEpoch,
+                            scope.images.name, scope.videos.name))
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun <T, R> concurrently(items: List<T>, block: suspend (T) -> R): List<R> = coroutineScope {
+        val permits = Semaphore(MUTATION_PARALLELISM)
+        items.map { async { permits.withPermit { block(it) } } }.awaitAll()
+    }
 
     private fun rejected(reason: MutationReason): Either.Left<MutationSourceFailure> = Either.Left(MutationSourceFailure(
         if (reason == MutationReason.SOURCE_CHANGED || reason == MutationReason.ITEM_MISSING) MutationFailure.SOURCE_CHANGED
@@ -80,7 +138,7 @@ internal class MutationAuthority @Inject constructor(
         knownTime: Long?,
         finish: (MutationItemEntity) -> MutationItemEntity,
     ): List<MutationItemEntity> = gates.withVolume(items.first().volumeName) {
-        val prepared = items.map { prepareVerify(action, it, knownTime) }
+        val prepared = concurrently(items) { prepareVerify(action, it, knownTime) }
         val commits = prepared.mapNotNull { it.commit }
         database.withTransaction {
             val outcomes = database.libraryDao().applyExactCommits(commits)
@@ -145,11 +203,7 @@ internal class MutationAuthority @Inject constructor(
             ?: return Either.Left(MutationReason.PROVIDER_UNAVAILABLE)
         if (before.opaqueVersion != version) return Either.Left(MutationReason.SOURCE_CHANGED)
         val exact = mediaStore.queryExact(key)
-        if (exact is Either.Left) return Either.Left(when (exact.value) {
-            is MediaStoreFailure.PermissionDenied -> MutationReason.PERMISSION_LOST
-            is MediaStoreFailure.StaleSnapshot -> MutationReason.SOURCE_CHANGED
-            else -> MutationReason.PROVIDER_UNAVAILABLE
-        })
+        if (exact is Either.Left) return Either.Left(exact.value.reason())
         val after = mediaStore.currentFence(setOf(key.volumeName)).getOrNull()?.volumes?.get(key.volumeName)
             ?: return Either.Left(MutationReason.PROVIDER_UNAVAILABLE)
         if (after.opaqueVersion != version || after.generation < before.generation) {
@@ -159,6 +213,12 @@ internal class MutationAuthority @Inject constructor(
     }
 
     private data class StableMutationRead(val row: StagedMedia?, val fence: VolumeFence)
+
+    private fun MediaStoreFailure.reason(): MutationReason = when (this) {
+        is MediaStoreFailure.PermissionDenied -> MutationReason.PERMISSION_LOST
+        is MediaStoreFailure.StaleSnapshot -> MutationReason.SOURCE_CHANGED
+        else -> MutationReason.PROVIDER_UNAVAILABLE
+    }
 }
 
 internal fun classifyMutation(

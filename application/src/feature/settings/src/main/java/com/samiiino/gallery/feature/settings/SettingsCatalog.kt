@@ -58,6 +58,24 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_confirm_trash,
         ),
         SettingCatalogItem(
+            target = SettingTarget.DELETE_MODE,
+            titleResource = R.string.settings_delete_mode,
+            summaryResource = R.string.settings_delete_mode_summary,
+            keywordsResource = R.string.settings_keywords_confirm_trash,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.DELETE_WAIT,
+            titleResource = R.string.settings_delete_wait,
+            summaryResource = R.string.settings_delete_wait_summary,
+            keywordsResource = R.string.settings_keywords_confirm_trash,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.DESIGN_BACKUP,
+            titleResource = R.string.settings_design_backup,
+            summaryResource = R.string.settings_design_backup_summary,
+            keywordsResource = R.string.settings_keywords_theme,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.THEME,
             titleResource = R.string.settings_theme,
             summaryResource = R.string.settings_theme_summary,
@@ -462,7 +480,8 @@ internal object SettingsCatalog {
     )
 
     private val pageOrder = mapOf(
-        SettingsPage.GENERAL to listOf(SettingTarget.APP_LANGUAGE, SettingTarget.CONFIRM_TRASH, SettingTarget.PERFORMANCE_MODE),
+        SettingsPage.GENERAL to listOf(SettingTarget.APP_LANGUAGE, SettingTarget.CONFIRM_TRASH, SettingTarget.DELETE_MODE,
+            SettingTarget.DELETE_WAIT, SettingTarget.PERFORMANCE_MODE),
         SettingsPage.SECURITY to listOf(
             SettingTarget.APP_LOCK,
             SettingTarget.LOCK_HIDE_PREVIEW,
@@ -482,6 +501,7 @@ internal object SettingsCatalog {
             SettingTarget.APP_CORNERS,
             SettingTarget.NAV_LABELS,
             SettingTarget.TAB_SHAPE,
+            SettingTarget.DESIGN_BACKUP,
         ),
         SettingsPage.BROWSING to listOf(
             SettingTarget.START_PAGE,

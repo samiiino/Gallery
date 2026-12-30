@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_welcome_title">مرحبًا بك في المعرض</string>
+    <string name="setup_welcome_message">صورك ومقاطعك، بسرعة وخصوصية. الإعداد يستغرق أقل من دقيقة.</string>
+    <string name="setup_offline_title">تبقى على هاتفك</string>
+    <string name="setup_offline_message">لا حساب ولا سحابة ولا رفع.</string>
+    <string name="setup_yours_title">اجعله على ذوقك</string>
+    <string name="setup_yours_message">غيّر الألوان والشبكات ومشغل الفيديو وأكثر.</string>
+    <string name="setup_access_title">السماح بالوصول</string>
+    <string name="setup_access_message">يحتاج المعرض إلى هذه الأذونات لعرض وسائطك وإدارتها.</string>
+    <string name="setup_media_title">الصور ومقاطع الفيديو</string>
+    <string name="setup_media_message">مطلوب لعرض مكتبتك.</string>
+    <string name="setup_manage_title">إدارة الوسائط</string>
+    <string name="setup_manage_message">يتيح الحذف والاستعادة دون طلب من النظام في كل مرة.</string>
+    <string name="setup_allow">سماح</string>
+    <string name="setup_allowed">مسموح</string>
+    <string name="setup_app_settings">فتح إعدادات التطبيق</string>
+    <string name="setup_settings_unavailable">تعذر فتح إعدادات أندرويد</string>
+    <string name="setup_choices_title">تفضيلاتك</string>
+    <string name="setup_choices_message">يمكنك تغييرها لاحقًا من الإعدادات.</string>
+    <string name="setup_theme">المظهر</string>
+    <string name="setup_theme_system">النظام</string>
+    <string name="setup_theme_light">فاتح</string>
+    <string name="setup_theme_dark">داكن</string>
+    <string name="setup_delete">عند الحذف</string>
+    <string name="setup_delete_trash">نقل إلى المهملات</string>
+    <string name="setup_delete_ask">اسأل كل مرة</string>
+    <string name="setup_delete_permanent">حذف نهائي</string>
+    <string name="setup_import">استيراد تصميم محفوظ</string>
+    <string name="setup_imported">تم تطبيق التصاميم</string>
+    <string name="setup_import_failed">تعذر استخدام هذا الملف</string>
+    <string name="setup_done_title">كل شيء جاهز</string>
+    <string name="setup_done_message">اضغط مطولًا على صورة ثم اسحب لتحديد عدة عناصر.</string>
+    <string name="setup_start">ابدأ</string>
+    <string name="setup_continue">متابعة</string>
+    <string name="setup_skip">تخطي الآن</string>
+    <string name="setup_open">فتح المعرض</string>
+    <string name="setup_back">رجوع</string>
+</resources>
