@@ -92,6 +92,8 @@ internal fun TimelineGrid(
     val currentContent by rememberUpdatedState(content)
     val currentLayout by rememberUpdatedState(localLayout)
     val locale = LocalConfiguration.current.locales[0]
+    val zoneId = ZoneId.systemDefault()
+    val dayLabelFormatter = remember(locale, zoneId) { TimelineDayLabelFormatter(locale, zoneId) }
     val layoutDirection = LocalLayoutDirection.current
     var provisionalColumns by remember { mutableStateOf<Int?>(null) }
     var densityGeneration by remember { mutableLongStateOf(0L) }
@@ -147,14 +149,14 @@ internal fun TimelineGrid(
             }
         }
         var prepared by remember { mutableStateOf<TimelineNavigation?>(null) }
-        LaunchedEffect(index, direction, columns, edge, constraints.maxHeight, density, bottom, top, gap, locale, headerStyle, grouped, gutter, width, headerHeightCache) {
+        LaunchedEffect(index, direction, columns, edge, constraints.maxHeight, density, bottom, top, gap, locale, headerStyle, grouped, gutter, width, headerHeightCache, dayLabelFormatter) {
             if (index == null || index.size == 0) return@LaunchedEffect
             prepared = withContext(Dispatchers.Default) {
                 val heights = if (!grouped) null else IntArray(index.size) { displayDay ->
                     ensureActive()
                     val day = if (direction == TimelineDirection.NEWEST_FIRST) index.size - 1 - displayDay else displayDay
                     headerHeightCache.height(
-                        dayLabel(index.epochDay(day), locale, today, yesterday),
+                        dayLabelFormatter.label(index.epochDay(day), today, yesterday),
                         width, density.density, density.fontScale, header,
                     )
                 }
