@@ -2,6 +2,7 @@ package com.samiiino.gallery.integration
 
 import com.samiiino.gallery.feature.browse.gridStyle
 import com.samiiino.gallery.feature.browse.LocalGridStyle
+import com.samiiino.gallery.feature.browse.DragSelectHost
 import android.text.BidiFormatter
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -348,6 +349,7 @@ internal fun AppShell(
             color = MaterialTheme.colorScheme.background,
             contentColor = MaterialTheme.colorScheme.onBackground,
         ) {
+            DragSelectHost(Modifier.fillMaxSize()) {
             BoxWithConstraints(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = AbsoluteAlignment.TopLeft,
@@ -501,6 +503,7 @@ internal fun AppShell(
             }
         }
         }
+            }
         viewer.opening()
         com.samiiino.gallery.feature.browse.MediaShareDialogs(sharing)
         com.samiiino.gallery.feature.browse.MediaDetailsSheet(details)

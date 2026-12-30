@@ -8,6 +8,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -126,7 +129,12 @@ private fun LockScreen(onUnlock: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(painterResource(R.drawable.gallery_launcher_foreground_base), contentDescription = null, Modifier.size(160.dp))
+            Box(Modifier.size(128.dp).clip(RoundedCornerShape(36.dp))) {
+                Image(painterResource(R.drawable.gallery_launcher_background), contentDescription = null,
+                    Modifier.fillMaxSize())
+                Image(painterResource(R.drawable.gallery_launcher_foreground_base), contentDescription = null,
+                    Modifier.fillMaxSize().graphicsLayer { scaleX = 1.35f; scaleY = 1.35f })
+            }
             Text(stringResource(R.string.gallery_app_lock_title), style = MaterialTheme.typography.headlineSmall)
             Button(onClick = onUnlock) { Text(stringResource(R.string.gallery_app_lock_button)) }
         }
