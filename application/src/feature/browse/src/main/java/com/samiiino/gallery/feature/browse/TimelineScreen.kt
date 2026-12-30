@@ -332,6 +332,10 @@ internal fun TimelineSkeletonGrid(
 
 @Composable
 internal fun TimelineDayHeader(epochDay: Long, locale: Locale, modifier: Modifier = Modifier) {
+    val zoneId = ZoneId.systemDefault()
+    val formatter = remember(locale, zoneId) { TimelineDayLabelFormatter(locale, zoneId) }
+    val today = stringResource(R.string.browse_timeline_today)
+    val yesterday = stringResource(R.string.browse_timeline_yesterday)
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -341,12 +345,7 @@ internal fun TimelineDayHeader(epochDay: Long, locale: Locale, modifier: Modifie
             else Alignment.CenterStart,
     ) {
         Text(
-            text = dayLabel(
-                epochDay,
-                locale,
-                stringResource(R.string.browse_timeline_today),
-                stringResource(R.string.browse_timeline_yesterday),
-            ),
+            text = formatter.label(epochDay, today, yesterday),
             style = timelineDayHeaderStyle(),
             modifier = Modifier.semantics { heading() },
         )
