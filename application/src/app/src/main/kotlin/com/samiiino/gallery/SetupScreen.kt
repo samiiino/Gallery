@@ -159,8 +159,8 @@ internal fun SetupScreen(
                         2 -> Choices(preferences, store)
                         else -> Heading(
                             Icons.Rounded.CheckCircle,
-                            stringResource(R.string.setup_done_title),
-                            stringResource(R.string.setup_done_message),
+                            stringResource(R.string.gallery_setup_done_title),
+                            stringResource(R.string.gallery_setup_done_message),
                         )
                     }
                 }
@@ -173,17 +173,17 @@ internal fun SetupScreen(
                 Text(
                     stringResource(
                         when {
-                            page == 0 -> R.string.setup_start
-                            page == PAGES - 1 -> R.string.setup_open
-                            missing -> R.string.setup_skip
-                            else -> R.string.setup_continue
+                            page == 0 -> R.string.gallery_setup_start
+                            page == PAGES - 1 -> R.string.gallery_setup_open
+                            missing -> R.string.gallery_setup_skip
+                            else -> R.string.gallery_setup_continue
                         },
                     ),
                     style = MaterialTheme.typography.titleMedium,
                 )
             }
             TextButton(onClick = { page-- }, enabled = page > 0) {
-                if (page > 0) Text(stringResource(R.string.setup_back))
+                if (page > 0) Text(stringResource(R.string.gallery_setup_back))
             }
         }
     }
@@ -247,15 +247,15 @@ private fun CardTitle(icon: ImageVector, title: String, message: String) {
 
 @Composable
 private fun Welcome() {
-    Heading(Icons.Rounded.PhotoLibrary, stringResource(R.string.setup_welcome_title),
-        stringResource(R.string.setup_welcome_message))
+    Heading(Icons.Rounded.PhotoLibrary, stringResource(R.string.gallery_setup_welcome_title),
+        stringResource(R.string.gallery_setup_welcome_message))
     SetupCard {
-        CardTitle(Icons.Rounded.Lock, stringResource(R.string.setup_offline_title),
-            stringResource(R.string.setup_offline_message))
+        CardTitle(Icons.Rounded.Lock, stringResource(R.string.gallery_setup_offline_title),
+            stringResource(R.string.gallery_setup_offline_message))
     }
     SetupCard {
-        CardTitle(Icons.Rounded.Tune, stringResource(R.string.setup_yours_title),
-            stringResource(R.string.setup_yours_message))
+        CardTitle(Icons.Rounded.Tune, stringResource(R.string.gallery_setup_yours_title),
+            stringResource(R.string.gallery_setup_yours_message))
     }
 }
 
@@ -274,16 +274,16 @@ private fun Permissions(mediaGranted: Boolean, manageGranted: Boolean, onResult:
         try {
             manageLauncher.launch(Intent(action, Uri.fromParts("package", context.packageName, null)))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, R.string.setup_settings_unavailable, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, R.string.gallery_setup_settings_unavailable, Toast.LENGTH_LONG).show()
         } catch (_: SecurityException) {
-            Toast.makeText(context, R.string.setup_settings_unavailable, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, R.string.gallery_setup_settings_unavailable, Toast.LENGTH_LONG).show()
         }
     }
-    Heading(Icons.Rounded.VerifiedUser, stringResource(R.string.setup_access_title),
-        stringResource(R.string.setup_access_message))
+    Heading(Icons.Rounded.VerifiedUser, stringResource(R.string.gallery_setup_access_title),
+        stringResource(R.string.gallery_setup_access_message))
     SetupCard {
-        CardTitle(Icons.Rounded.PhotoLibrary, stringResource(R.string.setup_media_title),
-            stringResource(R.string.setup_media_message))
+        CardTitle(Icons.Rounded.PhotoLibrary, stringResource(R.string.gallery_setup_media_title),
+            stringResource(R.string.gallery_setup_media_message))
         if (mediaGranted) Granted() else {
             FilledTonalButton(
                 onClick = {
@@ -291,19 +291,19 @@ private fun Permissions(mediaGranted: Boolean, manageGranted: Boolean, onResult:
                         setOf(MediaAccessKind.IMAGE, MediaAccessKind.VIDEO)))
                 },
                 modifier = Modifier.fillMaxWidth().testTag("setup-allow-media"),
-            ) { Text(stringResource(R.string.setup_allow)) }
+            ) { Text(stringResource(R.string.gallery_setup_allow)) }
             if (denied) TextButton(onClick = { open(Settings.ACTION_APPLICATION_DETAILS_SETTINGS) }) {
-                Text(stringResource(R.string.setup_app_settings))
+                Text(stringResource(R.string.gallery_setup_app_settings))
             }
         }
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) SetupCard {
-        CardTitle(Icons.Rounded.AutoDelete, stringResource(R.string.setup_manage_title),
-            stringResource(R.string.setup_manage_message))
+        CardTitle(Icons.Rounded.AutoDelete, stringResource(R.string.gallery_setup_manage_title),
+            stringResource(R.string.gallery_setup_manage_message))
         if (manageGranted) Granted() else FilledTonalButton(
             onClick = { open(Settings.ACTION_REQUEST_MANAGE_MEDIA) },
             modifier = Modifier.fillMaxWidth().testTag("setup-allow-manage"),
-        ) { Text(stringResource(R.string.setup_allow)) }
+        ) { Text(stringResource(R.string.gallery_setup_allow)) }
     }
 }
 
@@ -311,7 +311,7 @@ private fun Permissions(mediaGranted: Boolean, manageGranted: Boolean, onResult:
 private fun Granted() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-        Text(stringResource(R.string.setup_allowed), style = MaterialTheme.typography.labelLarge,
+        Text(stringResource(R.string.gallery_setup_allowed), style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary)
     }
 }
@@ -325,13 +325,13 @@ private fun Choices(preferences: AppPreferences, store: PreferenceStore) {
             val design = readSmallText(context, uri)?.let(DesignBackup::decode)
             val applied = design != null && DesignBackup.apply(design, store) is Either.Right
             Toast.makeText(context.applicationContext,
-                if (applied) R.string.setup_imported else R.string.setup_import_failed, Toast.LENGTH_SHORT).show()
+                if (applied) R.string.gallery_setup_imported else R.string.gallery_setup_import_failed, Toast.LENGTH_SHORT).show()
         }
     }
-    Heading(Icons.Rounded.Tune, stringResource(R.string.setup_choices_title),
-        stringResource(R.string.setup_choices_message))
+    Heading(Icons.Rounded.Tune, stringResource(R.string.gallery_setup_choices_title),
+        stringResource(R.string.gallery_setup_choices_message))
     SetupCard {
-        Text(stringResource(R.string.setup_theme), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.gallery_setup_theme), style = MaterialTheme.typography.titleMedium)
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             AppTheme.entries.forEachIndexed { index, theme ->
                 SegmentedButton(
@@ -340,16 +340,16 @@ private fun Choices(preferences: AppPreferences, store: PreferenceStore) {
                     shape = SegmentedButtonDefaults.itemShape(index, AppTheme.entries.size),
                 ) {
                     Text(stringResource(when (theme) {
-                        AppTheme.SYSTEM -> R.string.setup_theme_system
-                        AppTheme.LIGHT -> R.string.setup_theme_light
-                        AppTheme.DARK -> R.string.setup_theme_dark
+                        AppTheme.SYSTEM -> R.string.gallery_setup_theme_system
+                        AppTheme.LIGHT -> R.string.gallery_setup_theme_light
+                        AppTheme.DARK -> R.string.gallery_setup_theme_dark
                     }))
                 }
             }
         }
     }
     SetupCard {
-        Text(stringResource(R.string.setup_delete), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.gallery_setup_delete), style = MaterialTheme.typography.titleMedium)
         DeleteMode.entries.forEach { mode ->
             Row(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(
@@ -362,15 +362,15 @@ private fun Choices(preferences: AppPreferences, store: PreferenceStore) {
             ) {
                 RadioButton(selected = preferences.deleteMode == mode, onClick = null)
                 Text(stringResource(when (mode) {
-                    DeleteMode.TRASH -> R.string.setup_delete_trash
-                    DeleteMode.ASK -> R.string.setup_delete_ask
-                    DeleteMode.PERMANENT -> R.string.setup_delete_permanent
+                    DeleteMode.TRASH -> R.string.gallery_setup_delete_trash
+                    DeleteMode.ASK -> R.string.gallery_setup_delete_ask
+                    DeleteMode.PERMANENT -> R.string.gallery_setup_delete_permanent
                 }))
             }
         }
     }
     OutlinedButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.setup_import))
+        Text(stringResource(R.string.gallery_setup_import))
     }
 }
 
