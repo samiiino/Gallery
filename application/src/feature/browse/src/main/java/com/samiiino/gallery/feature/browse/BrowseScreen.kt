@@ -323,7 +323,7 @@ private fun <K : Any> SectionHeading(section: BrowseSection<K>) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(horizontal = GallerySpacing.md, vertical = GallerySpacing.sm).semantics { heading() },
     ) {
-        Text(isolate(section.heading), style = MaterialTheme.typography.titleMedium)
+        Text(isolate(section.heading), style = MaterialTheme.typography.titleMediumEmphasized)
         section.context?.let {
             Text(isolate(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -348,7 +348,7 @@ private fun <K : Any> BrowseGridEntry(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
             .browseEntryInteraction(entry, ordinal, focusRequester, callbacks, selectionActionLabel),
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column {
             Preview(entry, Modifier.fillMaxWidth().aspectRatio(1f))
