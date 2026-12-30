@@ -31,6 +31,7 @@ object DesignBackup {
             .put("version", 1)
             .put("theme", preferences.theme.name)
             .put("palette", preferences.palette.name)
+            .put("accent", preferences.accent)
             .put("navigation_animations", preferences.navigationAnimations)
             .put("albums_layout", preferences.albumsLayout.name)
             .put("folders_layout", preferences.foldersLayout.name)
@@ -54,6 +55,8 @@ object DesignBackup {
         val writes = mutableListOf<suspend () -> Either<PreferenceUpdateFailure, Unit>>()
         design.named<AppTheme>("theme")?.let { writes += { store.updateTheme(it) } }
         design.named<AppPalette>("palette")?.let { writes += { store.updatePalette(it) } }
+        // Written after the palette, which clears it.
+        (design.opt("accent") as? Int)?.let { writes += { store.updateAccent(it) } }
         (design.opt("navigation_animations") as? Boolean)?.let { writes += { store.updateNavigationAnimations(it) } }
         design.named<CollectionLayout>("albums_layout")?.let { writes += { store.updateAlbumsLayout(it) } }
         design.named<CollectionLayout>("folders_layout")?.let { writes += { store.updateFoldersLayout(it) } }

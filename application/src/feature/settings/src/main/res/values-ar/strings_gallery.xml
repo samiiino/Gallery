@@ -186,4 +186,16 @@
     <string name="settings_design_exported">تم حفظ التصاميم</string>
     <string name="settings_design_imported">تم تطبيق التصاميم</string>
     <string name="settings_design_failed">تعذر استخدام هذا الملف</string>
+    <string name="settings_accent">لون مخصص</string>
+    <string name="settings_accent_summary">اختر أي لون. اختيار لوحة من الأعلى يعيدها.</string>
+    <string name="settings_accent_hue">اللون</string>
+    <string name="settings_accent_vivid">التشبع</string>
+    <string name="settings_accent_off">استخدم اللوحة</string>
+    <string name="settings_app_icon">أيقونة التطبيق</string>
+    <string name="settings_app_icon_summary">قد يستغرق تحديث الشاشة الرئيسية لحظات، وقد تُزال اختصارات الأيقونة القديمة.</string>
+    <string name="settings_icon_stack">متراصة</string>
+    <string name="settings_icon_light">فاتحة</string>
+    <string name="settings_icon_tiles">مربعات</string>
+    <string name="settings_icon_frame">إطار</string>
+    <string name="settings_icon_peaks">قمم</string>
 </resources>

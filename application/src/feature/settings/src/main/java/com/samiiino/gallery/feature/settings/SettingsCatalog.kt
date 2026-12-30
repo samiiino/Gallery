@@ -88,6 +88,18 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_palette,
         ),
         SettingCatalogItem(
+            target = SettingTarget.ACCENT_COLOR,
+            titleResource = R.string.settings_accent,
+            summaryResource = R.string.settings_accent_summary,
+            keywordsResource = R.string.settings_keywords_palette,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.APP_ICON,
+            titleResource = R.string.settings_app_icon,
+            summaryResource = R.string.settings_app_icon_summary,
+            keywordsResource = R.string.settings_keywords_theme,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.NAVIGATION_ANIMATIONS,
             titleResource = R.string.settings_navigation_animations,
             summaryResource = R.string.settings_navigation_animations_summary,
@@ -490,6 +502,8 @@ internal object SettingsCatalog {
         SettingsPage.APPEARANCE to listOf(
             SettingTarget.THEME,
             SettingTarget.COLOR_PALETTE,
+            SettingTarget.ACCENT_COLOR,
+            SettingTarget.APP_ICON,
             SettingTarget.PURE_BLACK,
             SettingTarget.NAVIGATION_ANIMATIONS,
             SettingTarget.TRANSITION_STYLE,

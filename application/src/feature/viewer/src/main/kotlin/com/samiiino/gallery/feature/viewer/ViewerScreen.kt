@@ -136,6 +136,7 @@ fun ViewerScreen(
     onTogglePin: (() -> Unit)? = null,
     onWallpaper: ((com.samiiino.gallery.domain.media.MediaTile) -> Unit)? = null,
     onOpenInAlbum: ((com.samiiino.gallery.domain.media.MediaTile) -> Unit)? = null,
+    onPictureInPicture: ((com.samiiino.gallery.domain.media.MediaTile, Long, Float, Boolean) -> Unit)? = null,
     favorite: Boolean? = null,
     onToggleFavorite: (() -> Unit)? = null,
     guardHide: (com.samiiino.gallery.domain.media.MediaTile, hide: (onHidden: () -> Unit) -> Unit) -> Unit = { _, hide -> hide {} },
@@ -265,6 +266,16 @@ fun ViewerScreen(
             }
         },
         onLock = { locked = true; chrome = false },
+        onPictureInPicture = onPictureInPicture?.let { float ->
+            {
+                model.video?.let { engine ->
+                    engine.sample()
+                    val now = engine.state.value
+                    engine.pause()
+                    float(request.item, now.positionMs, now.speed, now.loop)
+                }
+            }
+        },
     )
     DisposableEffect(context) {
         val activity = context.findActivity()

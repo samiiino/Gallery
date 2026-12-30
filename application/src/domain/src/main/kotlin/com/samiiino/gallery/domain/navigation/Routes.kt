@@ -28,6 +28,8 @@ enum class SettingTarget(val page: SettingsPage) {
     APP_LANGUAGE(SettingsPage.GENERAL),
     THEME(SettingsPage.APPEARANCE),
     COLOR_PALETTE(SettingsPage.APPEARANCE),
+    ACCENT_COLOR(SettingsPage.APPEARANCE),
+    APP_ICON(SettingsPage.APPEARANCE),
     NAVIGATION_ANIMATIONS(SettingsPage.APPEARANCE),
     CONFIRM_TRASH(SettingsPage.GENERAL),
     DELETE_MODE(SettingsPage.GENERAL),

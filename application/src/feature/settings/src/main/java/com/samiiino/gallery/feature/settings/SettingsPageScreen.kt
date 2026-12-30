@@ -254,10 +254,26 @@ private fun SettingItem(
         SettingTarget.COLOR_PALETTE -> PaletteChoiceSection(
             title = stringResource(item.titleResource),
             choices = AppPalette.entries,
-            selected = state.palette,
+            selected = state.palette.takeIf { state.accent == 0 },
             enabled = enabled,
             label = { paletteLabel(it) },
             onSelect = callbacks.onSelectPalette,
+            position = position,
+            modifier = targetModifier,
+        )
+        SettingTarget.ACCENT_COLOR -> AccentColorSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            selected = state.accent,
+            enabled = enabled,
+            onSelect = callbacks.onSelectAccent,
+            position = position,
+            modifier = targetModifier,
+        )
+        SettingTarget.APP_ICON -> AppIconSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            enabled = enabled,
             position = position,
             modifier = targetModifier,
         )

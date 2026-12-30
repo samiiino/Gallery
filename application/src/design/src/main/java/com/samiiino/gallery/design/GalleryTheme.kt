@@ -210,7 +210,10 @@ fun GalleryTheme(
     content: @Composable () -> Unit,
 ) {
     val dark = resolveDarkTheme(themeMode, isSystemInDarkTheme())
-    val scheme = resolveColorScheme(palette, dark)
+    val accent = GalleryDisplayOptions.accent
+    val scheme = if (accent == 0) resolveColorScheme(palette, dark) else remember(accent, dark) {
+        accentScheme(resolveNamedColorScheme(GalleryPalette.VIOLET, dark), accent)
+    }
     val tinted = GalleryDisplayOptions.saturation.let { if (it == 1f) scheme else scheme.saturated(it) }
     val colors = if (dark && GalleryDisplayOptions.pureBlack) tinted.pureBlack() else tinted
     val base = resolveTypography(LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.language ?: "en")
@@ -238,6 +241,7 @@ object GalleryDisplayOptions {
     var textScale by mutableStateOf(1f)
     var cornerScale by mutableStateOf(1f)
     var saturation by mutableStateOf(1f)
+    var accent by mutableStateOf(0)
     var navigationLabels by mutableStateOf(true)
     var tabCornerPercent by mutableStateOf(50)
 }

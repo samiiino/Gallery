@@ -125,6 +125,12 @@ class ViewerActivity : AppCompatActivity() {
         }
     }
 
+    private fun pictureInPicture(item: MediaTile, positionMs: Long, speed: Float, loop: Boolean) {
+        val uri = android.provider.MediaStore.Video.Media.getContentUri(item.key.volumeName, item.key.mediaStoreId)
+        startActivity(com.samiiino.gallery.media.PipVideoActivity.intent(this, uri, positionMs, speed, loop))
+        closeViewer(checkNotNull(model.state.value.request))
+    }
+
     private fun setAsWallpaper(item: MediaTile) {
         val uri = android.provider.MediaStore.Images.Media.getContentUri(item.key.volumeName, item.key.mediaStoreId)
         val title = getString(com.samiiino.gallery.feature.viewer.R.string.viewer_wallpaper)
@@ -243,6 +249,10 @@ class ViewerActivity : AppCompatActivity() {
                                     onOpenInAlbum = ::openInAlbum.takeIf { callingActivity != null },
                                     favorite = favorite,
                                     onToggleFavorite = toggleFavorite,
+                                    onPictureInPicture = ::pictureInPicture.takeIf {
+                                        !hidden && !locked && packageManager.hasSystemFeature(
+                                            android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)
+                                    },
                                     guardHide = { item, hide -> pinGuard.items(listOf(item.key), item.displayName) { removal ->
                                         hide { removal?.let(pinGuard::removePins) }
                                     } })

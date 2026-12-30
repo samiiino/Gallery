@@ -316,6 +316,8 @@ data class AppPreferences(
     val locale: AppLocale = AppLocale.SYSTEM,
     val theme: AppTheme = AppTheme.SYSTEM,
     val palette: AppPalette = AppPalette.DYNAMIC,
+    /** A colour picked by the user as ARGB; 0 means the palette decides. */
+    val accent: Int = 0,
     val compactTimelineGridColumns: TimelineGridColumnChoice = TimelineGridColumnChoice.AUTOMATIC,
     val expandedTimelineGridColumns: TimelineGridColumnChoice = TimelineGridColumnChoice.AUTOMATIC,
     val albumsGridDensity: MediaGridDensity = MediaGridDensity.AUTOMATIC,
@@ -438,6 +440,8 @@ interface PreferenceStore {
     suspend fun updateTheme(theme: AppTheme): Either<PreferenceUpdateFailure, Unit>
 
     suspend fun updatePalette(palette: AppPalette): Either<PreferenceUpdateFailure, Unit>
+
+    suspend fun updateAccent(argb: Int): Either<PreferenceUpdateFailure, Unit> = Either.Right(Unit)
 
     suspend fun updateTimelineGridColumns(
         profile: TimelineGridProfile,

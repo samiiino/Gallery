@@ -152,6 +152,11 @@ internal class DataStorePreferenceStore(
         palette: AppPalette,
     ): Either<PreferenceUpdateFailure, Unit> = update {
         it[Keys.palette] = palette.name
+        it.remove(Keys.accent)
+    }
+
+    override suspend fun updateAccent(argb: Int): Either<PreferenceUpdateFailure, Unit> = update {
+        if (argb == 0) it.remove(Keys.accent) else it[Keys.accent] = argb
     }
 
     override suspend fun updateTimelineGridColumns(
@@ -314,6 +319,7 @@ internal class DataStorePreferenceStore(
             locale = locale,
             theme = theme,
             palette = palette,
+            accent = stored[Keys.accent] ?: 0,
             compactTimelineGridColumns = compactTimelineGridColumns,
             expandedTimelineGridColumns = expandedTimelineGridColumns,
             albumContentGridDensity = albumContentGridDensity,
@@ -402,6 +408,7 @@ internal class DataStorePreferenceStore(
         val confirmTrash = booleanPreferencesKey("confirm_trash")
         val shareChoice = stringPreferencesKey("share_choice")
         val cleanSharedVideos = booleanPreferencesKey("clean_shared_videos")
+        val accent = intPreferencesKey("accent_color")
         val hideTipShown = intPreferencesKey("hide_tip_shown")
         val hideTipEnabled = booleanPreferencesKey("hide_tip_enabled")
         val firstFavoriteShown = booleanPreferencesKey("first_favorite_shown")

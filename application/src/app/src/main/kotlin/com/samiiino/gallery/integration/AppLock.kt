@@ -7,6 +7,7 @@ import com.samiiino.gallery.preferences.TextSize
 import com.samiiino.gallery.preferences.AppFont
 import com.samiiino.gallery.design.GalleryFont
 import android.app.Activity
+import com.samiiino.gallery.media.PipVideoActivity
 import android.app.ActivityManager
 import android.app.Application
 import android.app.KeyguardManager
@@ -70,6 +71,7 @@ internal data class DeviceOptions(
     val colorStyle: ColorStyle = ColorStyle.NORMAL,
     val navigationLabels: Boolean = true,
     val tabShape: TabShape = TabShape.PILL,
+    val accent: Int = 0,
 ) {
     companion object {
         /** Set while the settings ask for secure windows, so the hidden-items screen does not lift it. */
@@ -92,6 +94,7 @@ internal data class DeviceOptions(
             colorStyle = preferences.colorStyle,
             navigationLabels = preferences.isOn(AppToggle.NAV_LABELS),
             tabShape = preferences.tabShape,
+            accent = preferences.accent,
         )
     }
 }
@@ -135,6 +138,8 @@ class AppLock @Inject constructor(
     }
 
     override fun onActivityStarted(activity: Activity) {
+        // A floating video must not count as the app being open, or leaving it would never lock.
+        if (activity is PipVideoActivity) return
         if (started++ == 0) {
             val left = leftAt
             leftAt = null
@@ -151,6 +156,7 @@ class AppLock @Inject constructor(
     override fun onActivityResumed(activity: Activity) {
         resumed.add(activity)
         applyWindow(activity)
+        if (activity is PipVideoActivity) return
         if (mutableLocked.value && activity !is AppLockActivity && !activity.isFinishing) {
             activity.startActivity(Intent(activity, AppLockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
         }
@@ -161,6 +167,7 @@ class AppLock @Inject constructor(
     }
 
     override fun onActivityStopped(activity: Activity) {
+        if (activity is PipVideoActivity) return
         if (--started == 0 && !activity.isChangingConfigurations) leftAt = SystemClock.elapsedRealtime()
     }
 
@@ -185,6 +192,7 @@ class AppLock @Inject constructor(
         GalleryDisplayOptions.textScale = options.textSize.scale
         GalleryDisplayOptions.cornerScale = options.corners.scale
         GalleryDisplayOptions.saturation = options.colorStyle.saturation
+        GalleryDisplayOptions.accent = options.accent
         GalleryDisplayOptions.navigationLabels = options.navigationLabels
         GalleryDisplayOptions.tabCornerPercent = options.tabShape.percent
         RouteMotionTuning.style =
@@ -245,6 +253,7 @@ class AppLock @Inject constructor(
             colorStyle = named("color_style", fallback.colorStyle),
             navigationLabels = stored.getBoolean("nav_labels", fallback.navigationLabels),
             tabShape = named("tab_shape", fallback.tabShape),
+            accent = stored.getInt("accent_color", fallback.accent),
         )
     }
 
@@ -271,6 +280,7 @@ class AppLock @Inject constructor(
             .putString("color_style", next.colorStyle.name)
             .putBoolean("nav_labels", next.navigationLabels)
             .putString("tab_shape", next.tabShape.name)
+            .putInt("accent_color", next.accent)
             .apply()
     }
 

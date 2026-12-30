@@ -58,6 +58,7 @@ internal class VideoExtras(
     val onSleep: (Int) -> Unit,
     val onRotate: () -> Unit,
     val onLock: () -> Unit,
+    val onPictureInPicture: (() -> Unit)? = null,
 )
 
 internal enum class VideoMenu { MAIN, SPEED, PICTURE, REPEAT, SLEEP }

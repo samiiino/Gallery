@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
@@ -196,6 +197,9 @@ internal fun ViewerVideoControls(
                         Spacer(Modifier.weight(1f))
                         if (extras != null) {
                             PlayerButton(Icons.Rounded.Lock, stringResource(R.string.viewer_lock_screen)) { extras.onLock() }
+                            extras.onPictureInPicture?.let { float ->
+                                PlayerButton(Icons.Rounded.PictureInPictureAlt, stringResource(R.string.viewer_pip)) { float() }
+                            }
                             PlayerButton(Icons.Rounded.ScreenRotation, stringResource(R.string.viewer_rotate)) { used(extras.onRotate) }
                             PlayerButton(Icons.Rounded.Settings, stringResource(R.string.viewer_settings)) {
                                 video.sample()

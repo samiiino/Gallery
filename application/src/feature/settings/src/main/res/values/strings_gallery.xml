@@ -186,4 +186,16 @@
     <string name="settings_design_exported">Designs saved</string>
     <string name="settings_design_imported">Designs applied</string>
     <string name="settings_design_failed">That file could not be used</string>
+    <string name="settings_accent">Custom accent colour</string>
+    <string name="settings_accent_summary">Mix any colour. Picking a palette above switches back.</string>
+    <string name="settings_accent_hue">Colour</string>
+    <string name="settings_accent_vivid">Vividness</string>
+    <string name="settings_accent_off">Use palette instead</string>
+    <string name="settings_app_icon">App icon</string>
+    <string name="settings_app_icon_summary">Your home screen may take a moment to update. Shortcuts to the old icon can be removed.</string>
+    <string name="settings_icon_stack">Stack</string>
+    <string name="settings_icon_light">Light</string>
+    <string name="settings_icon_tiles">Tiles</string>
+    <string name="settings_icon_frame">Frame</string>
+    <string name="settings_icon_peaks">Peaks</string>
 </resources>

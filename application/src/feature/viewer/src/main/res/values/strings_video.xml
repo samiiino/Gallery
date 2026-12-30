@@ -27,4 +27,5 @@
     <string name="viewer_normal">Normal</string>
     <string name="viewer_ab">A-B</string>
     <string name="viewer_frame_step">Frame step</string>
+    <string name="viewer_pip">Picture in picture</string>
 </resources>
