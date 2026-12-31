@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="memories_title">Memories</string>
-    <string name="memories_empty_title">No milestones today</string>
-    <string name="memories_empty_message">Nothing from the albums in Memories was taken around this day a month or more ago. You can choose which albums Memories use.</string>
+    <string name="memories_empty_title">No memories yet</string>
+    <string name="memories_empty_message">Take a few photos and they will show up here. You can also choose which albums Memories use.</string>
     <string name="memories_loading">Loading memories.</string>
     <string name="memories_unavailable">Memories are unavailable.</string>
     <string name="memories_on_this_day">On this day · %1$s</string>
@@ -60,12 +60,21 @@
     </plurals>
     <string name="memories_choose_albums">Choose albums</string>
     <string name="memories_albums_title">Albums in Memories</string>
-    <string name="memories_albums_message">Memories use these albums.</string>
-    <string name="memories_albums_reset">Reset to Camera</string>
+    <string name="memories_albums_message">Memories use these albums. All except screenshots are used until you choose.</string>
+    <string name="memories_albums_reset">Reset to all albums</string>
     <string name="memories_albums_loading">Loading albums.</string>
     <string name="memories_albums_unavailable">Albums are unavailable.</string>
     <string name="memories_albums_none">No albums yet.</string>
     <string name="memories_albums_volume_internal">Internal</string>
     <string name="memories_albums_volume_external">External</string>
     <string name="memories_albums_write_failed">The change could not be saved.</string>
+    <string name="memories_recent">Last 7 days</string>
+    <string name="memories_month_recap">Monthly recap</string>
+    <string name="memories_year_recap">Year recap</string>
+    <string name="memories_big_day">Big day</string>
+    <string name="memories_section_today">On this day</string>
+    <string name="memories_section_recent">Recent</string>
+    <string name="memories_section_months">Months</string>
+    <string name="memories_section_big_days">Big days</string>
+    <string name="memories_section_years">Years</string>
 </resources>

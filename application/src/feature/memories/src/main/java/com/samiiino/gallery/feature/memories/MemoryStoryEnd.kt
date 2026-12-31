@@ -108,7 +108,7 @@ internal fun MemoryStoryEnd(
                 modifier = Modifier.semantics { heading() },
             )
             state.cohort?.let {
-                Text(formats.targetDate(it.targetDate), style = MaterialTheme.typography.bodyLarge, color = Secondary, textAlign = TextAlign.Center)
+                Text(formats.period(it, short = false), style = MaterialTheme.typography.bodyLarge, color = Secondary, textAlign = TextAlign.Center)
             }
             if (state.favorites) {
                 Text(stringResource(R.string.memories_favorites), style = MaterialTheme.typography.bodyLarge, color = Secondary,

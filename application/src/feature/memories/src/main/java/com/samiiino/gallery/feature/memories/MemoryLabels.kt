@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import com.samiiino.gallery.domain.memories.MemoryCohort
 import com.samiiino.gallery.domain.memories.MemoryMilestone
 import com.samiiino.gallery.domain.memories.MemoryMilestoneUnit
 import com.samiiino.gallery.library.MemoryCard
@@ -35,6 +36,19 @@ internal class MemoryFormats(locale: Locale) {
     private val targetDates = dateFormat(DateFormat.YEAR_MONTH_WEEKDAY_DAY)
     private val shortTargetDates = dateFormat(DateFormat.YEAR_ABBR_MONTH_DAY)
     private val todayDates = dateFormat(DateFormat.MONTH_WEEKDAY_DAY)
+    private val months = dateFormat(DateFormat.YEAR_MONTH)
+    private val years = dateFormat(DateFormat.YEAR)
+
+    /** A month or a year by name, a week by its two ends, anything else by its date. */
+    fun period(cohort: MemoryCohort, short: Boolean): String {
+        val start = cohort.targetDate
+        return when (cohort.milestone.unit) {
+            MemoryMilestoneUnit.MONTH_RECAP -> bidi.unicodeWrap(months.format(start.atUtcMidnight()))
+            MemoryMilestoneUnit.YEAR_RECAP -> bidi.unicodeWrap(years.format(start.atUtcMidnight()))
+            MemoryMilestoneUnit.RECENT -> shortTargetDate(start) + " – " + shortTargetDate(start.plusDays(cohort.days - 1))
+            else -> if (short) shortTargetDate(start) else targetDate(start)
+        }
+    }
 
     fun number(value: Int): String = numbers.format(value.toLong())
 
@@ -65,18 +79,25 @@ internal data class MemoryCardLabels(
 
 @Composable
 internal fun memoryMilestoneLabel(milestone: MemoryMilestone, formats: MemoryFormats): String =
-    pluralStringResource(milestone.unit.agoPlural(), milestone.amount, formats.number(milestone.amount))
+    when (milestone.unit) {
+        MemoryMilestoneUnit.RECENT -> stringResource(R.string.memories_recent)
+        MemoryMilestoneUnit.MONTH_RECAP -> stringResource(R.string.memories_month_recap)
+        MemoryMilestoneUnit.YEAR_RECAP -> stringResource(R.string.memories_year_recap)
+        MemoryMilestoneUnit.BIG_DAY -> stringResource(R.string.memories_big_day)
+        else -> pluralStringResource(milestone.unit.agoPlural(), milestone.amount, formats.number(milestone.amount))
+    }
 
 internal fun MemoryMilestoneUnit.agoPlural(): Int = when (this) {
     MemoryMilestoneUnit.MONTHS -> R.plurals.memories_months_ago
     MemoryMilestoneUnit.YEARS -> R.plurals.memories_years_ago
     MemoryMilestoneUnit.HALF_YEARS -> R.plurals.memories_half_years_ago
+    else -> error("Recaps are not counted back from today")
 }
 
 @Composable
 internal fun memoryCardLabels(card: MemoryCard, formats: MemoryFormats): MemoryCardLabels {
     val milestone = memoryMilestoneLabel(card.cohort.milestone, formats)
-    val spokenDate = formats.targetDate(card.cohort.targetDate)
+    val spokenDate = formats.period(card.cohort, short = false)
     val total = formats.number(card.count)
     val count = pluralStringResource(R.plurals.memories_item_count, card.count, total)
     val resumeNumber = card.resumeItemNumber()?.let(formats::number)
@@ -94,5 +115,5 @@ internal fun memoryCardLabels(card: MemoryCard, formats: MemoryFormats): MemoryC
     } else {
         stringResource(R.string.memories_card_description_status, milestone, spokenDate, count, spokenStatus)
     }
-    return MemoryCardLabels(milestone, formats.shortTargetDate(card.cohort.targetDate), count, status, description)
+    return MemoryCardLabels(milestone, formats.period(card.cohort, short = true), count, status, description)
 }

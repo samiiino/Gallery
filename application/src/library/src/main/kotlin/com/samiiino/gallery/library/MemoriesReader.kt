@@ -12,6 +12,7 @@ import com.samiiino.gallery.domain.memories.MEMORY_DAY_REACH
 import com.samiiino.gallery.domain.memories.MemoryCohort
 import com.samiiino.gallery.domain.memories.memoryCohorts
 import com.samiiino.gallery.domain.memories.memoryDayCandidates
+import com.samiiino.gallery.domain.memories.memoryRecaps
 import com.samiiino.gallery.domain.memories.onDay
 import com.samiiino.gallery.library.db.AccessPhase
 import com.samiiino.gallery.library.db.LibraryDatabase
@@ -71,6 +72,7 @@ interface MemoriesReader {
 }
 
 private const val STORY_SIDE_LIMIT = 12
+private const val RECAP_ITEMS = 60
 
 internal data class MemorySortSpan(val afterSort: Long, val throughSort: Long)
 
@@ -102,7 +104,7 @@ class RoomMemoriesReader @Inject constructor(private val database: LibraryDataba
     }.distinctUntilChanged()
 
     override suspend fun neighbourDays(cohort: MemoryCohort) = fenced { revision, itemCount ->
-        val span = cohort.sortSpan()?.takeIf { itemCount > 0 }
+        val span = cohort.sortSpan()?.takeIf { itemCount > 0 && cohort.days == 1L }
         MemoryNeighbourDays(
             earlier = span?.let { dao.earlierInstant(revision, it.throughSort) }?.let(::captureDay),
             later = span?.let { dao.laterInstant(revision, it.afterSort) }?.let(::captureDay),
@@ -128,7 +130,7 @@ class RoomMemoriesReader @Inject constructor(private val database: LibraryDataba
         val oldest = (if (itemCount == 0) null else database.timelineDao().oldestRows(revision, 1).firstOrNull()) ?: return emptyList()
         val earliestYear = Instant.ofEpochMilli(oldest.timelineInstant).atZone(LOCAL_CAPTURE_ZONE).year
         val progress = dao.progress(today.toEpochDay()).associateBy(MemoryProgressEntity::cohortId)
-        return memoryCohorts(today, earliestYear, zone.id).mapNotNull { milestone ->
+        val onThisDay = memoryCohorts(today, earliestYear, zone.id).mapNotNull { milestone ->
             val reach = milestone.reachSpan() ?: return@mapNotNull null
             val counts = dao.dayCounts(revision, reach.afterSort, reach.throughSort).associate { it.epochDay to it.count }
             val day = memoryDayCandidates(milestone.targetEpochDay).firstOrNull { (counts[it] ?: 0) > 0 } ?: return@mapNotNull null
@@ -136,6 +138,15 @@ class RoomMemoriesReader @Inject constructor(private val database: LibraryDataba
             val span = cohort.sortSpan() ?: return@mapNotNull null
             card(cohort, span, counts.getValue(day), revision, progress[cohort.id])
         }
+        val everything = sortSpan(0L, today.plusDays(1).atStartOfDay(LOCAL_CAPTURE_ZONE).toInstant().toEpochMilli())
+            ?: return onThisDay
+        val counts = dao.dayCounts(revision, everything.afterSort, everything.throughSort).associate { it.epochDay to it.count }
+        val recaps = memoryRecaps(today, counts, zone.id).mapNotNull { cohort ->
+            val span = cohort.sortSpan() ?: return@mapNotNull null
+            val count = (cohort.targetEpochDay until cohort.targetEpochDay + cohort.days).sumOf { counts[it] ?: 0 }
+            if (count == 0) null else card(cohort, span, count, revision, progress[cohort.id])
+        }
+        return onThisDay + recaps
     }
 
     private suspend fun card(
@@ -145,22 +156,35 @@ class RoomMemoriesReader @Inject constructor(private val database: LibraryDataba
         revision: Long,
         progress: MemoryProgressEntity?,
     ): MemoryCard? {
-        val camera = dao.firstCameraRow(revision, span.afterSort, span.throughSort)
+        val recap = cohort.days > 1
+        val camera = if (recap) null else dao.firstCameraRow(revision, span.afterSort, span.throughSort)
         val start = if (camera != null && count == 1) camera
             else dao.playRows(revision, span.afterSort, span.throughSort, 1, 0).firstOrNull() ?: return null
+        // A long memory plays a sample, so its numbers are those of the sample.
+        val shown = if (recap) minOf(count, RECAP_ITEMS) else count
+        // A week or more reads better with a picture from the middle than with its first.
+        val cover = camera
+            ?: (if (recap) dao.playRows(revision, span.afterSort, span.throughSort, 1, count / 2).firstOrNull() else null)
         val resume = progress?.resumeKey()?.let { key ->
             dao.member(revision, span.afterSort, span.throughSort, key.volumeName, key.kind, key.mediaStoreId)?.let { row ->
-                MemoryResume(key, countBefore(revision, span, row.position()), progress.resumePositionMillis, row.media())
+                val before = countBefore(revision, span, row.position())
+                val ordinal = if (shown == count) before else (before.toLong() * shown / count).toInt()
+                MemoryResume(key, ordinal, progress.resumePositionMillis, row.media())
             }
         }
-        val seen = progress?.completed == true && !dao.hasUnseen(revision, span.afterSort, span.throughSort, cohort.id)
+        val seen = progress?.completed == true &&
+            (recap || !dao.hasUnseen(revision, span.afterSort, span.throughSort, cohort.id))
         val startTile = start.media()
-        return MemoryCard(cohort, count, camera?.media() ?: startTile, startTile, seen, resume)
+        return MemoryCard(cohort, shown, cover?.media() ?: startTile, startTile, seen, resume)
     }
 
     private suspend fun story(cohort: MemoryCohort, anchor: TimelinePosition?, fixed: MemoryStoryMembers?, revision: Long): MemoryStoryWindow {
         val members = fixed ?: MemoryStoryMembers(cohort.sortSpan()?.let { span ->
-            dao.playKeys(revision, span.afterSort, span.throughSort).map { persistedMediaKey(it.volumeName, it.kind, it.mediaStoreId) }
+            val all = dao.playKeys(revision, span.afterSort, span.throughSort)
+                .map { persistedMediaKey(it.volumeName, it.kind, it.mediaStoreId) }
+            // A month or year can hold thousands; it plays an even spread of them.
+            if (cohort.days > 1 && all.size > RECAP_ITEMS) List(RECAP_ITEMS) { all[(it.toLong() * all.size / RECAP_ITEMS).toInt()] }
+            else all
         }.orEmpty())
         val keys = members.keys
         val present = present(cohort, revision, keys)

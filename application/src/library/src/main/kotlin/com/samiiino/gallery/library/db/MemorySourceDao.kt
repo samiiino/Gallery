@@ -23,10 +23,13 @@ internal object MemorySourceSql {
         AND g.relativePath = m.relativePath AND (g.pinRank = $CAMERA_PIN_RANK OR (EXISTS (SELECT 1 FROM album_pin)
         AND $CAMERA_ALBUM)))"""
 
+    /** Until albums are chosen, everything counts except screenshots. */
+    private const val DEFAULT_ROW = "m.relativePath NOT LIKE '%Screenshot%'"
+
     const val SOURCE_ROW = """
         AND (CASE WHEN $CUSTOMIZED THEN EXISTS (SELECT 1 FROM memory_source_album AS ms
                 WHERE ms.volumeName = m.volumeName AND ms.relativePath = m.relativePath)
-            ELSE $CAMERA_ROW END)
+            ELSE $DEFAULT_ROW END)
     """
 
     const val CHOICES = """
@@ -41,7 +44,7 @@ internal object MemorySourceSql {
                IFNULL(c.contentGeneration, c.generationModified) AS coverGenerationModified, c.size AS coverSize,
                CASE WHEN $CUSTOMIZED THEN EXISTS (SELECT 1 FROM memory_source_album AS ms
                        WHERE ms.volumeName = g.volumeName AND ms.relativePath = g.relativePath)
-                   ELSE $CAMERA_ALBUM END AS included
+                   ELSE g.relativePath NOT LIKE '%Screenshot%' END AS included
         FROM album_aggregate AS g
         CROSS JOIN access_state AS a
           ON a.singletonId = 1 AND a.phase = 'READY' AND a.albumMetadataReady = 1
@@ -70,7 +73,7 @@ abstract class MemorySourceDao {
 
     @Query(
         """INSERT OR IGNORE INTO memory_source_album (volumeName, relativePath)
-        SELECT volumeName, relativePath FROM album_aggregate AS g WHERE ${MemorySourceSql.CAMERA_ALBUM}""",
+        SELECT volumeName, relativePath FROM album_aggregate AS g WHERE g.relativePath NOT LIKE '%Screenshot%'""",
     )
     abstract suspend fun copyDefaults()
 

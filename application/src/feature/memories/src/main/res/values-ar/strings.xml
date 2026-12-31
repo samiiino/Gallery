@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="memories_title">الذكريات</string>
-    <string name="memories_empty_title">لا توجد مناسبات اليوم</string>
-    <string name="memories_empty_message">لا توجد وسائط من ألبومات الذكريات التُقطت في مثل هذه الأيام قبل شهر أو أكثر. يمكنك اختيار الألبومات التي تستخدمها الذكريات.</string>
+    <string name="memories_empty_title">لا توجد ذكريات بعد</string>
+    <string name="memories_empty_message">التقط بعض الصور وستظهر هنا. يمكنك أيضاً اختيار الألبومات التي تستخدمها الذكريات.</string>
     <string name="memories_loading">جارٍ تحميل الذكريات.</string>
     <string name="memories_unavailable">الذكريات غير متاحة.</string>
     <string name="memories_on_this_day">في مثل هذا اليوم · %1$s</string>
@@ -80,12 +80,21 @@
     </plurals>
     <string name="memories_choose_albums">اختيار الألبومات</string>
     <string name="memories_albums_title">الألبومات في الذكريات</string>
-    <string name="memories_albums_message">تستخدم الذكريات هذه الألبومات.</string>
-    <string name="memories_albums_reset">إعادة التعيين إلى الكاميرا</string>
+    <string name="memories_albums_message">تستخدم الذكريات هذه الألبومات. تُستخدم كلها ما عدا لقطات الشاشة حتى تختار.</string>
+    <string name="memories_albums_reset">إعادة إلى كل الألبومات</string>
     <string name="memories_albums_loading">جارٍ تحميل الألبومات.</string>
     <string name="memories_albums_unavailable">الألبومات غير متاحة.</string>
     <string name="memories_albums_none">لا توجد ألبومات بعد.</string>
     <string name="memories_albums_volume_internal">داخلي</string>
     <string name="memories_albums_volume_external">خارجي</string>
     <string name="memories_albums_write_failed">تعذّر حفظ التغيير.</string>
+    <string name="memories_recent">آخر ٧ أيام</string>
+    <string name="memories_month_recap">ملخص الشهر</string>
+    <string name="memories_year_recap">ملخص السنة</string>
+    <string name="memories_big_day">يوم حافل</string>
+    <string name="memories_section_today">في مثل هذا اليوم</string>
+    <string name="memories_section_recent">الأحدث</string>
+    <string name="memories_section_months">الأشهر</string>
+    <string name="memories_section_big_days">أيام حافلة</string>
+    <string name="memories_section_years">السنوات</string>
 </resources>

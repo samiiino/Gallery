@@ -14,6 +14,11 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
+import com.samiiino.gallery.domain.memories.MemoryMilestoneUnit
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshots.Snapshot
@@ -139,6 +144,22 @@ fun MemoriesScreen(
     }
 }
 
+private enum class MemorySection(val title: Int) {
+    ON_THIS_DAY(R.string.memories_section_today),
+    RECENT(R.string.memories_section_recent),
+    MONTHS(R.string.memories_section_months),
+    BIG_DAYS(R.string.memories_section_big_days),
+    YEARS(R.string.memories_section_years),
+}
+
+private fun MemoryCard.section(): MemorySection = when (cohort.milestone.unit) {
+    MemoryMilestoneUnit.RECENT -> MemorySection.RECENT
+    MemoryMilestoneUnit.MONTH_RECAP -> MemorySection.MONTHS
+    MemoryMilestoneUnit.BIG_DAY -> MemorySection.BIG_DAYS
+    MemoryMilestoneUnit.YEAR_RECAP -> MemorySection.YEARS
+    MemoryMilestoneUnit.MONTHS, MemoryMilestoneUnit.YEARS, MemoryMilestoneUnit.HALF_YEARS -> MemorySection.ON_THIS_DAY
+}
+
 @Composable
 private fun MemoryCardGrid(
     state: MemoriesScreenState.Ready,
@@ -186,15 +207,25 @@ private fun MemoryCardGrid(
                     )
                 }
             }
-            items(count = cards.size, key = { cards[it].cohort.id }, contentType = { "card" }) { index ->
-                val card = cards[index]
-                MemoryCardView(
-                    card = card,
-                    labels = memoryCardLabels(card, formats),
-                    height = spec.cardHeightDp.dp,
-                    renderer = renderer,
-                    onOpen = { onOpenMemory(card, state.day.today) },
-                )
+            MemorySection.entries.forEach { section ->
+                val inSection = cards.filter { it.section() == section }
+                if (inSection.isEmpty()) return@forEach
+                item(key = section.name, span = { GridItemSpan(maxLineSpan) }, contentType = "section") {
+                    Text(stringResource(section.title), Modifier.padding(top = 8.dp).semantics { heading() },
+                        style = MaterialTheme.typography.titleMedium)
+                }
+                items(count = inSection.size, key = { inSection[it].cohort.id }, contentType = { "card" },
+                    // The first of each section leads it across the whole width.
+                    span = { GridItemSpan(if (it == 0) maxLineSpan else 1) }) { index ->
+                    val card = inSection[index]
+                    MemoryCardView(
+                        card = card,
+                        labels = memoryCardLabels(card, formats),
+                        height = spec.cardHeightDp.dp,
+                        renderer = renderer,
+                        onOpen = { onOpenMemory(card, state.day.today) },
+                    )
+                }
             }
         }
     }
