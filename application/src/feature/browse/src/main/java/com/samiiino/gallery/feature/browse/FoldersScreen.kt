@@ -155,6 +155,7 @@ internal fun FoldersScreen(
                 if (content?.refreshFailed == true || pageRefreshFailed) GalleryTopAppBarIconButton(GalleryIconGlyph.REFRESH,
                     stringResource(R.string.browse_folder_retry), retry)
                 sort?.let { MediaSortMenu(it) }
+                if (folder == null) CleanerButton()
                 if (folder == null) GalleryTopAppBarIconButton(GalleryIconGlyph.SETTINGS,
                     stringResource(com.samiiino.gallery.design.R.string.design_settings), onOpenSettings)
                 GalleryOverflowMenu(folderActions + listOfNotNull(onLock?.let { lockItem(R.string.browse_lock, it) }),

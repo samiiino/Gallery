@@ -167,6 +167,7 @@ internal fun AlbumsScreen(
                             ),
                             onClick = onLayoutChanged,
                         )
+                        if (pick == null) CleanerButton()
                         if (pick == null) GalleryTopAppBarIconButton(
                             GalleryIconGlyph.SETTINGS,
                             stringResource(com.samiiino.gallery.design.R.string.design_settings),

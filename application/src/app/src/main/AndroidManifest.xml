@@ -193,6 +193,7 @@
             android:theme="@style/gallery_Theme_Gallery_Viewer" />
         <activity
             android:name=".CleanerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
             android:exported="false" />
         <activity
             android:name=".CollageActivity"

@@ -2,8 +2,8 @@
 <resources>
     <string name="gallery_cleaner_title">Storage cleaner</string>
     <string name="gallery_cleaner_duplicates">Duplicates</string>
-    <string name="gallery_cleaner_videos">Large videos</string>
-    <string name="gallery_cleaner_screenshots">Old screenshots</string>
+    <string name="gallery_cleaner_videos">Videos</string>
+    <string name="gallery_cleaner_screenshots">Screenshots</string>
     <string name="gallery_cleaner_empty">Nothing to clean up here</string>
     <string name="gallery_collage_title">Collage</string>
     <string name="gallery_collage_grid">Grid</string>
@@ -41,4 +41,23 @@
         <item>Lavender</item>
         <item>Slate</item>
     </string-array>
+    <string name="gallery_cleaner_biggest">Biggest files</string>
+    <string name="gallery_cleaner_biggest_about">Your largest photos and videos. Tick the ones you no longer need.</string>
+    <string name="gallery_cleaner_duplicates_about">Files with identical contents. The oldest copy is kept; the others are ticked.</string>
+    <string name="gallery_cleaner_videos_about">All videos, largest first.</string>
+    <string name="gallery_cleaner_screenshots_about">All screenshots, newest first.</string>
+    <string name="gallery_cleaner_found">%1$d items · %2$s (checked %3$d)</string>
+    <string name="gallery_cleaner_all">Select all</string>
+    <string name="gallery_cleaner_none">Clear</string>
+    <string name="gallery_cleaner_reading">Looking through your photos and videos…</string>
+    <string name="gallery_cleaner_comparing">Comparing %1$d of %2$d</string>
+    <string name="gallery_cleaner_no_access">The cleaner needs access to your photos and videos.</string>
+    <string name="gallery_cleaner_allow">Allow access</string>
+    <string name="gallery_cleaner_failed">Your files could not be checked.</string>
+    <string name="gallery_cleaner_retry">Try again</string>
+    <string name="gallery_cleaner_forever">Delete permanently (frees space now)</string>
+    <string name="gallery_cleaner_delete">Delete %1$d forever · %2$s</string>
+    <string name="gallery_cleaner_delete_warning">This cannot be undone.</string>
+    <string name="gallery_cleaner_confirm">Delete</string>
+    <string name="gallery_cleaner_cancel">Cancel</string>
 </resources>

@@ -240,6 +240,6 @@
     <string name="settings_move_down">Move down</string>
     <string name="settings_reset_order">Reset</string>
     <string name="settings_cleaner">Storage cleaner</string>
-    <string name="settings_cleaner_summary">Find duplicates, large videos and old screenshots</string>
+    <string name="settings_cleaner_summary">Find your biggest files, duplicates, videos and screenshots</string>
     <string name="settings_cleaner_open">Open</string>
 </resources>

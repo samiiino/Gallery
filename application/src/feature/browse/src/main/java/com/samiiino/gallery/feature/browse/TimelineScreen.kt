@@ -163,6 +163,7 @@ fun TimelineScreen(
                         )
                     }
                     chrome.sort?.let { MediaSortMenu(it) }
+                    if (chrome.onBack == null && chrome.onClose == null) CleanerButton()
                     if (chrome.onBack == null && chrome.onClose == null) GalleryTopAppBarIconButton(
                         glyph = GalleryIconGlyph.SETTINGS,
                         contentDescription = stringResource(com.samiiino.gallery.design.R.string.design_settings),

@@ -2,8 +2,8 @@
 <resources>
     <string name="gallery_cleaner_title">منظف التخزين</string>
     <string name="gallery_cleaner_duplicates">مكررات</string>
-    <string name="gallery_cleaner_videos">فيديوهات كبيرة</string>
-    <string name="gallery_cleaner_screenshots">لقطات قديمة</string>
+    <string name="gallery_cleaner_videos">المقاطع</string>
+    <string name="gallery_cleaner_screenshots">لقطات الشاشة</string>
     <string name="gallery_cleaner_empty">لا يوجد ما يمكن تنظيفه</string>
     <string name="gallery_collage_title">كولاج</string>
     <string name="gallery_collage_grid">شبكة</string>
@@ -41,4 +41,23 @@
         <item>خزامي</item>
         <item>رمادي داكن</item>
     </string-array>
+    <string name="gallery_cleaner_biggest">أكبر الملفات</string>
+    <string name="gallery_cleaner_biggest_about">أكبر صورك ومقاطعك. حدد ما لم تعد تحتاجه.</string>
+    <string name="gallery_cleaner_duplicates_about">ملفات متطابقة المحتوى. تبقى أقدم نسخة وتُحدد الأخرى.</string>
+    <string name="gallery_cleaner_videos_about">كل المقاطع، الأكبر أولاً.</string>
+    <string name="gallery_cleaner_screenshots_about">كل لقطات الشاشة، الأحدث أولاً.</string>
+    <string name="gallery_cleaner_found">%1$d عنصر · %2$s (تم فحص %3$d)</string>
+    <string name="gallery_cleaner_all">تحديد الكل</string>
+    <string name="gallery_cleaner_none">مسح</string>
+    <string name="gallery_cleaner_reading">جارٍ فحص الصور والمقاطع…</string>
+    <string name="gallery_cleaner_comparing">مقارنة %1$d من %2$d</string>
+    <string name="gallery_cleaner_no_access">يحتاج المنظف إلى الوصول إلى صورك ومقاطعك.</string>
+    <string name="gallery_cleaner_allow">السماح بالوصول</string>
+    <string name="gallery_cleaner_failed">تعذر فحص ملفاتك.</string>
+    <string name="gallery_cleaner_retry">إعادة المحاولة</string>
+    <string name="gallery_cleaner_forever">حذف نهائي (يحرر المساحة فوراً)</string>
+    <string name="gallery_cleaner_delete">حذف %1$d نهائياً · %2$s</string>
+    <string name="gallery_cleaner_delete_warning">لا يمكن التراجع عن ذلك.</string>
+    <string name="gallery_cleaner_confirm">حذف</string>
+    <string name="gallery_cleaner_cancel">إلغاء</string>
 </resources>

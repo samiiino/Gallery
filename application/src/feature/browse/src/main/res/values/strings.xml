@@ -159,4 +159,5 @@
     </plurals>
     <string name="browse_pick_close">Close</string>
     <string name="browse_choose_item">Choose item</string>
+    <string name="browse_cleaner">Free up space</string>
 </resources>

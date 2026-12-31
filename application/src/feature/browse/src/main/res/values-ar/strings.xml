@@ -187,4 +187,5 @@
     </plurals>
     <string name="browse_pick_close">إغلاق</string>
     <string name="browse_choose_item">اختيار العنصر</string>
+    <string name="browse_cleaner">تحرير مساحة</string>
 </resources>

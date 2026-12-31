@@ -240,6 +240,6 @@
     <string name="settings_move_down">تحريك لأسفل</string>
     <string name="settings_reset_order">إعادة الضبط</string>
     <string name="settings_cleaner">منظف التخزين</string>
-    <string name="settings_cleaner_summary">ابحث عن المكررات والفيديوهات الكبيرة واللقطات القديمة</string>
+    <string name="settings_cleaner_summary">اعثر على أكبر الملفات والمكررات والمقاطع ولقطات الشاشة</string>
     <string name="settings_cleaner_open">فتح</string>
 </resources>
