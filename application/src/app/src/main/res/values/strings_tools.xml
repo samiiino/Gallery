@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gallery_cleaner_title">Storage cleaner</string>
+    <string name="gallery_cleaner_duplicates">Duplicates</string>
+    <string name="gallery_cleaner_videos">Large videos</string>
+    <string name="gallery_cleaner_screenshots">Old screenshots</string>
+    <string name="gallery_cleaner_empty">Nothing to clean up here</string>
+    <string name="gallery_collage_title">Collage</string>
+    <string name="gallery_collage_grid">Grid</string>
+    <string name="gallery_collage_hero">Feature</string>
+    <string name="gallery_collage_columns">Columns</string>
+    <string name="gallery_collage_rows">Rows</string>
+    <string name="gallery_collage_spacing">Spacing</string>
+    <string name="gallery_collage_dark">Black border</string>
+    <string name="gallery_collage_save">Save collage</string>
+    <string name="gallery_collage_saved">Saved to Pictures/Collages</string>
+    <string name="gallery_collage_failed">The collage could not be made</string>
+    <string name="gallery_widget_name">Photo</string>
+    <string name="gallery_widget_choose">Choose a photo or album</string>
+    <string name="gallery_widget_albums">An album, changing over time</string>
+    <string name="gallery_widget_photos">Or one photo</string>
+    <string name="gallery_cleaner_trash">Move %1$d to trash · %2$s</string>
+</resources>

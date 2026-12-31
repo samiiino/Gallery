@@ -126,10 +126,17 @@ fun TimelineRoute(
     val extrasOwner = rootOwner as? HasDefaultViewModelProviderFactory
         ?: error("Timeline root owner must supply ViewModel CreationExtras")
     val snackbar = remember { SnackbarHostState() }
-    val sort = rememberMediaSortControl(
+    val shared = rememberMediaSortControl(
         if (album == null) MediaSortSurface.TIMELINE else MediaSortSurface.ALBUM_CONTENT,
         initialPreferences, preferenceStore, snackbar,
     )
+    AlbumViews.load(androidx.compose.ui.platform.LocalContext.current)
+    val own = album?.let(AlbumViews::sort)
+    val sort = if (album == null) shared else {
+        val field = own?.first ?: shared.field
+        val direction = own?.second ?: shared.direction
+        MediaSortControl(field, direction, shared.fields) { chosen, order -> AlbumViews.setSort(album, chosen ?: field, order) }
+    }
     val creationExtras = remember(extrasOwner, legacyState, album) {
         MutableCreationExtras(extrasOwner.defaultViewModelCreationExtras).apply {
             this[DEFAULT_ARGS_KEY] = timelineSortArguments(
@@ -329,7 +336,8 @@ fun TimelineRoute(
             gridConfiguration = TimelineGridConfiguration(
                 profile,
                 if (album == null) preferences.timelineGridColumns(profile)
-                else TimelineGridColumnChoice.valueOf(preferences.mediaGridDensity(MediaGridSurface.ALBUM_CONTENT, profile).name),
+                else AlbumViews.grid(album, profile)
+                    ?: TimelineGridColumnChoice.valueOf(preferences.mediaGridDensity(MediaGridSurface.ALBUM_CONTENT, profile).name),
             ),
             callbacks = callbacks,
             preview = preview,

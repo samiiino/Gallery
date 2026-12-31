@@ -297,6 +297,12 @@ private fun SettingItem(
             position = position,
             modifier = targetModifier,
         )
+        SettingTarget.STORAGE_CLEANER -> CleanerSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            position = position,
+            modifier = targetModifier,
+        )
         SettingTarget.APP_ICON -> AppIconSection(
             title = stringResource(item.titleResource),
             summary = stringResource(item.summaryResource),

@@ -30,6 +30,7 @@ enum class SettingTarget(val page: SettingsPage) {
     COLOR_PALETTE(SettingsPage.APPEARANCE),
     ACCENT_COLOR(SettingsPage.APPEARANCE),
     APP_ICON(SettingsPage.APPEARANCE),
+    STORAGE_CLEANER(SettingsPage.GENERAL),
     TAB_ORDER(SettingsPage.APPEARANCE),
     SELECTION_BUTTONS(SettingsPage.BROWSING),
     PHOTO_DOUBLE_TAP(SettingsPage.VIEWER),

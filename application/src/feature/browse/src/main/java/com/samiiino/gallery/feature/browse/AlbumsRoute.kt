@@ -86,6 +86,7 @@ fun AlbumsRoute(
     )
     val preferences = (loadedPreferences as? PreferenceLoadState.Ready)?.preferences ?: initialPreferences
     val snackbar = remember { SnackbarHostState() }
+    AlbumViews.load(androidx.compose.ui.platform.LocalContext.current)
     val preferenceWriteMutex = remember { Mutex() }
     val scope = rememberCoroutineScope()
     val writeFailed = stringResource(R.string.browse_preference_update_failed)
@@ -101,8 +102,11 @@ fun AlbumsRoute(
                 preview = preview,
                 coverPreview = coverPreview,
                 prefetch = previewPrefetchLifecycle,
-                onWarmupAlbumPage = { album, revision -> model.warmupPage(album, revision,
-                    preferences.albumContentSortDirection, preferences.albumContentSortField) },
+                onWarmupAlbumPage = { album, revision ->
+                    val own = AlbumViews.sort(album)
+                    model.warmupPage(album, revision, own?.second ?: preferences.albumContentSortDirection,
+                        own?.first ?: preferences.albumContentSortField)
+                },
                 onAlbumDetails = details::show,
                 onHideAlbum = onHideAlbum?.let { { album, name, count -> hideRequest = AlbumChangeRequest(album, name, count) } },
                 onTogglePin = if (pick == null) albumPins::setPinned else null,

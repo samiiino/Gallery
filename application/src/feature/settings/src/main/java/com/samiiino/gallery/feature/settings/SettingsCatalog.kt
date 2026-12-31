@@ -136,6 +136,12 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_theme,
         ),
         SettingCatalogItem(
+            target = SettingTarget.STORAGE_CLEANER,
+            titleResource = R.string.settings_cleaner,
+            summaryResource = R.string.settings_cleaner_summary,
+            keywordsResource = R.string.settings_keywords_confirm_trash,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.APP_ICON,
             titleResource = R.string.settings_app_icon,
             summaryResource = R.string.settings_app_icon_summary,
@@ -534,7 +540,8 @@ internal object SettingsCatalog {
     )
 
     private val pageOrder = mapOf(
-        SettingsPage.GENERAL to listOf(SettingTarget.APP_LANGUAGE, SettingTarget.CONFIRM_TRASH, SettingTarget.DELETE_MODE,
+        SettingsPage.GENERAL to listOf(
+            SettingTarget.STORAGE_CLEANER,SettingTarget.APP_LANGUAGE, SettingTarget.CONFIRM_TRASH, SettingTarget.DELETE_MODE,
             SettingTarget.DELETE_WAIT, SettingTarget.PERFORMANCE_MODE),
         SettingsPage.SECURITY to listOf(
             SettingTarget.APP_LOCK,

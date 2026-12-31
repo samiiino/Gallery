@@ -191,6 +191,30 @@
             android:taskAffinity="${applicationId}.pip"
             android:excludeFromRecents="true"
             android:theme="@style/gallery_Theme_Gallery_Viewer" />
+        <activity
+            android:name=".CleanerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CollageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".widget.WidgetConfigActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".widget.PhotoWidget"
+            android:exported="false"
+            android:label="@string/gallery_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gallery_photo_widget" />
+        </receiver>
         <provider
             android:name=".diagnostics.DiagnosticFileProvider"
             android:authorities="${applicationId}.diagnostics"

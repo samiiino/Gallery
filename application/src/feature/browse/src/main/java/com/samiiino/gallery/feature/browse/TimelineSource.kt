@@ -71,7 +71,8 @@ internal class TimelineSource(
                 MediaCollectionMembership.Timeline, preferences::updateTimelineGridColumns)
             val reader = AlbumTimelineReader(album, albumReader, albumWarmup)
             return TimelineSource(reader, reader, MediaCollectionMembership.Album(album), { profile, choice ->
-                preferences.updateMediaGridDensity(MediaGridSurface.ALBUM_CONTENT, profile, MediaGridDensity.valueOf(choice.name))
+                AlbumViews.setGrid(album, profile, choice)
+                arrow.core.Either.Right(Unit)
             })
         }
     }

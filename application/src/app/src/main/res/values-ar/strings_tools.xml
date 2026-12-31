@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gallery_cleaner_title">منظف التخزين</string>
+    <string name="gallery_cleaner_duplicates">مكررات</string>
+    <string name="gallery_cleaner_videos">فيديوهات كبيرة</string>
+    <string name="gallery_cleaner_screenshots">لقطات قديمة</string>
+    <string name="gallery_cleaner_empty">لا يوجد ما يمكن تنظيفه</string>
+    <string name="gallery_collage_title">كولاج</string>
+    <string name="gallery_collage_grid">شبكة</string>
+    <string name="gallery_collage_hero">بارز</string>
+    <string name="gallery_collage_columns">أعمدة</string>
+    <string name="gallery_collage_rows">صفوف</string>
+    <string name="gallery_collage_spacing">التباعد</string>
+    <string name="gallery_collage_dark">حدود سوداء</string>
+    <string name="gallery_collage_save">حفظ الكولاج</string>
+    <string name="gallery_collage_saved">تم الحفظ</string>
+    <string name="gallery_collage_failed">تعذر إنشاء الكولاج</string>
+    <string name="gallery_widget_name">صورة</string>
+    <string name="gallery_widget_choose">اختر صورة أو ألبومًا</string>
+    <string name="gallery_widget_albums">ألبوم متغير</string>
+    <string name="gallery_widget_photos">أو صورة واحدة</string>
+    <string name="gallery_cleaner_trash">نقل %1$d إلى المهملات · %2$s</string>
+</resources>

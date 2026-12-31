@@ -1,5 +1,7 @@
 package com.samiiino.gallery.feature.browse
 
+import androidx.compose.material.icons.rounded.Dashboard
+import com.samiiino.gallery.domain.media.MediaKind
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.samiiino.gallery.design.GalleryTopAppBarVectorButton
 import com.samiiino.gallery.design.GalleryDisplayOptions
@@ -146,6 +148,7 @@ internal fun MediaSelectionBar(state: MediaSelectionState, onClear: () -> Unit, 
                     },
                 )
             }.orEmpty()
+            val collage = collageItem(chosen, enabled)
             val first = listOfNotNull(share, heart ?: details)
             val second = listOfNotNull(details.takeIf { heart != null }) + transfers
             val overflow = buildList {
@@ -166,6 +169,7 @@ internal fun MediaSelectionBar(state: MediaSelectionState, onClear: () -> Unit, 
                     onLock(ShareLock.Items(state.items.keys.toList()))
                 })
                 add(GalleryOverflowItem(stringResource(R.string.browse_confirm_trash_action), enabled, Icons.Rounded.DeleteOutline) { onTrash(chosen) })
+                if (collage != null) add(collage)
             }
             if (overflow.isNotEmpty()) GalleryOverflowMenu(overflow, inTopAppBar = true)
         },
@@ -221,8 +225,24 @@ private fun CustomSelectionActions(buttons: List<String>, state: MediaSelectionS
             SelectionPinLookup.Mixed ->
                 GalleryOverflowItem(stringResource(pin.place.pinLabel()), enabled, Icons.Rounded.PushPin) { pin.toggle() }
             else -> null
-        })
+        }) + listOfNotNull(collageItem(chosen, enabled))
     if (overflow.isNotEmpty()) GalleryOverflowMenu(overflow, inTopAppBar = true)
+}
+
+/** Offered for two to six photos; the screen itself lives in the app module. */
+@Composable
+private fun collageItem(chosen: List<MediaTile>, enabled: Boolean): GalleryOverflowItem? {
+    if (chosen.size !in 2..6 || chosen.any { it.key.kind != MediaKind.IMAGE }) return null
+    val context = androidx.compose.ui.platform.LocalContext.current
+    return GalleryOverflowItem(stringResource(R.string.browse_collage), enabled, Icons.Rounded.Dashboard) {
+        val uris = ArrayList(chosen.map {
+            android.content.ContentUris.withAppendedId(
+                android.provider.MediaStore.Images.Media.getContentUri(it.key.volumeName), it.key.mediaStoreId)
+        })
+        context.startActivity(android.content.Intent()
+            .setClassName(context.packageName, "com.samiiino.gallery.CollageActivity")
+            .putParcelableArrayListExtra("uris", uris))
+    }
 }
 
 private fun SelectionPinPlace.pinLabel(): Int = when (this) {
