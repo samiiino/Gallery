@@ -34,7 +34,7 @@ internal fun AppCompatActivity.setToolContent(
 ) {
     enableEdgeToEdge()
     setContent {
-        val loaded by store.state.collectAsStateWithLifecycle()
+        val loaded by store.state.collectAsStateWithLifecycle(initialValue = PreferenceLoadState.Loading as PreferenceLoadState)
         val preferences = (loaded as? PreferenceLoadState.Ready)?.preferences
         GalleryTheme(preferences?.theme?.toGalleryThemeMode() ?: GalleryThemeMode.SYSTEM,
             preferences?.palette?.toGalleryPalette() ?: GalleryPalette.DYNAMIC) {
