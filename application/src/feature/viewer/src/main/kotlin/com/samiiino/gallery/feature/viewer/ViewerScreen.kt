@@ -118,6 +118,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.cancel
 
@@ -162,9 +163,12 @@ fun ViewerScreen(
     var shown by remember { mutableStateOf(state) }
     var chrome by rememberSaveable { mutableStateOf(true) }
     var chromeItem by remember { mutableStateOf(request.item.key) }
+    var keepChrome by remember { mutableStateOf(false) }
     if (chromeItem != request.item.key) {
         chromeItem = request.item.key
-        chrome = false
+        // The next and previous buttons leave the controls up, so they can be pressed again.
+        chrome = keepChrome
+        keepChrome = false
     }
     var retry by remember { mutableIntStateOf(0) }
     val currentFailed = state.failed || stillState.failed ||
@@ -323,6 +327,7 @@ fun ViewerScreen(
             return@LaunchedEffect
         }
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var step = 1
             while (slideshow) {
                 snapshotFlow {
                     !pager.isScrollInProgress &&
@@ -331,19 +336,30 @@ fun ViewerScreen(
                 slideScale.snapTo(1f)
                 slideAlpha.animateTo(1f, tween(SLIDE_FADE_MILLIS))
                 val millis = settings.slideSeconds * 1_000
+                val started = SystemClock.elapsedRealtime()
                 if (settings.slideTransition == SlideTransition.ZOOM) {
                     slideScale.animateTo(1.08f, tween(millis, easing = LinearEasing))
-                } else delay(millis.toLong())
-                val next = pager.currentPage + 1
-                if (next > shown.pages.lastIndex) {
-                    slideshow = false
-                    chrome = true
-                } else if (settings.slideTransition == SlideTransition.SLIDE) {
-                    pager.animateScrollToPage(next, animationSpec = tween(SLIDE_MOVE_MILLIS))
-                } else {
-                    slideAlpha.animateTo(0f, tween(SLIDE_FADE_MILLIS))
-                    pager.scrollToPage(next)
                 }
+                // Waits out whatever is left: with system animations off the zoom finishes at once.
+                delay((millis - (SystemClock.elapsedRealtime() - started)).coerceAtLeast(0L))
+                val current = shown.pages.indexOfFirst { it.media.key == state.request?.item?.key }
+                if (current < 0) continue
+                // At either end the show turns round instead of stopping.
+                if (current + step !in shown.pages.indices) step = -step
+                val target = shown.pages.getOrNull(current + step) ?: continue
+                try {
+                    if (settings.slideTransition == SlideTransition.SLIDE) {
+                        pager.animateScrollToPage(current + step, animationSpec = tween(SLIDE_MOVE_MILLIS))
+                    } else {
+                        slideAlpha.animateTo(0f, tween(SLIDE_FADE_MILLIS))
+                        pager.scrollToPage(current + step)
+                    }
+                } catch (e: CancellationException) {
+                    // A window update may take over the pager; only a stopped slideshow ends the loop.
+                    ensureActive()
+                    continue
+                }
+                model.select(target.media)
             }
         }
     }
@@ -358,7 +374,14 @@ fun ViewerScreen(
     val photoAction = remember { mutableStateOf<(PhotoSwipe) -> Unit>({}) }
     val zoomControl = remember { ViewerZoomControl() }
     val move: (Int) -> Unit = { delta ->
-        if (!swipe.active) scope.launch { pager.animateScrollToPage((pager.currentPage + delta).coerceIn(0, shown.pages.lastIndex)) }
+        // A button reports its click while the finger still counts as holding the page, so "held" must not block this.
+        if (!swipe.closing && swipe.offset == 0f) {
+            val target = (pager.currentPage + delta).coerceIn(0, shown.pages.lastIndex)
+            if (target != pager.currentPage) {
+                keepChrome = chrome
+                scope.launch { pager.animateScrollToPage(target) }
+            }
+        }
     }
     val toggleLabel = stringResource(if (chrome) R.string.viewer_hide_controls else R.string.viewer_show_controls)
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).testTag("media-viewer")
@@ -646,7 +669,8 @@ fun ViewerScreen(
             Box(Modifier.matchParentSize().graphicsLayer { alpha = 1f - swipe.fraction }) {
                 ViewerChrome(request.item.displayName, position,
                     commands,
-                    actionable, chromeInsets, onClose = close) { command ->
+                    actionable, chromeInsets, onClose = close,
+                    onPictureInPicture = extras.onPictureInPicture.takeIf { onVideo }) { command ->
                     val item = request.item
                     when (command) {
                         ViewerCommand.SHARE -> onShare(item)
@@ -672,6 +696,15 @@ fun ViewerScreen(
                 }
             }
         }
+        var slideHint by remember { mutableStateOf(false) }
+        LaunchedEffect(slideshow) {
+            slideHint = slideshow
+            delay(SLIDE_HINT_MILLIS)
+            slideHint = false
+        }
+        if (slideHint && slideshow) GalleryOverlayPill(stringResource(R.string.viewer_slideshow_started),
+            Modifier.align(Alignment.BottomCenter).windowInsetsPadding(chromeInsets.only(WindowInsetsSides.Bottom))
+                .padding(bottom = 24.dp))
         if (snackbar == null) GallerySnackbarHost(ownSnackbar, Modifier.align(Alignment.BottomCenter)
             .windowInsetsPadding(chromeInsets.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
             .padding(bottom = if (chrome && !playing) ISLAND_CLEARANCE else 0.dp))
@@ -748,5 +781,6 @@ private fun ViewerFailure(
 
 private const val SWIPE_PAUSE_FRACTION = 0.15f
 
+private const val SLIDE_HINT_MILLIS = 2_500L
 private const val SLIDE_FADE_MILLIS = 300
 private const val SLIDE_MOVE_MILLIS = 600

@@ -11,7 +11,6 @@
     <string name="gallery_collage_columns">أعمدة</string>
     <string name="gallery_collage_rows">صفوف</string>
     <string name="gallery_collage_spacing">التباعد</string>
-    <string name="gallery_collage_dark">حدود سوداء</string>
     <string name="gallery_collage_save">حفظ الكولاج</string>
     <string name="gallery_collage_saved">تم الحفظ</string>
     <string name="gallery_collage_failed">تعذر إنشاء الكولاج</string>
@@ -20,4 +19,26 @@
     <string name="gallery_widget_albums">ألبوم متغير</string>
     <string name="gallery_widget_photos">أو صورة واحدة</string>
     <string name="gallery_cleaner_trash">نقل %1$d إلى المهملات · %2$s</string>
+    <string name="gallery_pip_unsupported">هذا الجهاز لا يدعم صورة داخل صورة</string>
+    <string name="gallery_collage_side">صورة جانبية كبيرة</string>
+    <string name="gallery_collage_margin">الإطار الخارجي</string>
+    <string name="gallery_collage_corners">زوايا مستديرة</string>
+    <string name="gallery_collage_color">لون الإطار</string>
+    <string name="gallery_collage_rotate">تدوير</string>
+    <string name="gallery_collage_flip">قلب</string>
+    <string name="gallery_collage_swap">تبديل</string>
+    <string name="gallery_collage_reset">إعادة ضبط</string>
+    <string name="gallery_collage_shuffle">خلط</string>
+    <string name="gallery_collage_zoom">تكبير</string>
+    <string name="gallery_collage_hint">اسحب الصورة لتحريكها، وقرّب بإصبعين، واضغط للتعديل</string>
+    <string name="gallery_collage_swap_hint">اضغط على صورة أخرى لتبديل مكانهما</string>
+    <string-array name="gallery_collage_colors">
+        <item>أبيض</item>
+        <item>أسود</item>
+        <item>كريمي</item>
+        <item>رملي</item>
+        <item>سماوي</item>
+        <item>خزامي</item>
+        <item>رمادي داكن</item>
+    </string-array>
 </resources>

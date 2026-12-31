@@ -11,7 +11,6 @@
     <string name="gallery_collage_columns">Columns</string>
     <string name="gallery_collage_rows">Rows</string>
     <string name="gallery_collage_spacing">Spacing</string>
-    <string name="gallery_collage_dark">Black border</string>
     <string name="gallery_collage_save">Save collage</string>
     <string name="gallery_collage_saved">Saved to Pictures/Collages</string>
     <string name="gallery_collage_failed">The collage could not be made</string>
@@ -20,4 +19,26 @@
     <string name="gallery_widget_albums">An album, changing over time</string>
     <string name="gallery_widget_photos">Or one photo</string>
     <string name="gallery_cleaner_trash">Move %1$d to trash · %2$s</string>
+    <string name="gallery_pip_unsupported">This device doesn\'t support picture in picture</string>
+    <string name="gallery_collage_side">Side feature</string>
+    <string name="gallery_collage_margin">Outer border</string>
+    <string name="gallery_collage_corners">Rounded corners</string>
+    <string name="gallery_collage_color">Border colour</string>
+    <string name="gallery_collage_rotate">Rotate</string>
+    <string name="gallery_collage_flip">Flip</string>
+    <string name="gallery_collage_swap">Swap</string>
+    <string name="gallery_collage_reset">Reset</string>
+    <string name="gallery_collage_shuffle">Shuffle</string>
+    <string name="gallery_collage_zoom">Zoom</string>
+    <string name="gallery_collage_hint">Drag a photo to move it, pinch to zoom, tap to edit</string>
+    <string name="gallery_collage_swap_hint">Tap another photo to swap places</string>
+    <string-array name="gallery_collage_colors">
+        <item>White</item>
+        <item>Black</item>
+        <item>Cream</item>
+        <item>Sand</item>
+        <item>Sky</item>
+        <item>Lavender</item>
+        <item>Slate</item>
+    </string-array>
 </resources>

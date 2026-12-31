@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PushPin
@@ -144,6 +145,7 @@ internal fun BoxScope.ViewerChrome(
     actionable: Boolean,
     insets: WindowInsets,
     onClose: () -> Unit,
+    onPictureInPicture: (() -> Unit)? = null,
     onCommand: (ViewerCommand) -> Unit,
 ) {
     val items = commands.menu.associateWith { command -> GalleryOverflowItem(command.label(commands.pinPlace), actionable,
@@ -167,6 +169,15 @@ internal fun BoxScope.ViewerChrome(
                     style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(position, color = Color.White.copy(alpha = SECONDARY_TEXT_ALPHA),
                     style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            if (onPictureInPicture != null) {
+                val pip = stringResource(R.string.viewer_pip)
+                GalleryTooltip(pip) {
+                    IconButton(onClick = onPictureInPicture, shapes = IconButtonDefaults.shapes(),
+                        modifier = Modifier.size(GallerySizes.minimumTouchTarget)) {
+                        Icon(Icons.Rounded.PictureInPictureAlt, pip)
+                    }
+                }
             }
             GalleryOverflowMenu(menu)
         }

@@ -126,6 +126,10 @@ class ViewerActivity : AppCompatActivity() {
     }
 
     private fun pictureInPicture(item: MediaTile, positionMs: Long, speed: Float, loop: Boolean) {
+        if (!packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)) {
+            lifecycleScope.launch { snackbar.show(getString(R.string.gallery_pip_unsupported), MessageLength.MEDIUM) }
+            return
+        }
         val uri = android.provider.MediaStore.Video.Media.getContentUri(item.key.volumeName, item.key.mediaStoreId)
         startActivity(com.samiiino.gallery.media.PipVideoActivity.intent(this, uri, positionMs, speed, loop))
         closeViewer(checkNotNull(model.state.value.request))
@@ -249,10 +253,7 @@ class ViewerActivity : AppCompatActivity() {
                                     onOpenInAlbum = ::openInAlbum.takeIf { callingActivity != null },
                                     favorite = favorite,
                                     onToggleFavorite = toggleFavorite,
-                                    onPictureInPicture = ::pictureInPicture.takeIf {
-                                        !hidden && !locked && packageManager.hasSystemFeature(
-                                            android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)
-                                    },
+                                    onPictureInPicture = ::pictureInPicture.takeIf { !hidden && !locked },
                                     guardHide = { item, hide -> pinGuard.items(listOf(item.key), item.displayName) { removal ->
                                         hide { removal?.let(pinGuard::removePins) }
                                     } })
