@@ -109,6 +109,9 @@ class ViewerZoomControl {
     }
 }
 
+/** Replaces double tap zoom on a still photo when the user chose another action. */
+val LocalViewerDoubleTap = androidx.compose.runtime.compositionLocalOf<(() -> Unit)?> { null }
+
 val LocalViewerZoomControl = staticCompositionLocalOf { ViewerZoomControl() }
 
 @Composable

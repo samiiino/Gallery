@@ -92,7 +92,7 @@ fun resolveGalleryNavigationLayout(
     val maximumNavigationWidth = GallerySizes.navigationMaximumWidth.value
     val availableNavigationWidth = (pane.widthDp - horizontalMargin * 2f).coerceAtLeast(0f)
     val cappedNavigationWidth = minOf(availableNavigationWidth, maximumNavigationWidth)
-    val destinationCount = GalleryRootDestination.entries.size
+    val destinationCount = GalleryDisplayOptions.tabs.size
     val oneRowWidth = GallerySizes.navigationLabelMinimumWidth.value * fontScale * destinationCount +
         GallerySizes.navigationVerticalPadding.value * 2f + GallerySizes.navigationItemGap.value * (destinationCount - 1)
     val layout = if (fontScale >= 1.8f || pane.widthDp < 360f || oneRowWidth > cappedNavigationWidth) {
@@ -102,7 +102,7 @@ fun resolveGalleryNavigationLayout(
     }
     val navigationWidth = cappedNavigationWidth
     val navigationLeft = pane.leftDp + (pane.widthDp - navigationWidth) / 2f
-    val rowCount = if (layout == GalleryNavigationLayout.BOTTOM_REFLOW) 2 else 1
+    val rowCount = if (layout == GalleryNavigationLayout.BOTTOM_REFLOW && destinationCount > 3) 2 else 1
     val navigationHeight =
         itemHeight * rowCount +
             GallerySizes.navigationItemGap.value * (rowCount - 1) +

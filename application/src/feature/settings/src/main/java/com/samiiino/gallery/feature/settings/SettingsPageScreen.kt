@@ -47,6 +47,7 @@ import com.samiiino.gallery.design.galleryGroupPosition
 import com.samiiino.gallery.domain.navigation.SettingTarget
 import com.samiiino.gallery.preferences.AppChoice
 import com.samiiino.gallery.preferences.AppLocale
+import com.samiiino.gallery.preferences.AppList
 import com.samiiino.gallery.preferences.AppPalette
 import com.samiiino.gallery.preferences.AppTheme
 import com.samiiino.gallery.preferences.AppToggle
@@ -270,6 +271,32 @@ private fun SettingItem(
             position = position,
             modifier = targetModifier,
         )
+        SettingTarget.TAB_ORDER -> OrderedListSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            options = TAB_OPTIONS,
+            defaults = TAB_OPTIONS.map { it.first },
+            saved = state.tabOrder,
+            fixed = "TIMELINE",
+            maximum = TAB_OPTIONS.size,
+            enabled = enabled,
+            onSave = { callbacks.onSetList(AppList.TABS, it) },
+            position = position,
+            modifier = targetModifier,
+        )
+        SettingTarget.SELECTION_BUTTONS -> OrderedListSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            options = SELECTION_OPTIONS,
+            defaults = listOf("TRASH", "SHARE"),
+            saved = state.selectionButtons,
+            fixed = null,
+            maximum = 4,
+            enabled = enabled,
+            onSave = { callbacks.onSetList(AppList.SELECTION_BUTTONS, it) },
+            position = position,
+            modifier = targetModifier,
+        )
         SettingTarget.APP_ICON -> AppIconSection(
             title = stringResource(item.titleResource),
             summary = stringResource(item.summaryResource),
@@ -392,6 +419,11 @@ private fun SettingItem(
         SettingTarget.COLOR_STYLE,
         SettingTarget.DAY_HEADER_SIZE,
         SettingTarget.DRAG_SCROLL_SPEED,
+        SettingTarget.PHOTO_DOUBLE_TAP,
+        SettingTarget.PHOTO_SWIPE_UP,
+        SettingTarget.PHOTO_SWIPE_DOWN,
+        SettingTarget.SLIDESHOW_TIME,
+        SettingTarget.SLIDESHOW_TRANSITION,
         -> {
             val choice = requireNotNull(item.target.choice)
             DialogChoiceSection(

@@ -225,6 +225,8 @@ internal class ViewerImages @Inject constructor(
             customActions = actions
         }
         val currentOnClick by rememberUpdatedState(onClick)
+        val customDoubleTap by rememberUpdatedState(LocalViewerDoubleTap.current)
+        val zoomDoubleTap = steppedDoubleTapZoom({ doubleTapZoom }, { doubleTapSteps }) { viewport }
         val earlyTap = Modifier.pointerInput(Unit) {
             var secondTapUntil = 0L
             awaitEachGesture {
@@ -255,7 +257,8 @@ internal class ViewerImages @Inject constructor(
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),
                     onClick = { onClick() },
-                    onDoubleClick = steppedDoubleTapZoom({ doubleTapZoom }, { doubleTapSteps }) { viewport },
+                    onDoubleClick = if (customDoubleTap == null) zoomDoubleTap
+                        else me.saket.telephoto.zoomable.DoubleClickToZoomListener { _, _ -> customDoubleTap?.invoke() },
                 )
             }
             if ((zoom.zoomFraction ?: 0f) <= 0.001f || !imageState.isImageDisplayed) {

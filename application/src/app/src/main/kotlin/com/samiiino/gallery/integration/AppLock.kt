@@ -25,6 +25,7 @@ import com.samiiino.gallery.MemoryStoryActivity
 import com.samiiino.gallery.OpenIntentActivity
 import com.samiiino.gallery.ViewerActivity
 import com.samiiino.gallery.design.GalleryDisplayOptions
+import com.samiiino.gallery.design.resolveTabs
 import com.samiiino.gallery.preferences.AnimationSpeed
 import com.samiiino.gallery.preferences.AppLockTimeout
 import com.samiiino.gallery.preferences.AppPreferences
@@ -72,6 +73,8 @@ internal data class DeviceOptions(
     val navigationLabels: Boolean = true,
     val tabShape: TabShape = TabShape.PILL,
     val accent: Int = 0,
+    val tabOrder: String = "",
+    val selectionButtons: String = "",
 ) {
     companion object {
         /** Set while the settings ask for secure windows, so the hidden-items screen does not lift it. */
@@ -95,6 +98,8 @@ internal data class DeviceOptions(
             navigationLabels = preferences.isOn(AppToggle.NAV_LABELS),
             tabShape = preferences.tabShape,
             accent = preferences.accent,
+            tabOrder = preferences.tabOrder,
+            selectionButtons = preferences.selectionButtons,
         )
     }
 }
@@ -193,6 +198,8 @@ class AppLock @Inject constructor(
         GalleryDisplayOptions.cornerScale = options.corners.scale
         GalleryDisplayOptions.saturation = options.colorStyle.saturation
         GalleryDisplayOptions.accent = options.accent
+        GalleryDisplayOptions.tabs = resolveTabs(options.tabOrder)
+        GalleryDisplayOptions.selectionButtons = options.selectionButtons.split(',').filter { it.isNotEmpty() }
         GalleryDisplayOptions.navigationLabels = options.navigationLabels
         GalleryDisplayOptions.tabCornerPercent = options.tabShape.percent
         RouteMotionTuning.style =
@@ -254,6 +261,8 @@ class AppLock @Inject constructor(
             navigationLabels = stored.getBoolean("nav_labels", fallback.navigationLabels),
             tabShape = named("tab_shape", fallback.tabShape),
             accent = stored.getInt("accent_color", fallback.accent),
+            tabOrder = stored.getString("tab_order", null).orEmpty(),
+            selectionButtons = stored.getString("selection_buttons", null).orEmpty(),
         )
     }
 
@@ -281,6 +290,8 @@ class AppLock @Inject constructor(
             .putBoolean("nav_labels", next.navigationLabels)
             .putString("tab_shape", next.tabShape.name)
             .putInt("accent_color", next.accent)
+            .putString("tab_order", next.tabOrder)
+            .putString("selection_buttons", next.selectionButtons)
             .apply()
     }
 

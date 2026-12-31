@@ -155,6 +155,11 @@ internal class DataStorePreferenceStore(
         it.remove(Keys.accent)
     }
 
+    override suspend fun updateList(list: AppList, value: String): Either<PreferenceUpdateFailure, Unit> = update {
+        val key = stringPreferencesKey(list.key)
+        if (value.isEmpty()) it.remove(key) else it[key] = value
+    }
+
     override suspend fun updateAccent(argb: Int): Either<PreferenceUpdateFailure, Unit> = update {
         if (argb == 0) it.remove(Keys.accent) else it[Keys.accent] = argb
     }
@@ -320,6 +325,8 @@ internal class DataStorePreferenceStore(
             theme = theme,
             palette = palette,
             accent = stored[Keys.accent] ?: 0,
+            tabOrder = stored[stringPreferencesKey(AppList.TABS.key)].orEmpty(),
+            selectionButtons = stored[stringPreferencesKey(AppList.SELECTION_BUTTONS.key)].orEmpty(),
             compactTimelineGridColumns = compactTimelineGridColumns,
             expandedTimelineGridColumns = expandedTimelineGridColumns,
             albumContentGridDensity = albumContentGridDensity,

@@ -267,6 +267,21 @@ enum class DayRadius(val dp: Float) { SMALL(10f), MEDIUM(20f), LARGE(32f) }
 @Serializable
 enum class TabShape(val percent: Int) { PILL(50), ROUNDED(30), SQUARE(12) }
 
+@Serializable
+enum class PhotoTap { ZOOM, FAVORITE, DETAILS, CLOSE, NOTHING }
+
+@Serializable
+enum class PhotoSwipe { NOTHING, CLOSE, DETAILS, SHARE, EDIT, FAVORITE, TRASH }
+
+@Serializable
+enum class SlideTime(val seconds: Int) { S2(2), S4(4), S6(6), S10(10) }
+
+@Serializable
+enum class SlideTransition { SLIDE, FADE, ZOOM }
+
+/** Choices that are an ordered list of names, stored comma separated. Empty means the default. */
+enum class AppList(val key: String) { TABS("tab_order"), SELECTION_BUTTONS("selection_buttons") }
+
 /** What the trash button does: move to the trash, ask, or delete for good. */
 @Serializable
 enum class DeleteMode { TRASH, ASK, PERMANENT }
@@ -303,6 +318,11 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     DAY_GROUP_RADIUS("day_group_radius", DayRadius.MEDIUM),
     TAB_SHAPE("tab_shape", TabShape.PILL),
     DELETE_MODE("delete_mode", DeleteMode.TRASH),
+    PHOTO_DOUBLE_TAP("photo_double_tap", PhotoTap.ZOOM),
+    PHOTO_SWIPE_UP("photo_swipe_up", PhotoSwipe.NOTHING),
+    PHOTO_SWIPE_DOWN("photo_swipe_down", PhotoSwipe.CLOSE),
+    SLIDESHOW_TIME("slideshow_time", SlideTime.S4),
+    SLIDESHOW_TRANSITION("slideshow_transition", SlideTransition.SLIDE),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -318,6 +338,8 @@ data class AppPreferences(
     val palette: AppPalette = AppPalette.DYNAMIC,
     /** A colour picked by the user as ARGB; 0 means the palette decides. */
     val accent: Int = 0,
+    val tabOrder: String = "",
+    val selectionButtons: String = "",
     val compactTimelineGridColumns: TimelineGridColumnChoice = TimelineGridColumnChoice.AUTOMATIC,
     val expandedTimelineGridColumns: TimelineGridColumnChoice = TimelineGridColumnChoice.AUTOMATIC,
     val albumsGridDensity: MediaGridDensity = MediaGridDensity.AUTOMATIC,
@@ -350,6 +372,11 @@ data class AppPreferences(
 
     fun choice(choice: AppChoice): Enum<*> = choice.option(choices[choice])
 
+    val photoDoubleTap: PhotoTap get() = choice(AppChoice.PHOTO_DOUBLE_TAP) as PhotoTap
+    val photoSwipeUp: PhotoSwipe get() = choice(AppChoice.PHOTO_SWIPE_UP) as PhotoSwipe
+    val photoSwipeDown: PhotoSwipe get() = choice(AppChoice.PHOTO_SWIPE_DOWN) as PhotoSwipe
+    val slideTime: SlideTime get() = choice(AppChoice.SLIDESHOW_TIME) as SlideTime
+    val slideTransition: SlideTransition get() = choice(AppChoice.SLIDESHOW_TRANSITION) as SlideTransition
     val videoStart: VideoStart get() = choice(AppChoice.VIDEO_START) as VideoStart
     val videoResume: VideoResume get() = choice(AppChoice.VIDEO_RESUME) as VideoResume
     val doubleTapZoom: DoubleTapZoom get() = choice(AppChoice.DOUBLE_TAP_ZOOM) as DoubleTapZoom
@@ -440,6 +467,8 @@ interface PreferenceStore {
     suspend fun updateTheme(theme: AppTheme): Either<PreferenceUpdateFailure, Unit>
 
     suspend fun updatePalette(palette: AppPalette): Either<PreferenceUpdateFailure, Unit>
+
+    suspend fun updateList(list: AppList, value: String): Either<PreferenceUpdateFailure, Unit> = Either.Right(Unit)
 
     suspend fun updateAccent(argb: Int): Either<PreferenceUpdateFailure, Unit> = Either.Right(Unit)
 

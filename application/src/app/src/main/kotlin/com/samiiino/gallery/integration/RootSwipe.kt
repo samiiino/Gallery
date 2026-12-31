@@ -99,7 +99,7 @@ internal class RootSwipe(
         if (!motion.navigation.releaseSwipe(id, target)) return
         val end = when {
             target == null -> 0f
-            target.ordinal > root.ordinal -> -width.toFloat()
+            tabIndex(target) > tabIndex(root) -> -width.toFloat()
             else -> width.toFloat()
         }
         settling = id to scope.launch {

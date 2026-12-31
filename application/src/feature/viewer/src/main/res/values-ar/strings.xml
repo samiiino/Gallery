@@ -81,4 +81,5 @@
     <string name="viewer_hide_tip_opt_out">عدم الإظهار مجددًا</string>
     <string name="viewer_favorite_add">تفضيل</string>
     <string name="viewer_favorite_remove">إلغاء التفضيل</string>
+    <string name="viewer_slideshow">عرض الشرائح</string>
 </resources>

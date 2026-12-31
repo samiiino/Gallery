@@ -1,5 +1,6 @@
 package com.samiiino.gallery.integration
 
+import com.samiiino.gallery.design.GalleryDisplayOptions
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.CubicBezierEasing
@@ -52,7 +53,7 @@ internal fun routeMotionKind(from: List<AppNavKey>, to: List<AppNavKey>): RouteM
     val toRoot = to.first() as? RootKey
     if (fromRoot != null && toRoot != null && fromRoot != toRoot) {
         if (from.size != 1 || to.size != 1) return null
-        return if (toRoot.destination.ordinal > fromRoot.destination.ordinal) RouteMotionKind.FORWARD else RouteMotionKind.BACKWARD
+        return if (tabIndex(toRoot.destination) > tabIndex(fromRoot.destination)) RouteMotionKind.FORWARD else RouteMotionKind.BACKWARD
     }
     if (to.size > from.size && to.subList(0, from.size) == from) return RouteMotionKind.PUSH
     if (to.size < from.size && from.subList(0, to.size) == to) return RouteMotionKind.POP
@@ -105,12 +106,12 @@ internal fun rootSwipeTarget(
         offset >= minOf(distanceThreshold, width / 2f) -> -1
         else -> 0
     }
-    return if (step == 0) null else RootDestination.entries.getOrNull(current.ordinal + step)
+    return if (step == 0) null else besideTab(current, step)
 }
 
 internal fun rootSwipeOffset(current: RootDestination, offset: Float, width: Int): Float {
-    val min = if (current.ordinal < RootDestination.entries.lastIndex) -width.toFloat() else 0f
-    val max = if (current.ordinal > 0) width.toFloat() else 0f
+    val min = if (besideTab(current, 1) != null) -width.toFloat() else 0f
+    val max = if (besideTab(current, -1) != null) width.toFloat() else 0f
     return offset.coerceIn(min, max)
 }
 
@@ -138,7 +139,7 @@ internal class RouteMotionState(val navigation: NavigationTransitionOwner) {
     val neighbors by derivedStateOf {
         val root = swipeRoot
         val step = when { swipeOffset < 0f -> 1; swipeOffset > 0f -> -1; else -> 0 }
-        val neighbor = root?.takeIf { step != 0 }?.let { RootDestination.entries.getOrNull(it.ordinal + step) }
+        val neighbor = root?.takeIf { step != 0 }?.let { besideTab(it, step) }
         RootContentKeySets[neighbor] ?: emptySet()
     }
 
@@ -147,6 +148,17 @@ internal class RouteMotionState(val navigation: NavigationTransitionOwner) {
         progress.snapTo(0f)
         prepared = id
     }
+}
+
+/** The tabs in the order the user arranged them. */
+private fun tabOrder(): List<RootDestination> = GalleryDisplayOptions.tabs.map { RootDestination.valueOf(it.name) }
+
+internal fun tabIndex(destination: RootDestination): Int = tabOrder().indexOf(destination)
+
+internal fun besideTab(current: RootDestination, step: Int): RootDestination? {
+    val tabs = tabOrder()
+    val index = tabs.indexOf(current)
+    return if (index < 0) null else tabs.getOrNull(index + step)
 }
 
 private val RootContentKeys = RootDestination.entries.associateWith { NavEntry(RootKey(it)) {}.contentKey }

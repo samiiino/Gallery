@@ -198,9 +198,9 @@ private data class BrowseRetentionScene(
                 if (swipeRoot != null && (motion.swiping || motion.swipeOffset != 0f)) {
                     val sign = if (rtl) -1 else 1
                     val offset = motion.swipeOffset
-                    RootDestination.entries.getOrNull(swipeRoot.ordinal - 1)
+                    besideTab(swipeRoot, -1)
                         ?.let { place(navContentKey(RootKey(it)), ((offset - width) * sign).toInt()) }
-                    RootDestination.entries.getOrNull(swipeRoot.ordinal + 1)
+                    besideTab(swipeRoot, 1)
                         ?.let { place(navContentKey(RootKey(it)), ((offset + width) * sign).toInt()) }
                     place(front, (offset * sign).toInt())
                 } else if (outgoing != null && outgoing != front && kind != null) {

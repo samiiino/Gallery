@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Slideshow
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material3.FilledTonalIconButton
@@ -62,11 +63,12 @@ import com.samiiino.gallery.domain.media.PinScope
 import com.samiiino.gallery.domain.media.offersFavorite
 
 internal enum class ViewerCommand {
-    SHARE, RESTORE, EDIT, DETAILS, OPEN_IN_ALBUM, FAVORITE, UNFAVORITE, PIN, UNPIN, WALLPAPER, COPY, MOVE, HIDE, LOCK, UNHIDE, TRASH, DELETE_FOREVER
+    SHARE, RESTORE, EDIT, DETAILS, OPEN_IN_ALBUM, SLIDESHOW, FAVORITE, UNFAVORITE, PIN, UNPIN, WALLPAPER, COPY, MOVE, HIDE, LOCK, UNHIDE, TRASH, DELETE_FOREVER
 }
 
 private val MENU_ROWS = listOf(
     setOf(ViewerCommand.OPEN_IN_ALBUM),
+    setOf(ViewerCommand.SLIDESHOW),
     setOf(ViewerCommand.PIN, ViewerCommand.UNPIN),
     setOf(ViewerCommand.WALLPAPER),
     setOf(ViewerCommand.HIDE, ViewerCommand.UNHIDE),
@@ -93,6 +95,7 @@ internal fun viewerCommands(
     wallpaper: Boolean = false,
     favorite: Boolean? = null,
     album: Boolean = false,
+    slideshow: Boolean = false,
 ): ViewerCommands {
     if (membership == MediaCollectionMembership.Locked) return ViewerCommands(emptyList(), emptyList())
     val info = ViewerCommand.DETAILS.takeIf { details }
@@ -108,6 +111,7 @@ internal fun viewerCommands(
         is MediaCollectionMembership.Trash, is MediaCollectionMembership.Hidden -> emptyList()
         else -> listOfNotNull(when (pinned) { true -> ViewerCommand.UNPIN; false -> ViewerCommand.PIN; null -> null },
             ViewerCommand.OPEN_IN_ALBUM.takeIf { album && membership.outsideAlbums() },
+            ViewerCommand.SLIDESHOW.takeIf { slideshow },
             ViewerCommand.WALLPAPER.takeIf { wallpaper }, ViewerCommand.COPY.takeIf { transfers }, ViewerCommand.MOVE.takeIf { transfers },
             ViewerCommand.HIDE, ViewerCommand.LOCK.takeIf { lock })
     }
@@ -197,6 +201,7 @@ private fun ViewerCommand.label(place: ViewerPinPlace?): String = stringResource
     ViewerCommand.EDIT -> R.string.viewer_edit
     ViewerCommand.DETAILS -> R.string.viewer_details
     ViewerCommand.OPEN_IN_ALBUM -> R.string.viewer_open_in_album
+    ViewerCommand.SLIDESHOW -> R.string.viewer_slideshow
     ViewerCommand.TRASH -> R.string.viewer_trash
     ViewerCommand.RESTORE -> R.string.viewer_restore
     ViewerCommand.DELETE_FOREVER -> R.string.viewer_delete_forever
@@ -225,6 +230,7 @@ private fun ViewerCommand.icon(): ImageVector? = when (this) {
     ViewerCommand.EDIT -> Icons.Rounded.Edit
     ViewerCommand.DETAILS -> Icons.Rounded.Info
     ViewerCommand.OPEN_IN_ALBUM -> Icons.Rounded.PhotoLibrary
+    ViewerCommand.SLIDESHOW -> Icons.Rounded.Slideshow
     ViewerCommand.TRASH -> Icons.Rounded.DeleteOutline
     ViewerCommand.RESTORE -> Icons.Rounded.Restore
     ViewerCommand.DELETE_FOREVER -> Icons.Rounded.DeleteForever

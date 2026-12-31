@@ -217,3 +217,29 @@ internal fun GalleryIconGlyph.imageVector(selected: Boolean): ImageVector = when
     GalleryIconGlyph.ALBUMS -> Icons.Rounded.PhotoLibrary
     GalleryIconGlyph.CHEVRON_FORWARD -> Icons.AutoMirrored.Rounded.KeyboardArrowRight
 }
+
+/** The same button as [GalleryTopAppBarIconButton] for icons outside the glyph set. */
+@Composable
+fun GalleryTopAppBarVectorButton(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    GalleryTooltip(contentDescription) {
+        FilledTonalIconButton(
+            onClick = onClick,
+            shapes = IconButtonDefaults.shapes(),
+            enabled = enabled,
+            modifier = modifier.padding(horizontal = 2.dp),
+            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.5f),
+            ),
+        ) {
+            Icon(imageVector = icon, contentDescription = contentDescription)
+        }
+    }
+}

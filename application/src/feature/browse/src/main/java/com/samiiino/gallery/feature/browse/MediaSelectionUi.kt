@@ -1,5 +1,8 @@
 package com.samiiino.gallery.feature.browse
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.samiiino.gallery.design.GalleryTopAppBarVectorButton
+import com.samiiino.gallery.design.GalleryDisplayOptions
 import com.samiiino.gallery.preferences.CheckPosition
 import com.samiiino.gallery.design.GalleryMediaOverlay
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -106,6 +109,11 @@ internal fun MediaSelectionBar(state: MediaSelectionState, onClear: () -> Unit, 
         modifier = Modifier.testTag("media-selection-bar").semantics { liveRegion = LiveRegionMode.Polite },
         navigation = { GalleryTopAppBarIconButton(GalleryIconGlyph.CLEAR, stringResource(R.string.browse_selection_clear), onClear) },
         actions = {
+            if (GalleryDisplayOptions.selectionButtons.isNotEmpty()) {
+                CustomSelectionActions(GalleryDisplayOptions.selectionButtons, state, onClear, onRetry, onShare, onTrash,
+                    onTransfer, onHide, onDetails, onLock, pin, favorite)
+                return@GalleryTopAppBar
+            }
             val unfavorite = favorite?.takeIf { unfavoriteFirst }
             if (unfavorite != null) GalleryTopAppBarIconButton(GalleryIconGlyph.FAVORITE, stringResource(R.string.browse_favorite_remove),
                 unfavorite.remove, Modifier.testTag("selection-unfavorite"), enabled = state.active && state.verified, selected = true)
@@ -162,6 +170,59 @@ internal fun MediaSelectionBar(state: MediaSelectionState, onClear: () -> Unit, 
             if (overflow.isNotEmpty()) GalleryOverflowMenu(overflow, inTopAppBar = true)
         },
     )
+}
+
+private class SelectionAction(val name: String, val label: String, val icon: ImageVector, val enabled: Boolean,
+    val run: () -> Unit)
+
+/** The bar with the user's own buttons, in their order; everything else goes to the menu. */
+@Composable
+private fun CustomSelectionActions(buttons: List<String>, state: MediaSelectionState, onClear: () -> Unit,
+    onRetry: () -> Unit, onShare: (List<MediaTile>) -> Unit, onTrash: (List<MediaTile>) -> Unit,
+    onTransfer: MediaTransferAction?, onHide: MediaHideAction?, onDetails: ((MediaTile) -> Unit)?,
+    onLock: MediaLockAction?, pin: SelectionPin?, favorite: SelectionFavorite?) {
+    val enabled = state.active && state.verified
+    val chosen = state.items.values.toList()
+    val all = mutableListOf<SelectionAction>()
+    all += SelectionAction("TRASH", stringResource(R.string.browse_trash), Icons.Rounded.DeleteOutline, enabled) { onTrash(chosen) }
+    all += SelectionAction("SHARE", stringResource(R.string.browse_share), Icons.Rounded.Share, enabled) { onShare(chosen) }
+    when (favorite?.lookup?.adds()) {
+        true -> all += SelectionAction("FAVORITE", stringResource(R.string.browse_favorite_add),
+            Icons.Rounded.FavoriteBorder, enabled) { favorite.toggle() }
+        false -> all += SelectionAction("FAVORITE", stringResource(R.string.browse_favorite_remove),
+            Icons.Rounded.Favorite, enabled) { favorite.toggle() }
+        null -> Unit
+    }
+    if (onDetails != null && chosen.size == 1) {
+        val target = state.detailsTarget()
+        all += SelectionAction("DETAILS", stringResource(R.string.browse_details), Icons.Rounded.Info, target != null) {
+            target?.let(onDetails)
+        }
+    }
+    if (onTransfer != null) {
+        all += SelectionAction("COPY", stringResource(R.string.browse_transfer_copy), Icons.Rounded.ContentCopy, enabled) {
+            onTransfer(TransferKind.COPY, chosen, onClear)
+        }
+        all += SelectionAction("MOVE", stringResource(R.string.browse_transfer_move),
+            Icons.AutoMirrored.Rounded.DriveFileMove, enabled) { onTransfer(TransferKind.MOVE, chosen, onClear) }
+    }
+    if (onHide != null) all += SelectionAction("HIDE", stringResource(R.string.browse_hide), Icons.Rounded.VisibilityOff,
+        enabled) { onHide(chosen, onClear) }
+    if (onLock != null) all += SelectionAction("LOCK", stringResource(R.string.browse_lock), Icons.Rounded.Lock, enabled) {
+        onLock(ShareLock.Items(state.items.keys.toList()))
+    }
+    if (state.failed) GalleryTopAppBarIconButton(GalleryIconGlyph.REFRESH, stringResource(R.string.browse_timeline_retry), onRetry)
+    val shown = buttons.mapNotNull { name -> all.firstOrNull { it.name == name } }
+    shown.forEach { GalleryTopAppBarVectorButton(it.icon, it.label, it.run, enabled = it.enabled) }
+    val overflow = (all - shown.toSet()).map { GalleryOverflowItem(it.label, it.enabled, it.icon, onClick = it.run) } +
+        listOfNotNull(when (pin?.lookup) {
+            SelectionPinLookup.AllPinned ->
+                GalleryOverflowItem(stringResource(pin.place.unpinLabel()), enabled, Icons.Outlined.PushPin) { pin.toggle() }
+            SelectionPinLookup.Mixed ->
+                GalleryOverflowItem(stringResource(pin.place.pinLabel()), enabled, Icons.Rounded.PushPin) { pin.toggle() }
+            else -> null
+        })
+    if (overflow.isNotEmpty()) GalleryOverflowMenu(overflow, inTopAppBar = true)
 }
 
 private fun SelectionPinPlace.pinLabel(): Int = when (this) {

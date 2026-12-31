@@ -242,6 +242,9 @@ object GalleryDisplayOptions {
     var cornerScale by mutableStateOf(1f)
     var saturation by mutableStateOf(1f)
     var accent by mutableStateOf(0)
+    var tabs by mutableStateOf(GalleryRootDestination.entries.toList())
+    /** Names of the buttons shown while selecting; empty keeps the standard bar. */
+    var selectionButtons by mutableStateOf(emptyList<String>())
     var navigationLabels by mutableStateOf(true)
     var tabCornerPercent by mutableStateOf(50)
 }

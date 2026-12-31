@@ -23,6 +23,10 @@ import com.samiiino.gallery.preferences.AppLockTimeout
 import com.samiiino.gallery.preferences.PerformanceMode
 import com.samiiino.gallery.preferences.TransitionStyle
 import com.samiiino.gallery.preferences.AppToggle
+import com.samiiino.gallery.preferences.PhotoTap
+import com.samiiino.gallery.preferences.PhotoSwipe
+import com.samiiino.gallery.preferences.SlideTime
+import com.samiiino.gallery.preferences.SlideTransition
 import com.samiiino.gallery.preferences.DeleteMode
 import com.samiiino.gallery.preferences.DoubleTapZoom
 import com.samiiino.gallery.preferences.MemoryPhotoTime
@@ -105,11 +109,35 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.COLOR_STYLE -> AppChoice.COLOR_STYLE
         SettingTarget.DAY_HEADER_SIZE -> AppChoice.DAY_HEADER_SIZE
         SettingTarget.DRAG_SCROLL_SPEED -> AppChoice.DRAG_SCROLL_SPEED
+        SettingTarget.PHOTO_DOUBLE_TAP -> AppChoice.PHOTO_DOUBLE_TAP
+        SettingTarget.PHOTO_SWIPE_UP -> AppChoice.PHOTO_SWIPE_UP
+        SettingTarget.PHOTO_SWIPE_DOWN -> AppChoice.PHOTO_SWIPE_DOWN
+        SettingTarget.SLIDESHOW_TIME -> AppChoice.SLIDESHOW_TIME
+        SettingTarget.SLIDESHOW_TRANSITION -> AppChoice.SLIDESHOW_TRANSITION
         else -> null
     }
 
 @StringRes
 internal fun choiceLabel(value: Enum<*>): Int = when (value) {
+    PhotoTap.ZOOM -> R.string.settings_action_zoom
+    PhotoTap.FAVORITE -> R.string.settings_action_favorite
+    PhotoTap.DETAILS -> R.string.settings_action_details
+    PhotoTap.CLOSE -> R.string.settings_action_close
+    PhotoTap.NOTHING -> R.string.settings_action_nothing
+    PhotoSwipe.NOTHING -> R.string.settings_action_nothing
+    PhotoSwipe.CLOSE -> R.string.settings_action_close
+    PhotoSwipe.DETAILS -> R.string.settings_action_details
+    PhotoSwipe.SHARE -> R.string.settings_action_share
+    PhotoSwipe.EDIT -> R.string.settings_action_edit
+    PhotoSwipe.FAVORITE -> R.string.settings_action_favorite
+    PhotoSwipe.TRASH -> R.string.settings_action_trash
+    SlideTime.S2 -> R.string.settings_action_2s
+    SlideTime.S4 -> R.string.settings_action_4s
+    SlideTime.S6 -> R.string.settings_action_6s
+    SlideTime.S10 -> R.string.settings_action_10s
+    SlideTransition.SLIDE -> R.string.settings_action_slide
+    SlideTransition.FADE -> R.string.settings_action_fade
+    SlideTransition.ZOOM -> R.string.settings_action_slowzoom
     DeleteMode.TRASH -> R.string.settings_delete_mode_trash
     DeleteMode.ASK -> R.string.settings_delete_mode_ask
     DeleteMode.PERMANENT -> R.string.settings_delete_mode_permanent

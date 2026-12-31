@@ -31,6 +31,7 @@ import com.samiiino.gallery.domain.navigation.SettingsPage
 import com.samiiino.gallery.preferences.AppChoice
 import com.samiiino.gallery.preferences.AppLocale
 import com.samiiino.gallery.preferences.AppLocaleAdapter
+import com.samiiino.gallery.preferences.AppList
 import com.samiiino.gallery.preferences.AppPalette
 import com.samiiino.gallery.preferences.AppPreferences
 import com.samiiino.gallery.preferences.AppTheme
@@ -62,6 +63,7 @@ internal sealed interface SettingsPageAction {
     data class Theme(val value: AppTheme) : SettingsPageAction
     data class Palette(val value: AppPalette) : SettingsPageAction
     data class Accent(val argb: Int) : SettingsPageAction
+    data class Ordered(val list: AppList, val value: String) : SettingsPageAction
     data class Grid(val grid: GridSetting) : SettingsPageAction
     data class NavigationAnimations(val enabled: Boolean) : SettingsPageAction
     data class ConfirmTrash(val enabled: Boolean) : SettingsPageAction
@@ -128,6 +130,8 @@ internal class SettingsPageViewModel @Inject constructor(
 
     fun selectPalette(value: AppPalette) = admit(SettingsPageAction.Palette(value))
 
+    fun setList(list: AppList, value: String) = admit(SettingsPageAction.Ordered(list, value))
+
     fun selectAccent(argb: Int) = admit(SettingsPageAction.Accent(argb))
 
     fun setGrid(grid: GridSetting) = admit(SettingsPageAction.Grid(grid))
@@ -170,6 +174,7 @@ internal class SettingsPageViewModel @Inject constructor(
                 is SettingsPageAction.Locale -> persistAndApplyLocale(action.value, store, localeAdapter)
                 is SettingsPageAction.Theme -> store.updateTheme(action.value)
                 is SettingsPageAction.Palette -> store.updatePalette(action.value)
+                is SettingsPageAction.Ordered -> store.updateList(action.list, action.value)
                 is SettingsPageAction.Accent -> store.updateAccent(action.argb)
                 is SettingsPageAction.Grid -> store.updateGrid(action.grid)
                 is SettingsPageAction.NavigationAnimations -> store.updateNavigationAnimations(action.enabled)
@@ -299,6 +304,8 @@ fun SettingsPageRoute(
             theme = preferences.theme,
             palette = preferences.palette,
             accent = preferences.accent,
+            tabOrder = preferences.tabOrder,
+            selectionButtons = preferences.selectionButtons,
             compactTimelineGridColumns = preferences.compactTimelineGridColumns,
             expandedTimelineGridColumns = preferences.expandedTimelineGridColumns,
             albumContentGridDensity = preferences.albumContentGridDensity,
@@ -329,6 +336,7 @@ fun SettingsPageRoute(
             onSelectTheme = model::selectTheme,
             onSelectPalette = model::selectPalette,
             onSelectAccent = model::selectAccent,
+            onSetList = model::setList,
             onSetGrid = model::setGrid,
             onSetNavigationAnimations = model::setNavigationAnimations,
             onSetConfirmTrash = model::setConfirmTrash,

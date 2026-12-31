@@ -6,6 +6,7 @@ import com.samiiino.gallery.domain.navigation.SettingTarget
 import com.samiiino.gallery.domain.navigation.SettingsPage
 import com.samiiino.gallery.preferences.AppChoice
 import com.samiiino.gallery.preferences.AppLocale
+import com.samiiino.gallery.preferences.AppList
 import com.samiiino.gallery.preferences.AppPalette
 import com.samiiino.gallery.preferences.AppTheme
 import com.samiiino.gallery.preferences.AppToggle
@@ -48,6 +49,8 @@ data class SettingsPageState(
     val theme: AppTheme,
     val palette: AppPalette,
     val accent: Int = 0,
+    val tabOrder: String = "",
+    val selectionButtons: String = "",
     val compactTimelineGridColumns: TimelineGridColumnChoice,
     val expandedTimelineGridColumns: TimelineGridColumnChoice,
     val albumContentGridDensity: MediaGridDensity = MediaGridDensity.AUTOMATIC,
@@ -75,6 +78,7 @@ data class SettingsPageCallbacks(
     val onSelectTheme: (AppTheme) -> Unit,
     val onSelectPalette: (AppPalette) -> Unit,
     val onSelectAccent: (Int) -> Unit = {},
+    val onSetList: (AppList, String) -> Unit = { _, _ -> },
     val onSetGrid: (GridSetting) -> Unit = {},
     val onSetNavigationAnimations: (Boolean) -> Unit = {},
     val onSetConfirmTrash: (Boolean) -> Unit = {},

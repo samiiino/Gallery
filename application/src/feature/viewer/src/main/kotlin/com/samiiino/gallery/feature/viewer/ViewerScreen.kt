@@ -1,5 +1,13 @@
 package com.samiiino.gallery.feature.viewer
 
+import com.samiiino.gallery.preferences.SlideTransition
+import com.samiiino.gallery.preferences.PhotoTap
+import com.samiiino.gallery.preferences.PhotoSwipe
+import com.samiiino.gallery.media.LocalViewerDoubleTap
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Animatable
 import android.text.BidiFormatter
 import kotlinx.coroutines.delay
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -305,6 +313,49 @@ fun ViewerScreen(
         }
     }
     val swipe = remember { ViewerSwipeState() }
+    var slideshow by rememberSaveable { mutableStateOf(false) }
+    val slideAlpha = remember { Animatable(1f) }
+    val slideScale = remember { Animatable(1f) }
+    LaunchedEffect(slideshow) {
+        if (!slideshow) {
+            slideAlpha.snapTo(1f)
+            slideScale.snapTo(1f)
+            return@LaunchedEffect
+        }
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (slideshow) {
+                snapshotFlow {
+                    !pager.isScrollInProgress &&
+                        shown.pages.getOrNull(pager.settledPage)?.media?.key == state.request?.item?.key
+                }.first { it }
+                slideScale.snapTo(1f)
+                slideAlpha.animateTo(1f, tween(SLIDE_FADE_MILLIS))
+                val millis = settings.slideSeconds * 1_000
+                if (settings.slideTransition == SlideTransition.ZOOM) {
+                    slideScale.animateTo(1.08f, tween(millis, easing = LinearEasing))
+                } else delay(millis.toLong())
+                val next = pager.currentPage + 1
+                if (next > shown.pages.lastIndex) {
+                    slideshow = false
+                    chrome = true
+                } else if (settings.slideTransition == SlideTransition.SLIDE) {
+                    pager.animateScrollToPage(next, animationSpec = tween(SLIDE_MOVE_MILLIS))
+                } else {
+                    slideAlpha.animateTo(0f, tween(SLIDE_FADE_MILLIS))
+                    pager.scrollToPage(next)
+                }
+            }
+        }
+    }
+    LaunchedEffect(chrome) { if (chrome) slideshow = false }
+    val view = LocalView.current
+    DisposableEffect(slideshow) {
+        if (slideshow) view.keepScreenOn = true
+        onDispose { if (slideshow) view.keepScreenOn = false }
+    }
+    BackHandler(enabled = slideshow) { slideshow = false; chrome = true }
+    // Filled in below, once it is known what this item allows.
+    val photoAction = remember { mutableStateOf<(PhotoSwipe) -> Unit>({}) }
     val zoomControl = remember { ViewerZoomControl() }
     val move: (Int) -> Unit = { delta ->
         if (!swipe.active) scope.launch { pager.animateScrollToPage((pager.currentPage + delta).coerceIn(0, shown.pages.lastIndex)) }
@@ -341,8 +392,20 @@ fun ViewerScreen(
             delay(350)
             neighbourPages = 1
         }
+        val doubleTap: (() -> Unit)? = when (settings.photoDoubleTap) {
+            PhotoTap.ZOOM -> null
+            PhotoTap.FAVORITE -> { { photoAction.value(PhotoSwipe.FAVORITE) } }
+            PhotoTap.DETAILS -> { { photoAction.value(PhotoSwipe.DETAILS) } }
+            PhotoTap.CLOSE -> { { photoAction.value(PhotoSwipe.CLOSE) } }
+            PhotoTap.NOTHING -> { {} }
+        }
+        CompositionLocalProvider(LocalViewerDoubleTap provides doubleTap) {
         HorizontalPager(pager, key = { shown.pages[it].media.key.toString() }, beyondViewportPageCount = neighbourPages,
-            userScrollEnabled = !swipe.closing && !locked, modifier = Modifier.fillMaxSize()) { index ->
+            userScrollEnabled = !swipe.closing && !locked, modifier = Modifier.fillMaxSize().graphicsLayer {
+                alpha = slideAlpha.value
+                scaleX = slideScale.value
+                scaleY = slideScale.value
+            }) { index ->
             val shownPage = shown.pages[index]
             val page = if (shownPage.media.key == request.item.key)
                 state.pages.firstOrNull { it.media.key == request.item.key } ?: shownPage else shownPage
@@ -377,9 +440,16 @@ fun ViewerScreen(
                 val swipeable = if (!selected) Modifier else Modifier
                     .swipeToClose(swipe, scope,
                         enabled = { swipeCloseEligible(page.media.key.kind, swipeReady.value, fitted || zoomControl.fitted) &&
+                            (page.media.key.kind != MediaKind.IMAGE || settings.swipeDown == PhotoSwipe.CLOSE) &&
                             !locked &&
                             !exiting && !pager.isScrollInProgress },
                         onClose = close)
+                    .photoSwipes(
+                        up = page.media.key.kind == MediaKind.IMAGE && settings.swipeUp != PhotoSwipe.NOTHING,
+                        down = page.media.key.kind == MediaKind.IMAGE && settings.swipeDown != PhotoSwipe.NOTHING &&
+                            settings.swipeDown != PhotoSwipe.CLOSE,
+                        enabled = { (fitted || zoomControl.fitted) && !locked && !exiting && !pager.isScrollInProgress },
+                    ) { up -> photoAction.value(if (up) settings.swipeUp else settings.swipeDown) }
                     .graphicsLayer { translationY = swipe.offset; scaleX = swipe.scale; scaleY = swipe.scale }
                 Box(Modifier.fillMaxSize().clipToBounds().then(swipeable).testTag("viewer-page:${page.media.key.mediaStoreId}")) {
                     LaunchedEffect(pager.isScrollInProgress, pager.settledPage, ready) {
@@ -522,6 +592,7 @@ fun ViewerScreen(
                 }
             }
         }
+        }
         val actionable = state.confirmed && !pager.isScrollInProgress && onSelectedPage &&
             state.pages.any { it.media.key == request.item.key && it.availability == ViewerPageAvailability.AVAILABLE }
         val video = model.video
@@ -546,16 +617,35 @@ fun ViewerScreen(
                 false
             }
         }
+        val commands = viewerCommands(request.collection.membership, onDetails != null, onTransfer != null, playing,
+                        edit = onEdit != null && (if (request.item.mayAnimate()) trimmable else editable(request.item)),
+                        lock = onLock != null, pinned = pinned.takeIf { onTogglePin != null },
+                        wallpaper = onWallpaper != null && request.item.key.kind == MediaKind.IMAGE,
+                        favorite = favorite.takeIf { onToggleFavorite != null }, album = onOpenInAlbum != null, slideshow = shown.count > 1)
+        SideEffect {
+            photoAction.value = { action ->
+                val item = request.item
+                val allowed = commands.menu
+                when (action) {
+                    PhotoSwipe.NOTHING -> Unit
+                    PhotoSwipe.CLOSE -> close()
+                    PhotoSwipe.DETAILS -> if (ViewerCommand.DETAILS in allowed) onDetails?.invoke(item)
+                    PhotoSwipe.SHARE -> if (ViewerCommand.SHARE in allowed) onShare(item)
+                    PhotoSwipe.EDIT -> if (ViewerCommand.EDIT in allowed) onEdit?.invoke(item)
+                    PhotoSwipe.FAVORITE ->
+                        if (ViewerCommand.FAVORITE in allowed || ViewerCommand.UNFAVORITE in allowed) onToggleFavorite?.invoke()
+                    PhotoSwipe.TRASH -> if (ViewerCommand.TRASH in allowed) {
+                        onMutation(com.samiiino.gallery.library.MutationAction.TRASH, item)
+                    }
+                }
+            }
+        }
         if (chrome && !locked) {
             val position = stringResource(R.string.viewer_position,
                 (shown.firstOrdinal + pager.currentPage + 1).coerceAtLeast(1), shown.count)
             Box(Modifier.matchParentSize().graphicsLayer { alpha = 1f - swipe.fraction }) {
                 ViewerChrome(request.item.displayName, position,
-                    viewerCommands(request.collection.membership, onDetails != null, onTransfer != null, playing,
-                        edit = onEdit != null && (if (request.item.mayAnimate()) trimmable else editable(request.item)),
-                        lock = onLock != null, pinned = pinned.takeIf { onTogglePin != null },
-                        wallpaper = onWallpaper != null && request.item.key.kind == MediaKind.IMAGE,
-                        favorite = favorite.takeIf { onToggleFavorite != null }, album = onOpenInAlbum != null),
+                    commands,
                     actionable, chromeInsets, onClose = close) { command ->
                     val item = request.item
                     when (command) {
@@ -573,6 +663,10 @@ fun ViewerScreen(
                         ViewerCommand.PIN, ViewerCommand.UNPIN -> onTogglePin?.invoke()
                         ViewerCommand.WALLPAPER -> onWallpaper?.invoke(item)
                         ViewerCommand.OPEN_IN_ALBUM -> onOpenInAlbum?.invoke(item)
+                        ViewerCommand.SLIDESHOW -> {
+                            chrome = false
+                            slideshow = true
+                        }
                         ViewerCommand.FAVORITE, ViewerCommand.UNFAVORITE -> onToggleFavorite?.invoke()
                     }
                 }
@@ -653,3 +747,6 @@ private fun ViewerFailure(
 }
 
 private const val SWIPE_PAUSE_FRACTION = 0.15f
+
+private const val SLIDE_FADE_MILLIS = 300
+private const val SLIDE_MOVE_MILLIS = 600

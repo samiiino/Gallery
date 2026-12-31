@@ -105,6 +105,23 @@ enum class GalleryRootDestination(@StringRes val labelResource: Int) {
 
     TRASH(R.string.design_nav_trash),
 }
+/** The tabs to show, in order. The timeline cannot be hidden. */
+fun resolveTabs(saved: String): List<GalleryRootDestination> {
+    val chosen = saved.split(',').mapNotNull { name -> GalleryRootDestination.entries.firstOrNull { it.name == name } }.distinct()
+    return when {
+        chosen.isEmpty() -> GalleryRootDestination.entries.toList()
+        GalleryRootDestination.TIMELINE in chosen -> chosen
+        else -> listOf(GalleryRootDestination.TIMELINE) + chosen
+    }
+}
+
+/** The tab next to this one, or none for a hidden tab or the end of the strip. */
+private fun GalleryRootDestination.beside(step: Int): GalleryRootDestination? {
+    val tabs = GalleryDisplayOptions.tabs
+    val index = tabs.indexOf(this)
+    return if (index < 0) null else tabs.getOrNull(index + step)
+}
+
 private val NavigationContainerShape = RoundedCornerShape(GallerySizes.navigationContainerCornerRadius)
 private val NavigationRowShape get() = RoundedCornerShape(percent = GalleryDisplayOptions.tabCornerPercent)
 private val NavigationIndicatorShape get() = RoundedCornerShape(percent = GalleryDisplayOptions.tabCornerPercent)
@@ -222,7 +239,7 @@ fun AdaptiveRootNavigation(
     }
     LaunchedEffect(selected, inputMode, restoreSelectedKeyboardFocus.value) {
         if (restoreSelectedKeyboardFocus.value && inputMode == InputMode.Keyboard) {
-            focusRequesters.getValue(selected).requestFocus()
+            if (selected in GalleryDisplayOptions.tabs) focusRequesters.getValue(selected).requestFocus()
         }
     }
 
@@ -239,13 +256,13 @@ fun AdaptiveRootNavigation(
     val bounds = decision.navigationBounds
     val density = LocalDensity.current
     fun indicatorTargetFor(destination: GalleryRootDestination) = resolveRootIndicatorTarget(destination, indicatorItemBounds)
-    val indicatorTarget = indicatorTargetFor(selected)
+    val indicatorTarget = indicatorTargetFor(selected).takeIf { selected in GalleryDisplayOptions.tabs }
     val currentSelected by rememberUpdatedState(selected)
     val currentSwipe by rememberUpdatedState(swipeProgress)
     val highlighted by remember {
         derivedStateOf {
             val swipe = currentSwipe()
-            GalleryRootDestination.entries.getOrNull(currentSelected.ordinal + if (swipe > 0f) 1 else -1)
+            currentSelected.beside(if (swipe > 0f) 1 else -1)
                 ?.takeIf { abs(swipe) >= 0.5f } ?: currentSelected
         }
     }
@@ -318,11 +335,11 @@ fun AdaptiveRootNavigation(
                             modifier = Modifier.padding(GallerySizes.navigationVerticalPadding),
                             verticalArrangement = Arrangement.spacedBy(GallerySizes.navigationItemGap),
                         ) {
-                            row(GalleryRootDestination.entries.take(3), Modifier, true)
-                            row(GalleryRootDestination.entries.drop(3), Modifier, true)
+                            row(GalleryDisplayOptions.tabs.take(3), Modifier, true)
+                            if (GalleryDisplayOptions.tabs.size > 3) row(GalleryDisplayOptions.tabs.drop(3), Modifier, true)
                         }
                         GalleryNavigationLayout.BOTTOM_ROW ->
-                            row(GalleryRootDestination.entries, Modifier.padding(GallerySizes.navigationVerticalPadding), false)
+                            row(GalleryDisplayOptions.tabs, Modifier.padding(GallerySizes.navigationVerticalPadding), false)
                     }
                 }
                 var overlayBounds: RootIndicatorBounds? = null
@@ -336,8 +353,7 @@ fun AdaptiveRootNavigation(
                     }
                     val base = if (arrived || !animated) indicatorTarget else indicator.value
                     val progress = swipeProgress()
-                    val neighbor = GalleryRootDestination.entries
-                        .getOrNull(selected.ordinal + if (progress > 0f) 1 else -1)
+                    val neighbor = selected.beside(if (progress > 0f) 1 else -1)
                         ?.takeIf { progress != 0f }
                         ?.let(::indicatorTargetFor)
                     val animatedBounds = neighbor?.let { base.lerp(it, abs(progress).coerceAtMost(1f)) } ?: base
@@ -414,7 +430,7 @@ private fun NavigationRow(
                 label = label,
                 selected = selected,
                 highlighted = highlighted,
-                traversalIndex = destination.ordinal,
+                traversalIndex = GalleryDisplayOptions.tabs.indexOf(destination),
                 onSelect = onSelect,
                 minimumHeightDp = minimumHeightDp,
                 focusRequester = focusRequesters.getValue(destination),

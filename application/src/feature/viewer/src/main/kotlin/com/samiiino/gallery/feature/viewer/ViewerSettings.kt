@@ -5,6 +5,9 @@ import com.samiiino.gallery.media.VideoScaling
 import com.samiiino.gallery.media.ViewerVideoState
 import com.samiiino.gallery.preferences.AppPreferences
 import com.samiiino.gallery.preferences.AppToggle
+import com.samiiino.gallery.preferences.PhotoSwipe
+import com.samiiino.gallery.preferences.PhotoTap
+import com.samiiino.gallery.preferences.SlideTransition
 import com.samiiino.gallery.preferences.VideoPicture
 import com.samiiino.gallery.preferences.VideoResume
 import com.samiiino.gallery.preferences.VideoStart
@@ -32,6 +35,11 @@ data class ViewerSettings(
     val skipButtons: Boolean = true,
     val remainingTime: Boolean = false,
     val autoRotate: Boolean = false,
+    val photoDoubleTap: PhotoTap = PhotoTap.ZOOM,
+    val swipeUp: PhotoSwipe = PhotoSwipe.NOTHING,
+    val swipeDown: PhotoSwipe = PhotoSwipe.CLOSE,
+    val slideSeconds: Int = 4,
+    val slideTransition: SlideTransition = SlideTransition.SLIDE,
 ) {
     fun statusBarVisible(chrome: Boolean): Boolean = chrome || keepSystemBars
 
@@ -41,6 +49,11 @@ data class ViewerSettings(
 
 fun AppPreferences.viewerSettings() = ViewerSettings(
     videoStart = videoStart,
+    photoDoubleTap = photoDoubleTap,
+    swipeUp = photoSwipeUp,
+    swipeDown = photoSwipeDown,
+    slideSeconds = slideTime.seconds,
+    slideTransition = slideTransition,
     videoResume = when (videoResume) {
         VideoResume.UNTIL_EXIT -> VideoResumePolicy.UNTIL_EXIT
         VideoResume.RESTART -> VideoResumePolicy.RESTART
