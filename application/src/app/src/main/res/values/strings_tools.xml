@@ -78,4 +78,34 @@
         <item quantity="one">%d year ago today</item>
         <item quantity="other">%d years ago today</item>
     </plurals>
+    <string name="gallery_tool_saved">Saved</string>
+    <string name="gallery_tool_failed">That did not work</string>
+    <string name="gallery_markup_title">Markup</string>
+    <string name="gallery_markup_pen">Draw</string>
+    <string name="gallery_markup_highlight">Highlight</string>
+    <string name="gallery_markup_arrow">Arrow</string>
+    <string name="gallery_markup_blur">Blur</string>
+    <string name="gallery_markup_cover">Cover</string>
+    <string name="gallery_markup_undo">Undo</string>
+    <string name="gallery_markup_save">Save copy</string>
+    <string name="gallery_compare_title">Before and after</string>
+    <string name="gallery_compare_swap">Swap sides</string>
+    <string name="gallery_stitch_title">Long screenshot</string>
+    <string name="gallery_stitch_trim">Remove overlaps</string>
+    <string name="gallery_stitch_reverse">Reverse order</string>
+    <string name="gallery_stitch_save">Save</string>
+    <string name="gallery_batch_title">Batch edit</string>
+    <string name="gallery_batch_rotate">Rotate</string>
+    <string name="gallery_batch_size">Size</string>
+    <string name="gallery_batch_name">New name (optional)</string>
+    <string name="gallery_batch_copies">Saves edited copies in Pictures/Edited</string>
+    <string name="gallery_batch_renames">Renames the original files</string>
+    <string name="gallery_batch_apply">Apply</string>
+    <string name="gallery_batch_some_failed">Some files could not be changed</string>
+    <string name="gallery_video_title">Video tools</string>
+    <string name="gallery_video_up">Move up</string>
+    <string name="gallery_video_working">Working. Keep this screen open.</string>
+    <string name="gallery_video_join">Join in this order</string>
+    <string name="gallery_video_mute">Save without sound</string>
+    <string name="gallery_video_audio">Save the sound only</string>
 </resources>

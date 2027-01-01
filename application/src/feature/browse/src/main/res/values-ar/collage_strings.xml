@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="browse_collage">إنشاء كولاج</string>
+    <string name="browse_markup">تعليم الصورة</string>
+    <string name="browse_compare">قبل وبعد</string>
+    <string name="browse_stitch">لقطة طويلة</string>
+    <string name="browse_batch_edit">تعديل جماعي</string>
+    <string name="browse_video_tools">أدوات الفيديو</string>
 </resources>

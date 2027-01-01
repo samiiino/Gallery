@@ -82,4 +82,34 @@
         <item quantity="many">قبل %d سنة في مثل اليوم</item>
         <item quantity="other">قبل %d سنة في مثل اليوم</item>
     </plurals>
+    <string name="gallery_tool_saved">تم الحفظ</string>
+    <string name="gallery_tool_failed">لم ينجح ذلك</string>
+    <string name="gallery_markup_title">تعليم الصورة</string>
+    <string name="gallery_markup_pen">رسم</string>
+    <string name="gallery_markup_highlight">تظليل</string>
+    <string name="gallery_markup_arrow">سهم</string>
+    <string name="gallery_markup_blur">تمويه</string>
+    <string name="gallery_markup_cover">تغطية</string>
+    <string name="gallery_markup_undo">تراجع</string>
+    <string name="gallery_markup_save">حفظ نسخة</string>
+    <string name="gallery_compare_title">قبل وبعد</string>
+    <string name="gallery_compare_swap">تبديل الجانبين</string>
+    <string name="gallery_stitch_title">لقطة طويلة</string>
+    <string name="gallery_stitch_trim">إزالة التداخل</string>
+    <string name="gallery_stitch_reverse">عكس الترتيب</string>
+    <string name="gallery_stitch_save">حفظ</string>
+    <string name="gallery_batch_title">تعديل جماعي</string>
+    <string name="gallery_batch_rotate">تدوير</string>
+    <string name="gallery_batch_size">الحجم</string>
+    <string name="gallery_batch_name">اسم جديد (اختياري)</string>
+    <string name="gallery_batch_copies">يحفظ نسخاً معدلة في Pictures/Edited</string>
+    <string name="gallery_batch_renames">يغير أسماء الملفات الأصلية</string>
+    <string name="gallery_batch_apply">تطبيق</string>
+    <string name="gallery_batch_some_failed">تعذر تغيير بعض الملفات</string>
+    <string name="gallery_video_title">أدوات الفيديو</string>
+    <string name="gallery_video_up">للأعلى</string>
+    <string name="gallery_video_working">جارٍ العمل. أبق الشاشة مفتوحة.</string>
+    <string name="gallery_video_join">دمج بهذا الترتيب</string>
+    <string name="gallery_video_mute">حفظ بدون صوت</string>
+    <string name="gallery_video_audio">حفظ الصوت فقط</string>
 </resources>

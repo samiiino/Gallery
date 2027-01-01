@@ -83,4 +83,5 @@
     <string name="viewer_favorite_remove">إلغاء التفضيل</string>
     <string name="viewer_slideshow">عرض الشرائح</string>
     <string name="viewer_slideshow_started">عرض الشرائح قيد التشغيل. اضغط للإيقاف</string>
+    <string name="viewer_markup">تعليم الصورة</string>
 </resources>

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="browse_collage">Make collage</string>
+    <string name="browse_markup">Markup</string>
+    <string name="browse_compare">Before and after</string>
+    <string name="browse_stitch">Long screenshot</string>
+    <string name="browse_batch_edit">Batch edit</string>
+    <string name="browse_video_tools">Video tools</string>
 </resources>

@@ -1,6 +1,11 @@
 package com.samiiino.gallery.feature.browse
 
 import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.Movie
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.ViewStream
+import androidx.compose.material.icons.rounded.Compare
+import androidx.compose.material.icons.rounded.Draw
 import com.samiiino.gallery.domain.media.MediaKind
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.samiiino.gallery.design.GalleryTopAppBarVectorButton
@@ -148,7 +153,7 @@ internal fun MediaSelectionBar(state: MediaSelectionState, onClear: () -> Unit, 
                     },
                 )
             }.orEmpty()
-            val collage = collageItem(chosen, enabled)
+            val tools = toolItems(chosen, enabled)
             val first = listOfNotNull(share, heart ?: details)
             val second = listOfNotNull(details.takeIf { heart != null }) + transfers
             val overflow = buildList {
@@ -169,7 +174,7 @@ internal fun MediaSelectionBar(state: MediaSelectionState, onClear: () -> Unit, 
                     onLock(ShareLock.Items(state.items.keys.toList()))
                 })
                 add(GalleryOverflowItem(stringResource(R.string.browse_confirm_trash_action), enabled, Icons.Rounded.DeleteOutline) { onTrash(chosen) })
-                if (collage != null) add(collage)
+                addAll(tools)
             }
             if (overflow.isNotEmpty()) GalleryOverflowMenu(overflow, inTopAppBar = true)
         },
@@ -225,23 +230,36 @@ private fun CustomSelectionActions(buttons: List<String>, state: MediaSelectionS
             SelectionPinLookup.Mixed ->
                 GalleryOverflowItem(stringResource(pin.place.pinLabel()), enabled, Icons.Rounded.PushPin) { pin.toggle() }
             else -> null
-        }) + listOfNotNull(collageItem(chosen, enabled))
+        }) + toolItems(chosen, enabled)
     if (overflow.isNotEmpty()) GalleryOverflowMenu(overflow, inTopAppBar = true)
 }
 
-/** Offered for two to six photos; the screen itself lives in the app module. */
+/** The picture and video tools that fit what is selected. The screens live in the app module. */
 @Composable
-private fun collageItem(chosen: List<MediaTile>, enabled: Boolean): GalleryOverflowItem? {
-    if (chosen.size !in 2..6 || chosen.any { it.key.kind != MediaKind.IMAGE }) return null
+private fun toolItems(chosen: List<MediaTile>, enabled: Boolean): List<GalleryOverflowItem> {
     val context = androidx.compose.ui.platform.LocalContext.current
-    return GalleryOverflowItem(stringResource(R.string.browse_collage), enabled, Icons.Rounded.Dashboard) {
+    if (chosen.isEmpty()) return emptyList()
+    val images = chosen.all { it.key.kind == MediaKind.IMAGE }
+    val videos = chosen.all { it.key.kind == MediaKind.VIDEO }
+    @Composable
+    fun tool(label: Int, icon: ImageVector, screen: String) = GalleryOverflowItem(stringResource(label), enabled, icon) {
         val uris = ArrayList(chosen.map {
             android.content.ContentUris.withAppendedId(
-                android.provider.MediaStore.Images.Media.getContentUri(it.key.volumeName), it.key.mediaStoreId)
+                if (it.key.kind == MediaKind.VIDEO) android.provider.MediaStore.Video.Media.getContentUri(it.key.volumeName)
+                else android.provider.MediaStore.Images.Media.getContentUri(it.key.volumeName),
+                it.key.mediaStoreId)
         })
         context.startActivity(android.content.Intent()
-            .setClassName(context.packageName, "com.samiiino.gallery.CollageActivity")
+            .setClassName(context.packageName, "com.samiiino.gallery.$screen")
             .putParcelableArrayListExtra("uris", uris))
+    }
+    return buildList {
+        if (images && chosen.size in 2..6) add(tool(R.string.browse_collage, Icons.Rounded.Dashboard, "CollageActivity"))
+        if (images && chosen.size == 1) add(tool(R.string.browse_markup, Icons.Rounded.Draw, "MarkupActivity"))
+        if (images && chosen.size == 2) add(tool(R.string.browse_compare, Icons.Rounded.Compare, "CompareActivity"))
+        if (images && chosen.size in 2..10) add(tool(R.string.browse_stitch, Icons.Rounded.ViewStream, "StitchActivity"))
+        if (images && chosen.size in 2..100) add(tool(R.string.browse_batch_edit, Icons.Rounded.Tune, "BatchEditActivity"))
+        if (videos && chosen.size in 1..20) add(tool(R.string.browse_video_tools, Icons.Rounded.Movie, "VideoToolsActivity"))
     }
 }
 

@@ -282,4 +282,5 @@
     <string name="settings_haptic_light">Light</string>
     <string name="settings_haptic_medium">Medium</string>
     <string name="settings_haptic_strong">Strong</string>
+    <string name="settings_action_markup">Markup</string>
 </resources>

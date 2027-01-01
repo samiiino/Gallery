@@ -71,4 +71,5 @@
     <string name="viewer_favorite_remove">Unfavorite</string>
     <string name="viewer_slideshow">Slideshow</string>
     <string name="viewer_slideshow_started">Slideshow playing. Tap to stop</string>
+    <string name="viewer_markup">Markup</string>
 </resources>

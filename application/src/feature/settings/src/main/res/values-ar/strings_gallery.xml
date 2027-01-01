@@ -282,4 +282,5 @@
     <string name="settings_haptic_light">خفيف</string>
     <string name="settings_haptic_medium">متوسط</string>
     <string name="settings_haptic_strong">قوي</string>
+    <string name="settings_action_markup">تعليم الصورة</string>
 </resources>

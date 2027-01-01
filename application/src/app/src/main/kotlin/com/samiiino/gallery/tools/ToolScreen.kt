@@ -26,6 +26,13 @@ import com.samiiino.gallery.integration.toGalleryThemeMode
 import com.samiiino.gallery.preferences.PreferenceLoadState
 import com.samiiino.gallery.preferences.PreferenceStore
 
+@Suppress("DEPRECATION")
+internal fun android.content.Intent.chosenUris(): List<android.net.Uri> =
+    getParcelableArrayListExtra<android.net.Uri>("uris").orEmpty()
+
+internal fun android.content.Context.say(message: Int) =
+    android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_SHORT).show()
+
 /** A titled, themed screen for the small tools. */
 internal fun AppCompatActivity.setToolContent(
     store: PreferenceStore,

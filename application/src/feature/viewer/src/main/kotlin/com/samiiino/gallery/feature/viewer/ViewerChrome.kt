@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Slideshow
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.Wallpaper
+import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -64,7 +65,7 @@ import com.samiiino.gallery.domain.media.PinScope
 import com.samiiino.gallery.domain.media.offersFavorite
 
 internal enum class ViewerCommand {
-    SHARE, RESTORE, EDIT, DETAILS, OPEN_IN_ALBUM, SLIDESHOW, FAVORITE, UNFAVORITE, PIN, UNPIN, WALLPAPER, COPY, MOVE, HIDE, LOCK, UNHIDE, TRASH, DELETE_FOREVER
+    SHARE, RESTORE, EDIT, DETAILS, OPEN_IN_ALBUM, SLIDESHOW, FAVORITE, UNFAVORITE, PIN, UNPIN, WALLPAPER, MARKUP, COPY, MOVE, HIDE, LOCK, UNHIDE, TRASH, DELETE_FOREVER
 }
 
 private val MENU_ROWS = listOf(
@@ -72,6 +73,7 @@ private val MENU_ROWS = listOf(
     setOf(ViewerCommand.SLIDESHOW),
     setOf(ViewerCommand.PIN, ViewerCommand.UNPIN),
     setOf(ViewerCommand.WALLPAPER),
+    setOf(ViewerCommand.MARKUP),
     setOf(ViewerCommand.HIDE, ViewerCommand.UNHIDE),
     setOf(ViewerCommand.LOCK),
     setOf(ViewerCommand.TRASH, ViewerCommand.DELETE_FOREVER),
@@ -112,6 +114,7 @@ internal fun viewerCommands(
     favorite: Boolean? = null,
     album: Boolean = false,
     slideshow: Boolean = false,
+    markup: Boolean = false,
 ): ViewerCommands {
     if (membership == MediaCollectionMembership.Locked) return ViewerCommands(emptyList(), emptyList())
     val info = ViewerCommand.DETAILS.takeIf { details }
@@ -128,7 +131,7 @@ internal fun viewerCommands(
         else -> listOfNotNull(when (pinned) { true -> ViewerCommand.UNPIN; false -> ViewerCommand.PIN; null -> null },
             ViewerCommand.OPEN_IN_ALBUM.takeIf { album && membership.outsideAlbums() },
             ViewerCommand.SLIDESHOW.takeIf { slideshow },
-            ViewerCommand.WALLPAPER.takeIf { wallpaper }, ViewerCommand.COPY.takeIf { transfers }, ViewerCommand.MOVE.takeIf { transfers },
+            ViewerCommand.WALLPAPER.takeIf { wallpaper }, ViewerCommand.MARKUP.takeIf { markup }, ViewerCommand.COPY.takeIf { transfers }, ViewerCommand.MOVE.takeIf { transfers },
             ViewerCommand.HIDE, ViewerCommand.LOCK.takeIf { lock })
     }
     val place = pinned?.let { membership.pinPlace() }
@@ -247,6 +250,7 @@ private fun ViewerCommand.label(place: ViewerPinPlace?): String = stringResource
         else -> R.string.viewer_unpin_album
     }
     ViewerCommand.WALLPAPER -> R.string.viewer_wallpaper
+    ViewerCommand.MARKUP -> R.string.viewer_markup
     ViewerCommand.FAVORITE -> R.string.viewer_favorite_add
     ViewerCommand.UNFAVORITE -> R.string.viewer_favorite_remove
 })
@@ -268,6 +272,7 @@ private fun ViewerCommand.icon(): ImageVector? = when (this) {
     ViewerCommand.PIN -> Icons.Rounded.PushPin
     ViewerCommand.UNPIN -> Icons.Outlined.PushPin
     ViewerCommand.WALLPAPER -> Icons.Rounded.Wallpaper
+    ViewerCommand.MARKUP -> Icons.Rounded.Draw
     ViewerCommand.FAVORITE -> Icons.Rounded.FavoriteBorder
     ViewerCommand.UNFAVORITE -> Icons.Rounded.Favorite
 }

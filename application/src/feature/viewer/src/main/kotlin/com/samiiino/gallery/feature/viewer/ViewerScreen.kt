@@ -644,7 +644,8 @@ fun ViewerScreen(
                         edit = onEdit != null && (if (request.item.mayAnimate()) trimmable else editable(request.item)),
                         lock = onLock != null, pinned = pinned.takeIf { onTogglePin != null },
                         wallpaper = onWallpaper != null && request.item.key.kind == MediaKind.IMAGE,
-                        favorite = favorite.takeIf { onToggleFavorite != null }, album = onOpenInAlbum != null, slideshow = shown.count > 1)
+                        favorite = favorite.takeIf { onToggleFavorite != null }, album = onOpenInAlbum != null, slideshow = shown.count > 1,
+                        markup = request.item.key.kind == MediaKind.IMAGE && !request.item.mayAnimate())
         SideEffect {
             photoAction.value = { action ->
                 val item = request.item
@@ -686,6 +687,12 @@ fun ViewerScreen(
                         ViewerCommand.LOCK -> onLock?.invoke(item)
                         ViewerCommand.PIN, ViewerCommand.UNPIN -> onTogglePin?.invoke()
                         ViewerCommand.WALLPAPER -> onWallpaper?.invoke(item)
+                        // The screen lives in the app module.
+                        ViewerCommand.MARKUP -> context.startActivity(android.content.Intent()
+                            .setClassName(context.packageName, "com.samiiino.gallery.MarkupActivity")
+                            .putParcelableArrayListExtra("uris", arrayListOf(android.content.ContentUris.withAppendedId(
+                                android.provider.MediaStore.Images.Media.getContentUri(item.key.volumeName),
+                                item.key.mediaStoreId))))
                         ViewerCommand.OPEN_IN_ALBUM -> onOpenInAlbum?.invoke(item)
                         ViewerCommand.SLIDESHOW -> {
                             chrome = false
