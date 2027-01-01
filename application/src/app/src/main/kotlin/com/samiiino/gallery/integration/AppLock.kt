@@ -76,6 +76,7 @@ internal data class DeviceOptions(
     val tabOrder: String = "",
     val selectionButtons: String = "",
     val dayStyle: String = "SMART",
+    val vibration: String = "SYSTEM",
 ) {
     companion object {
         /** Set while the settings ask for secure windows, so the hidden-items screen does not lift it. */
@@ -102,6 +103,7 @@ internal data class DeviceOptions(
             tabOrder = preferences.tabOrder,
             selectionButtons = preferences.selectionButtons,
             dayStyle = preferences.dayStyle.name,
+            vibration = preferences.vibrationStrength.name,
         )
     }
 }
@@ -204,9 +206,12 @@ class AppLock @Inject constructor(
         GalleryDisplayOptions.selectionButtons = options.selectionButtons.split(',').filter { it.isNotEmpty() }
         GalleryDisplayOptions.navigationLabels = options.navigationLabels
         GalleryDisplayOptions.dayStyle = options.dayStyle
+        GalleryDisplayOptions.vibration = options.vibration
         GalleryDisplayOptions.tabCornerPercent = options.tabShape.percent
         RouteMotionTuning.style =
-            if (saving && options.transition == TransitionStyle.SMOOTH) TransitionStyle.SUBTLE else options.transition
+            if (saving && (options.transition == TransitionStyle.SMOOTH || options.transition == TransitionStyle.SLIDE)) {
+                TransitionStyle.SUBTLE
+            } else options.transition
         RouteMotionTuning.durationScale = options.speed.durationScale * if (saving) 0.8f else 1f
     }
 
@@ -267,6 +272,7 @@ class AppLock @Inject constructor(
             tabOrder = stored.getString("tab_order", null).orEmpty(),
             selectionButtons = stored.getString("selection_buttons", null).orEmpty(),
             dayStyle = stored.getString("day_style", null) ?: fallback.dayStyle,
+            vibration = stored.getString("vibration", null) ?: fallback.vibration,
         )
     }
 
@@ -297,6 +303,7 @@ class AppLock @Inject constructor(
             .putString("tab_order", next.tabOrder)
             .putString("selection_buttons", next.selectionButtons)
             .putString("day_style", next.dayStyle)
+            .putString("vibration", next.vibration)
             .apply()
     }
 

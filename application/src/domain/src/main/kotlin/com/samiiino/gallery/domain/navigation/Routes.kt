@@ -50,6 +50,8 @@ enum class SettingTarget(val page: SettingsPage) {
     DELETE_MODE(SettingsPage.GENERAL),
     DELETE_WAIT(SettingsPage.GENERAL),
     DESIGN_BACKUP(SettingsPage.APPEARANCE),
+    SAVED_THEMES(SettingsPage.APPEARANCE),
+    VIBRATION_STRENGTH(SettingsPage.APPEARANCE),
     COMPACT_GRID(SettingsPage.BROWSING),
     EXPANDED_GRID(SettingsPage.BROWSING),
     ALBUM_CONTENT_GRID(SettingsPage.BROWSING),

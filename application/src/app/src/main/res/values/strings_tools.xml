@@ -72,4 +72,10 @@
     <string name="gallery_year_busiest_day">Busiest day</string>
     <string name="gallery_year_busiest_month">Busiest month</string>
     <string name="gallery_year_album">Top album</string>
+    <string name="gallery_widget_memory">Memory of the day</string>
+    <string name="gallery_widget_favourites">Favourites</string>
+    <plurals name="gallery_widget_years_ago">
+        <item quantity="one">%d year ago today</item>
+        <item quantity="other">%d years ago today</item>
+    </plurals>
 </resources>

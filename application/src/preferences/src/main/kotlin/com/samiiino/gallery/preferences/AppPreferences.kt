@@ -177,7 +177,11 @@ enum class AppLockTimeout(val millis: Long) {
 }
 
 @Serializable
-enum class TransitionStyle { SMOOTH, SUBTLE, FADE }
+enum class TransitionStyle { SMOOTH, SUBTLE, FADE, SLIDE }
+
+/** How strong touch feedback is. SYSTEM leaves it to Android. */
+@Serializable
+enum class HapticStrength { SYSTEM, OFF, LIGHT, MEDIUM, STRONG }
 
 @Serializable
 enum class AnimationSpeed(val durationScale: Float) { FAST(0.7f), NORMAL(1f), RELAXED(1.4f) }
@@ -336,6 +340,7 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     SLIDESHOW_TIME("slideshow_time", SlideTime.S4),
     SLIDESHOW_TRANSITION("slideshow_transition", SlideTransition.SLIDE),
     DAY_STYLE("day_style", DayStyle.SMART),
+    VIBRATION_STRENGTH("vibration_strength", HapticStrength.SYSTEM),
     VIDEO_LEFT_SWIPE("video_left_swipe", VideoSide.BRIGHTNESS),
     VIDEO_RIGHT_SWIPE("video_right_swipe", VideoSide.VOLUME),
     VIDEO_LEFT_TAP("video_left_tap", VideoTapAction.REWIND),
@@ -394,6 +399,7 @@ data class AppPreferences(
     val photoDoubleTap: PhotoTap get() = choice(AppChoice.PHOTO_DOUBLE_TAP) as PhotoTap
     val photoSwipeUp: PhotoSwipe get() = choice(AppChoice.PHOTO_SWIPE_UP) as PhotoSwipe
     val photoSwipeDown: PhotoSwipe get() = choice(AppChoice.PHOTO_SWIPE_DOWN) as PhotoSwipe
+    val vibrationStrength: HapticStrength get() = choice(AppChoice.VIBRATION_STRENGTH) as HapticStrength
     val dayStyle: DayStyle get() = choice(AppChoice.DAY_STYLE) as DayStyle
     val videoLeftSwipe: VideoSide get() = choice(AppChoice.VIDEO_LEFT_SWIPE) as VideoSide
     val videoRightSwipe: VideoSide get() = choice(AppChoice.VIDEO_RIGHT_SWIPE) as VideoSide

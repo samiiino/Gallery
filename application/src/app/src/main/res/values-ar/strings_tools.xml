@@ -72,4 +72,14 @@
     <string name="gallery_year_busiest_day">أكثر الأيام</string>
     <string name="gallery_year_busiest_month">أكثر الأشهر</string>
     <string name="gallery_year_album">أكثر الألبومات</string>
+    <string name="gallery_widget_memory">ذكرى اليوم</string>
+    <string name="gallery_widget_favourites">المفضلة</string>
+    <plurals name="gallery_widget_years_ago">
+        <item quantity="zero">قبل %d سنة في مثل اليوم</item>
+        <item quantity="one">قبل سنة في مثل اليوم (%d)</item>
+        <item quantity="two">قبل سنتين في مثل اليوم (%d)</item>
+        <item quantity="few">قبل %d سنوات في مثل اليوم</item>
+        <item quantity="many">قبل %d سنة في مثل اليوم</item>
+        <item quantity="other">قبل %d سنة في مثل اليوم</item>
+    </plurals>
 </resources>

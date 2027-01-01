@@ -90,6 +90,8 @@ data class SettingsPageCallbacks(
     val onSetDoubleTap: (Boolean, DoubleTapZoom) -> Unit = { _, _ -> },
     val onExportDesign: () -> Unit = {},
     val onImportDesign: () -> Unit = {},
+    val onDesignText: () -> String? = { null },
+    val onApplyDesign: (String) -> Unit = {},
     val onRetry: () -> Unit = {},
 )
 @Immutable

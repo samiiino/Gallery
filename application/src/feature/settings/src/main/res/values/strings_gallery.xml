@@ -269,4 +269,17 @@
     <string name="settings_action_wallpaper">Set as wallpaper</string>
     <string name="settings_action_pin">Pin</string>
     <string name="settings_action_open_in_album">Open in album</string>
+    <string name="settings_saved_themes">Saved themes</string>
+    <string name="settings_saved_themes_summary">Keep the current look under a name and switch back in one tap</string>
+    <string name="settings_theme_save">Save current look</string>
+    <string name="settings_theme_name">Name</string>
+    <string name="settings_theme_remove">Remove theme</string>
+    <string name="settings_vibration_strength">Vibration strength</string>
+    <string name="settings_vibration_strength_summary">How strong the buzz is when you press and select</string>
+    <string name="settings_transition_slide">Full slide</string>
+    <string name="settings_haptic_system">Same as the phone</string>
+    <string name="settings_haptic_off">Off</string>
+    <string name="settings_haptic_light">Light</string>
+    <string name="settings_haptic_medium">Medium</string>
+    <string name="settings_haptic_strong">Strong</string>
 </resources>

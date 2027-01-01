@@ -368,6 +368,15 @@ private fun SettingItem(
             position = position,
             modifier = targetModifier,
         )
+        SettingTarget.SAVED_THEMES -> SavedThemesSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            enabled = enabled,
+            currentDesign = callbacks.onDesignText,
+            onApply = callbacks.onApplyDesign,
+            position = position,
+            modifier = targetModifier,
+        )
         SettingTarget.DELETE_WAIT,
         SettingTarget.ROOT_SWIPE,
         SettingTarget.MEDIA_BADGES,
@@ -444,6 +453,7 @@ private fun SettingItem(
         SettingTarget.SLIDESHOW_TIME,
         SettingTarget.SLIDESHOW_TRANSITION,
         SettingTarget.DAY_STYLE,
+        SettingTarget.VIBRATION_STRENGTH,
         SettingTarget.VIDEO_LEFT_SWIPE,
         SettingTarget.VIDEO_RIGHT_SWIPE,
         SettingTarget.VIDEO_LEFT_TAP,

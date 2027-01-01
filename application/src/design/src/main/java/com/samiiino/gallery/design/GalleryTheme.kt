@@ -2,6 +2,7 @@ package com.samiiino.gallery.design
 
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.runtime.CompositionLocalProvider
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -223,7 +224,10 @@ fun GalleryTheme(
     val shapes = remember(corners) { if (corners == 1f) GalleryExpressiveShapes else shapesScaled(corners) }
     val density = LocalDensity.current
     val textScale = GalleryDisplayOptions.textScale
-    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * textScale)) {
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale * textScale),
+        LocalHapticFeedback provides rememberGalleryHaptics(),
+    ) {
         MaterialExpressiveTheme(
             colorScheme = colors,
             motionScheme = MotionScheme.expressive(),
@@ -248,6 +252,8 @@ object GalleryDisplayOptions {
     var navigationLabels by mutableStateOf(true)
     /** SMART, DATE or WEEKDAY. */
     var dayStyle by mutableStateOf("SMART")
+    /** SYSTEM, OFF, LIGHT, MEDIUM or STRONG. */
+    var vibration by mutableStateOf("SYSTEM")
     var tabCornerPercent by mutableStateOf(50)
 }
 

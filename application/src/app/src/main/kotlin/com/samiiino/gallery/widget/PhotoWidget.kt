@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.view.View
 import android.widget.RemoteViews
 import com.samiiino.gallery.OpenIntentActivity
 import com.samiiino.gallery.R
@@ -69,7 +70,7 @@ class PhotoWidget : AppWidgetProvider() {
             }
         }
 
-        private fun views(context: Context, id: Int, item: DeviceItem?): RemoteViews {
+        internal fun views(context: Context, id: Int, item: DeviceItem?, caption: String? = null): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.gallery_widget_photo)
             val bitmap = item?.let { loadSmall(context, it.uri, 600) }
             if (item == null || bitmap == null) {
@@ -77,6 +78,8 @@ class PhotoWidget : AppWidgetProvider() {
                 return views
             }
             views.setImageViewBitmap(R.id.gallery_widget_image, bitmap)
+            views.setViewVisibility(R.id.gallery_widget_caption, if (caption == null) View.GONE else View.VISIBLE)
+            views.setTextViewText(R.id.gallery_widget_caption, caption.orEmpty())
             val open = Intent(context, OpenIntentActivity::class.java).setAction(Intent.ACTION_VIEW)
                 .setDataAndType(item.uri, "image/*")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)

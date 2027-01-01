@@ -348,6 +348,14 @@ fun SettingsPageRoute(
             onSetDoubleTap = model::setDoubleTap,
             onExportDesign = { exportLauncher.launch(DESIGN_FILE_NAME) },
             onImportDesign = { importLauncher.launch(arrayOf("*/*")) },
+            onDesignText = model::designText,
+            onApplyDesign = { text ->
+                DesignBackup.decode(text)?.let { design ->
+                    model.importDesign(design) { applied ->
+                        announce(if (applied) R.string.settings_design_imported else R.string.settings_design_failed)
+                    }
+                }
+            },
             onRetry = model::retry,
         ),
     )

@@ -24,6 +24,7 @@ import com.samiiino.gallery.preferences.PerformanceMode
 import com.samiiino.gallery.preferences.TransitionStyle
 import com.samiiino.gallery.preferences.AppToggle
 import com.samiiino.gallery.preferences.DayStyle
+import com.samiiino.gallery.preferences.HapticStrength
 import com.samiiino.gallery.preferences.PhotoTap
 import com.samiiino.gallery.preferences.VideoSide
 import com.samiiino.gallery.preferences.VideoTapAction
@@ -118,6 +119,7 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.SLIDESHOW_TIME -> AppChoice.SLIDESHOW_TIME
         SettingTarget.SLIDESHOW_TRANSITION -> AppChoice.SLIDESHOW_TRANSITION
         SettingTarget.DAY_STYLE -> AppChoice.DAY_STYLE
+        SettingTarget.VIBRATION_STRENGTH -> AppChoice.VIBRATION_STRENGTH
         SettingTarget.VIDEO_LEFT_SWIPE -> AppChoice.VIDEO_LEFT_SWIPE
         SettingTarget.VIDEO_RIGHT_SWIPE -> AppChoice.VIDEO_RIGHT_SWIPE
         SettingTarget.VIDEO_LEFT_TAP -> AppChoice.VIDEO_LEFT_TAP
@@ -128,6 +130,12 @@ internal val SettingTarget.choice: AppChoice?
 
 @StringRes
 internal fun choiceLabel(value: Enum<*>): Int = when (value) {
+    TransitionStyle.SLIDE -> R.string.settings_transition_slide
+    HapticStrength.SYSTEM -> R.string.settings_haptic_system
+    HapticStrength.OFF -> R.string.settings_haptic_off
+    HapticStrength.LIGHT -> R.string.settings_haptic_light
+    HapticStrength.MEDIUM -> R.string.settings_haptic_medium
+    HapticStrength.STRONG -> R.string.settings_haptic_strong
     DayStyle.SMART -> R.string.settings_day_smart
     DayStyle.DATE -> R.string.settings_day_date
     DayStyle.WEEKDAY -> R.string.settings_day_weekday

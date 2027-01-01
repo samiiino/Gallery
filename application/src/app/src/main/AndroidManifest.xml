@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.MANAGE_MEDIA" />
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.VIBRATE" />
 
     <queries>
         <intent>
@@ -222,6 +223,28 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/gallery_photo_widget" />
+        </receiver>
+        <receiver
+            android:name=".widget.MemoryWidget"
+            android:exported="false"
+            android:label="@string/gallery_widget_memory">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gallery_smart_widget" />
+        </receiver>
+        <receiver
+            android:name=".widget.FavouritesWidget"
+            android:exported="false"
+            android:label="@string/gallery_widget_favourites">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gallery_smart_widget" />
         </receiver>
         <provider
             android:name=".diagnostics.DiagnosticFileProvider"

@@ -178,6 +178,18 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_theme,
         ),
         SettingCatalogItem(
+            target = SettingTarget.SAVED_THEMES,
+            titleResource = R.string.settings_saved_themes,
+            summaryResource = R.string.settings_saved_themes_summary,
+            keywordsResource = R.string.settings_keywords_theme,
+        ),
+        SettingCatalogItem(
+            target = SettingTarget.VIBRATION_STRENGTH,
+            titleResource = R.string.settings_vibration_strength,
+            summaryResource = R.string.settings_vibration_strength_summary,
+            keywordsResource = R.string.settings_keywords_theme,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.STORAGE_CLEANER,
             titleResource = R.string.settings_cleaner,
             summaryResource = R.string.settings_cleaner_summary,
@@ -608,6 +620,8 @@ internal object SettingsCatalog {
             SettingTarget.TAB_SHAPE,
             SettingTarget.TAB_ORDER,
             SettingTarget.DESIGN_BACKUP,
+            SettingTarget.SAVED_THEMES,
+            SettingTarget.VIBRATION_STRENGTH,
         ),
         SettingsPage.BROWSING to listOf(
             SettingTarget.START_PAGE,

@@ -38,7 +38,8 @@ internal object RouteMotionTuning {
 
 internal fun routeMotionSpec(animated: Boolean, millis: Int = ROUTE_MOTION_MILLIS): AnimationSpec<Float> {
     if (!animated) return snap()
-    val smooth = if (RouteMotionTuning.style == TransitionStyle.SMOOTH) 1.3f else 1f
+    val smooth = if (RouteMotionTuning.style == TransitionStyle.SMOOTH ||
+        RouteMotionTuning.style == TransitionStyle.SLIDE) 1.3f else 1f
     return tween((millis * smooth * RouteMotionTuning.durationScale).roundToInt(), easing = RouteMotionEasing)
 }
 internal fun routeMotionMillis(kind: RouteMotionKind) =
@@ -63,10 +64,10 @@ internal fun routeMotionKind(from: List<AppNavKey>, to: List<AppNavKey>): RouteM
 internal fun routeMotionOffsets(kind: RouteMotionKind, progress: Float, width: Int, rtl: Boolean): Pair<Int, Int> {
     val p = progress.coerceIn(0f, 1f)
     val style = RouteMotionTuning.style
-    val push = when (style) { TransitionStyle.SMOOTH -> 0.14f; TransitionStyle.SUBTLE -> 0.03f; TransitionStyle.FADE -> 0f }
-    val step = when (style) { TransitionStyle.SMOOTH -> 0.09f; TransitionStyle.SUBTLE -> 0.02f; TransitionStyle.FADE -> 0f }
+    val push = when (style) { TransitionStyle.SMOOTH -> 0.14f; TransitionStyle.SUBTLE -> 0.03f; TransitionStyle.FADE -> 0f; TransitionStyle.SLIDE -> 1f }
+    val step = when (style) { TransitionStyle.SMOOTH -> 0.09f; TransitionStyle.SUBTLE -> 0.02f; TransitionStyle.FADE -> 0f; TransitionStyle.SLIDE -> 1f }
     // The screen underneath drifts a little the other way, which reads as depth.
-    val drift = if (style == TransitionStyle.SMOOTH) 0.04f else 0f
+    val drift = when (style) { TransitionStyle.SMOOTH -> 0.04f; TransitionStyle.SLIDE -> 0.25f; else -> 0f }
     val (incoming, outgoing) = when (kind) {
         RouteMotionKind.PUSH -> push * (1 - p) to -drift * p
         RouteMotionKind.POP -> -drift * (1 - p) to push * p
