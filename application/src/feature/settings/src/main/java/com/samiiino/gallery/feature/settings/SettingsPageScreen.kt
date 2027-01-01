@@ -310,6 +310,14 @@ private fun SettingItem(
             position = position,
             modifier = targetModifier,
         )
+        SettingTarget.PRIVACY_EXTRAS -> CleanerSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            position = position,
+            modifier = targetModifier,
+            screen = "com.samiiino.gallery.PrivacyActivity",
+            action = R.string.settings_privacy_open,
+        )
         SettingTarget.STORAGE_CLEANER -> CleanerSection(
             title = stringResource(item.titleResource),
             summary = stringResource(item.summaryResource),

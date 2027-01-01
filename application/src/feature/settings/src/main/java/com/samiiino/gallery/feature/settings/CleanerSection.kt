@@ -18,7 +18,8 @@ import com.samiiino.gallery.design.GalleryGroupPosition
 import com.samiiino.gallery.design.shape
 
 @Composable
-internal fun CleanerSection(title: String, summary: String, position: GalleryGroupPosition, modifier: Modifier = Modifier) {
+internal fun CleanerSection(title: String, summary: String, position: GalleryGroupPosition, modifier: Modifier = Modifier,
+    screen: String = "com.samiiino.gallery.CleanerActivity", action: Int = R.string.settings_cleaner_open) {
     val context = LocalContext.current
     Surface(modifier = modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainer,
         shape = position.shape()) {
@@ -27,8 +28,8 @@ internal fun CleanerSection(title: String, summary: String, position: GalleryGro
             Text(summary, style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             FilledTonalButton(onClick = {
-                context.startActivity(Intent().setClassName(context.packageName, "com.samiiino.gallery.CleanerActivity"))
-            }) { Text(stringResource(R.string.settings_cleaner_open)) }
+                context.startActivity(Intent().setClassName(context.packageName, screen))
+            }) { Text(stringResource(action)) }
         }
     }
 }

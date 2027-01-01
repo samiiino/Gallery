@@ -283,4 +283,7 @@
     <string name="settings_haptic_medium">متوسط</string>
     <string name="settings_haptic_strong">قوي</string>
     <string name="settings_action_markup">تعليم الصورة</string>
+    <string name="settings_privacy_extras">الرمز والمعرض الوهمي والهز للإغلاق</string>
+    <string name="settings_privacy_extras_summary">حماية إضافية فوق قفل التطبيق</string>
+    <string name="settings_privacy_open">فتح</string>
 </resources>

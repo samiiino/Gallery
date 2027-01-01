@@ -31,6 +31,7 @@ import com.samiiino.gallery.integration.ApplySystemBarAppearance
 import com.samiiino.gallery.integration.DeviceUnlock
 import com.samiiino.gallery.integration.UnlockResult
 import com.samiiino.gallery.integration.rememberViewerNavigation
+import com.samiiino.gallery.integration.secureForHidden
 import com.samiiino.gallery.integration.toGalleryPalette
 import com.samiiino.gallery.integration.toGalleryThemeMode
 import com.samiiino.gallery.library.ShareLockStore
@@ -55,6 +56,8 @@ class LockedActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         if (!shareLock.active.value) return leave()
         enableEdgeToEdge()
+        // What is shown here was locked on purpose, so it cannot be captured.
+        window.secureForHidden()
         lifecycleScope.launch {
             shareLock.active.first { !it }
             leave()

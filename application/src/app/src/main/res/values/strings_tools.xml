@@ -143,4 +143,23 @@
     <string name="gallery_map_found">%1$d with a location. Pinch to zoom, tap a circle.</string>
     <string name="gallery_random_about">Rediscover an old one</string>
     <string name="gallery_year_about">Your counts and busiest day</string>
+    <string name="gallery_app_name_short">Gallery</string>
+    <string name="gallery_pin_enter">Enter PIN</string>
+    <string name="gallery_pin_wrong">Wrong PIN</string>
+    <string name="gallery_pin_wait">Too many tries. Wait half a minute.</string>
+    <string name="gallery_pin_new">New PIN, 4 to 8 digits</string>
+    <string name="gallery_pin_again">Enter it again</string>
+    <string name="gallery_privacy_title">PIN and privacy</string>
+    <string name="gallery_privacy_pin_about">A PIN for the lock screen. It is used when App lock is on.</string>
+    <string name="gallery_privacy_set_pin">Set PIN</string>
+    <string name="gallery_privacy_change_pin">Change PIN</string>
+    <string name="gallery_privacy_remove_pin">Remove PIN</string>
+    <string name="gallery_privacy_decoy_about">A second, fake PIN opens a gallery showing only one album you choose.</string>
+    <string name="gallery_privacy_set_decoy">Set fake PIN</string>
+    <string name="gallery_privacy_change_decoy">Change fake PIN</string>
+    <string name="gallery_privacy_remove_decoy">Remove fake PIN</string>
+    <string name="gallery_privacy_pick_album">Choose the harmless album to show</string>
+    <string name="gallery_privacy_shake">Shake twice to close the app</string>
+    <string name="gallery_privacy_no_match">The PINs did not match</string>
+    <string name="gallery_privacy_same">The two PINs must be different</string>
 </resources>

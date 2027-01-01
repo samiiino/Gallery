@@ -1,6 +1,12 @@
 package com.samiiino.gallery
 
+import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.samiiino.gallery.integration.PinResult
+import com.samiiino.gallery.integration.PrivacyStore
+import com.samiiino.gallery.tools.PinPad
 import androidx.activity.compose.setContent
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
@@ -57,6 +63,20 @@ class AppLockActivity : AppCompatActivity() {
     private var cancelPrompt: (() -> Unit)? = null
     private var prompting = false
     private var askOnResume = true
+    private val privacy by lazy { PrivacyStore(this) }
+    private var message by mutableStateOf<Int?>(null)
+
+    private fun enter(pin: String) {
+        when (privacy.check(pin)) {
+            PinResult.REAL -> appLock.unlock()
+            PinResult.DECOY -> {
+                message = null
+                startActivity(Intent(this, DecoyActivity::class.java))
+            }
+            PinResult.WRONG -> message = R.string.gallery_pin_wrong
+            PinResult.WAIT -> message = R.string.gallery_pin_wait
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,14 +93,15 @@ class AppLockActivity : AppCompatActivity() {
             GalleryTheme(preferences?.theme?.toGalleryThemeMode() ?: GalleryThemeMode.SYSTEM,
                 preferences?.palette?.toGalleryPalette() ?: GalleryPalette.DYNAMIC) {
                 ApplySystemBarAppearance(this)
-                LockScreen(::unlock)
+                LockScreen(if (privacy.hasPin) ::enter else null, message, ::unlock)
             }
         }
     }
 
     override fun onResume() {
         super.onResume()
-        if (askOnResume && appLock.locked.value) {
+        // With a PIN set, the fingerprint sheet waits to be asked, so the PIN can be typed straight away.
+        if (askOnResume && appLock.locked.value && !privacy.hasPin) {
             askOnResume = false
             unlock()
         }
@@ -115,7 +136,7 @@ class AppLockActivity : AppCompatActivity() {
 }
 
 @Composable
-private fun LockScreen(onUnlock: () -> Unit) {
+private fun LockScreen(onPin: ((String) -> Unit)?, message: Int?, onUnlock: () -> Unit) {
     val appear = remember { Animatable(0f) }
     LaunchedEffect(Unit) { appear.animateTo(1f, tween(320)) }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -129,13 +150,14 @@ private fun LockScreen(onUnlock: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(Modifier.size(128.dp).clip(RoundedCornerShape(36.dp))) {
+            if (onPin == null) Box(Modifier.size(128.dp).clip(RoundedCornerShape(36.dp))) {
                 Image(painterResource(R.drawable.gallery_launcher_background), contentDescription = null,
                     Modifier.fillMaxSize())
                 Image(painterResource(R.drawable.gallery_launcher_foreground_base), contentDescription = null,
                     Modifier.fillMaxSize().graphicsLayer { scaleX = 1.35f; scaleY = 1.35f })
             }
             Text(stringResource(R.string.gallery_app_lock_title), style = MaterialTheme.typography.headlineSmall)
+            if (onPin != null) PinPad(stringResource(message ?: R.string.gallery_pin_enter), onPin)
             Button(onClick = onUnlock) { Text(stringResource(R.string.gallery_app_lock_button)) }
         }
     }

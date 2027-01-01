@@ -95,6 +95,7 @@ enum class SettingTarget(val page: SettingsPage) {
     MEMORY_PHOTO_TIME(SettingsPage.VIEWER),
     MEMORY_VIDEOS_MUTED(SettingsPage.VIEWER),
     APP_LOCK(SettingsPage.SECURITY),
+    PRIVACY_EXTRAS(SettingsPage.SECURITY),
     LOCK_HIDE_PREVIEW(SettingsPage.SECURITY),
     BLOCK_SCREENSHOTS(SettingsPage.SECURITY),
     PERFORMANCE_MODE(SettingsPage.GENERAL),

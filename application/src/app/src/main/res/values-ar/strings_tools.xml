@@ -147,4 +147,23 @@
     <string name="gallery_map_found">%1$d بموقع. قرّب بإصبعين وانقر دائرة.</string>
     <string name="gallery_random_about">اكتشف صورة قديمة</string>
     <string name="gallery_year_about">أعدادك وأكثر أيامك</string>
+    <string name="gallery_app_name_short">المعرض</string>
+    <string name="gallery_pin_enter">أدخل الرمز</string>
+    <string name="gallery_pin_wrong">رمز خاطئ</string>
+    <string name="gallery_pin_wait">محاولات كثيرة. انتظر نصف دقيقة.</string>
+    <string name="gallery_pin_new">رمز جديد من ٤ إلى ٨ أرقام</string>
+    <string name="gallery_pin_again">أدخله مرة أخرى</string>
+    <string name="gallery_privacy_title">الرمز والخصوصية</string>
+    <string name="gallery_privacy_pin_about">رمز لشاشة القفل. يعمل عند تفعيل قفل التطبيق.</string>
+    <string name="gallery_privacy_set_pin">تعيين الرمز</string>
+    <string name="gallery_privacy_change_pin">تغيير الرمز</string>
+    <string name="gallery_privacy_remove_pin">إزالة الرمز</string>
+    <string name="gallery_privacy_decoy_about">رمز ثانٍ وهمي يفتح معرضاً فيه ألبوم واحد تختاره.</string>
+    <string name="gallery_privacy_set_decoy">تعيين الرمز الوهمي</string>
+    <string name="gallery_privacy_change_decoy">تغيير الرمز الوهمي</string>
+    <string name="gallery_privacy_remove_decoy">إزالة الرمز الوهمي</string>
+    <string name="gallery_privacy_pick_album">اختر الألبوم الذي سيظهر</string>
+    <string name="gallery_privacy_shake">هز الهاتف مرتين لإغلاق التطبيق</string>
+    <string name="gallery_privacy_no_match">الرمزان غير متطابقين</string>
+    <string name="gallery_privacy_same">يجب أن يختلف الرمزان</string>
 </resources>

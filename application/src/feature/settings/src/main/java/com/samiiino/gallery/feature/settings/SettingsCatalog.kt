@@ -190,6 +190,12 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_theme,
         ),
         SettingCatalogItem(
+            target = SettingTarget.PRIVACY_EXTRAS,
+            titleResource = R.string.settings_privacy_extras,
+            summaryResource = R.string.settings_privacy_extras_summary,
+            keywordsResource = R.string.settings_keywords_theme,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.STORAGE_CLEANER,
             titleResource = R.string.settings_cleaner,
             summaryResource = R.string.settings_cleaner_summary,
@@ -599,6 +605,7 @@ internal object SettingsCatalog {
             SettingTarget.DELETE_WAIT, SettingTarget.PERFORMANCE_MODE),
         SettingsPage.SECURITY to listOf(
             SettingTarget.APP_LOCK,
+            SettingTarget.PRIVACY_EXTRAS,
             SettingTarget.LOCK_HIDE_PREVIEW,
             SettingTarget.BLOCK_SCREENSHOTS,
         ),

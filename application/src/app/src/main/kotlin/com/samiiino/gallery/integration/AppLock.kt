@@ -21,6 +21,7 @@ import android.view.WindowManager.LayoutParams.FLAG_SECURE
 import android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL
 import android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
 import com.samiiino.gallery.AppLockActivity
+import com.samiiino.gallery.DecoyActivity
 import com.samiiino.gallery.MemoryStoryActivity
 import com.samiiino.gallery.OpenIntentActivity
 import com.samiiino.gallery.ViewerActivity
@@ -120,6 +121,13 @@ class AppLock @Inject constructor(
     val locked: StateFlow<Boolean> = mutableLocked.asStateFlow()
     private var started = 0
     private var leftAt: Long? = null
+    private val privacy = PrivacyStore(context)
+    private val shake = ShakeDetector(context, ::closeQuickly)
+
+    private fun closeQuickly() {
+        if (options.lock != AppLockTimeout.OFF && deviceIsSecure()) mutableLocked.value = true
+        resumed.toList().forEach { it.finishAndRemoveTask() }
+    }
     private val covered: MutableSet<Activity> = Collections.newSetFromMap(WeakHashMap())
     private val resumed: MutableSet<Activity> = Collections.newSetFromMap(WeakHashMap())
     private val secured: MutableSet<Activity> = Collections.newSetFromMap(WeakHashMap())
@@ -156,7 +164,7 @@ class AppLock @Inject constructor(
                 mutableLocked.value = true
             }
         }
-        if (mutableLocked.value && activity !is AppLockActivity) {
+        if (mutableLocked.value && activity !is AppLockActivity && activity !is DecoyActivity) {
             activity.window.decorView.alpha = 0f
             covered.add(activity)
         }
@@ -165,14 +173,16 @@ class AppLock @Inject constructor(
     override fun onActivityResumed(activity: Activity) {
         resumed.add(activity)
         applyWindow(activity)
+        if (privacy.shakeToClose) shake.start()
         if (activity is PipVideoActivity) return
-        if (mutableLocked.value && activity !is AppLockActivity && !activity.isFinishing) {
+        if (mutableLocked.value && activity !is AppLockActivity && activity !is DecoyActivity && !activity.isFinishing) {
             activity.startActivity(Intent(activity, AppLockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
         }
     }
 
     override fun onActivityPaused(activity: Activity) {
         resumed.remove(activity)
+        if (resumed.isEmpty()) shake.stop()
     }
 
     override fun onActivityStopped(activity: Activity) {

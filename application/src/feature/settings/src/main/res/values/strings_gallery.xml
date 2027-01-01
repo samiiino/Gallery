@@ -283,4 +283,7 @@
     <string name="settings_haptic_medium">Medium</string>
     <string name="settings_haptic_strong">Strong</string>
     <string name="settings_action_markup">Markup</string>
+    <string name="settings_privacy_extras">PIN, fake gallery and shake to close</string>
+    <string name="settings_privacy_extras_summary">Extra protection on top of App lock</string>
+    <string name="settings_privacy_open">Open</string>
 </resources>
