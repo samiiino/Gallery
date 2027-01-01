@@ -23,7 +23,10 @@ import com.samiiino.gallery.preferences.AppLockTimeout
 import com.samiiino.gallery.preferences.PerformanceMode
 import com.samiiino.gallery.preferences.TransitionStyle
 import com.samiiino.gallery.preferences.AppToggle
+import com.samiiino.gallery.preferences.DayStyle
 import com.samiiino.gallery.preferences.PhotoTap
+import com.samiiino.gallery.preferences.VideoSide
+import com.samiiino.gallery.preferences.VideoTapAction
 import com.samiiino.gallery.preferences.PhotoSwipe
 import com.samiiino.gallery.preferences.SlideTime
 import com.samiiino.gallery.preferences.SlideTransition
@@ -114,11 +117,28 @@ internal val SettingTarget.choice: AppChoice?
         SettingTarget.PHOTO_SWIPE_DOWN -> AppChoice.PHOTO_SWIPE_DOWN
         SettingTarget.SLIDESHOW_TIME -> AppChoice.SLIDESHOW_TIME
         SettingTarget.SLIDESHOW_TRANSITION -> AppChoice.SLIDESHOW_TRANSITION
+        SettingTarget.DAY_STYLE -> AppChoice.DAY_STYLE
+        SettingTarget.VIDEO_LEFT_SWIPE -> AppChoice.VIDEO_LEFT_SWIPE
+        SettingTarget.VIDEO_RIGHT_SWIPE -> AppChoice.VIDEO_RIGHT_SWIPE
+        SettingTarget.VIDEO_LEFT_TAP -> AppChoice.VIDEO_LEFT_TAP
+        SettingTarget.VIDEO_MIDDLE_TAP -> AppChoice.VIDEO_MIDDLE_TAP
+        SettingTarget.VIDEO_RIGHT_TAP -> AppChoice.VIDEO_RIGHT_TAP
         else -> null
     }
 
 @StringRes
 internal fun choiceLabel(value: Enum<*>): Int = when (value) {
+    DayStyle.SMART -> R.string.settings_day_smart
+    DayStyle.DATE -> R.string.settings_day_date
+    DayStyle.WEEKDAY -> R.string.settings_day_weekday
+    VideoSide.BRIGHTNESS -> R.string.settings_side_brightness
+    VideoSide.VOLUME -> R.string.settings_side_volume
+    VideoSide.NOTHING -> R.string.settings_action_nothing
+    VideoTapAction.REWIND -> R.string.settings_tap_rewind
+    VideoTapAction.FORWARD -> R.string.settings_tap_forward
+    VideoTapAction.PLAY_PAUSE -> R.string.settings_tap_play
+    VideoTapAction.MUTE -> R.string.settings_tap_mute
+    VideoTapAction.NOTHING -> R.string.settings_action_nothing
     PhotoTap.ZOOM -> R.string.settings_action_zoom
     PhotoTap.FAVORITE -> R.string.settings_action_favorite
     PhotoTap.DETAILS -> R.string.settings_action_details

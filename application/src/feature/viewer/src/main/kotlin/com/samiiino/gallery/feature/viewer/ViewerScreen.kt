@@ -668,7 +668,7 @@ fun ViewerScreen(
                 (shown.firstOrdinal + pager.currentPage + 1).coerceAtLeast(1), shown.count)
             Box(Modifier.matchParentSize().graphicsLayer { alpha = 1f - swipe.fraction }) {
                 ViewerChrome(request.item.displayName, position,
-                    commands,
+                    commands.arranged(settings.menu),
                     actionable, chromeInsets, onClose = close,
                     onPictureInPicture = extras.onPictureInPicture.takeIf { onVideo }) { command ->
                     val item = request.item

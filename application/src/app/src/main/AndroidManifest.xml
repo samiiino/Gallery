@@ -196,6 +196,12 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
             android:exported="false" />
         <activity
+            android:name=".RandomPhotoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".YearActivity"
+            android:exported="false" />
+        <activity
             android:name=".CollageActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden"
             android:exported="false" />

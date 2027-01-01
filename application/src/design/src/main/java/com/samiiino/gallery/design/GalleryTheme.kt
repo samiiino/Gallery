@@ -246,6 +246,8 @@ object GalleryDisplayOptions {
     /** Names of the buttons shown while selecting; empty keeps the standard bar. */
     var selectionButtons by mutableStateOf(emptyList<String>())
     var navigationLabels by mutableStateOf(true)
+    /** SMART, DATE or WEEKDAY. */
+    var dayStyle by mutableStateOf("SMART")
     var tabCornerPercent by mutableStateOf(50)
 }
 

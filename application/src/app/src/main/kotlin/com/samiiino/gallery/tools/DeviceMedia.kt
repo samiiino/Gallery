@@ -35,6 +35,8 @@ internal data class DeviceItem(
     val path: String,
     val bucket: Long,
     val bucketName: String,
+    /** When it was taken in milliseconds, or when it was added if the file does not say. */
+    val taken: Long = added * 1000,
 )
 
 /** Every photo and video on the device that is not trashed, newest first. */
@@ -42,7 +44,7 @@ internal fun queryDeviceMedia(context: Context): List<DeviceItem> {
     val found = mutableListOf<DeviceItem>()
     val columns = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.VOLUME_NAME, MediaStore.MediaColumns.SIZE,
         MediaStore.MediaColumns.DATE_ADDED, MediaStore.MediaColumns.RELATIVE_PATH, MediaStore.MediaColumns.BUCKET_ID,
-        MediaStore.MediaColumns.BUCKET_DISPLAY_NAME)
+        MediaStore.MediaColumns.BUCKET_DISPLAY_NAME, MediaStore.MediaColumns.DATE_TAKEN)
     listOf(false, true).forEach { video ->
         val all = if (video) MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
             else MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
@@ -53,7 +55,8 @@ internal fun queryDeviceMedia(context: Context): List<DeviceItem> {
                 val base = if (video) MediaStore.Video.Media.getContentUri(volume)
                     else MediaStore.Images.Media.getContentUri(volume)
                 found += DeviceItem(ContentUris.withAppendedId(base, id), id, volume, video, row.getLong(2),
-                    row.getLong(3), row.getString(4).orEmpty(), row.getLong(5), row.getString(6).orEmpty())
+                    row.getLong(3), row.getString(4).orEmpty(), row.getLong(5), row.getString(6).orEmpty(),
+                    row.getLong(7).takeIf { it > 0 } ?: row.getLong(3) * 1000)
             }
         }
     }

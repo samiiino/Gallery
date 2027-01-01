@@ -10,6 +10,8 @@ import com.samiiino.gallery.preferences.PhotoTap
 import com.samiiino.gallery.preferences.SlideTransition
 import com.samiiino.gallery.preferences.VideoPicture
 import com.samiiino.gallery.preferences.VideoResume
+import com.samiiino.gallery.preferences.VideoSide
+import com.samiiino.gallery.preferences.VideoTapAction
 import com.samiiino.gallery.preferences.VideoStart
 
 data class ViewerSettings(
@@ -40,6 +42,12 @@ data class ViewerSettings(
     val swipeDown: PhotoSwipe = PhotoSwipe.CLOSE,
     val slideSeconds: Int = 4,
     val slideTransition: SlideTransition = SlideTransition.SLIDE,
+    val menu: List<String> = emptyList(),
+    val leftSwipe: VideoSide = VideoSide.BRIGHTNESS,
+    val rightSwipe: VideoSide = VideoSide.VOLUME,
+    val leftTap: VideoTapAction = VideoTapAction.REWIND,
+    val middleTap: VideoTapAction = VideoTapAction.PLAY_PAUSE,
+    val rightTap: VideoTapAction = VideoTapAction.FORWARD,
 ) {
     fun statusBarVisible(chrome: Boolean): Boolean = chrome || keepSystemBars
 
@@ -54,6 +62,12 @@ fun AppPreferences.viewerSettings() = ViewerSettings(
     swipeDown = photoSwipeDown,
     slideSeconds = slideTime.seconds,
     slideTransition = slideTransition,
+    menu = viewerMenu.split(',').filter { it.isNotEmpty() },
+    leftSwipe = videoLeftSwipe,
+    rightSwipe = videoRightSwipe,
+    leftTap = videoLeftTap,
+    middleTap = videoMiddleTap,
+    rightTap = videoRightTap,
     videoResume = when (videoResume) {
         VideoResume.UNTIL_EXIT -> VideoResumePolicy.UNTIL_EXIT
         VideoResume.RESTART -> VideoResumePolicy.RESTART

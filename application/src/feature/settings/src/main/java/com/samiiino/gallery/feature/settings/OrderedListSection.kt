@@ -42,6 +42,22 @@ internal val SELECTION_OPTIONS = listOf(
     "DETAILS" to R.string.settings_action_details,
 )
 
+internal val VIEWER_MENU_OPTIONS = listOf(
+    "SHARE" to R.string.settings_action_share,
+    "EDIT" to R.string.settings_action_edit,
+    "DETAILS" to R.string.settings_action_details,
+    "FAVORITE" to R.string.settings_action_favorite,
+    "SLIDESHOW" to R.string.settings_action_slideshow,
+    "WALLPAPER" to R.string.settings_action_wallpaper,
+    "COPY" to R.string.settings_action_copy,
+    "MOVE" to R.string.settings_action_move,
+    "PIN" to R.string.settings_action_pin,
+    "OPEN_IN_ALBUM" to R.string.settings_action_open_in_album,
+    "HIDE" to R.string.settings_action_hide,
+    "LOCK" to R.string.settings_action_lock,
+    "TRASH" to R.string.settings_action_trash,
+)
+
 /** Switches items on and off and moves the shown ones up and down. */
 @Composable
 internal fun OrderedListSection(

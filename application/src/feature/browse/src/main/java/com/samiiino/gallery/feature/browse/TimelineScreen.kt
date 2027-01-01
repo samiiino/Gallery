@@ -444,6 +444,12 @@ internal fun dayLabel(
 ): String {
     val date = LocalDate.ofEpochDay(epochDay)
     val today = LocalDate.now(ZoneId.systemDefault())
+    val style = com.samiiino.gallery.design.GalleryDisplayOptions.dayStyle
+    if (style != "SMART") {
+        val skeleton = (if (style == "WEEKDAY") "EEEEdMMM" else "dMMM") + if (date.year == today.year) "" else "y"
+        return java.time.format.DateTimeFormatter
+            .ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(date)
+    }
     return when (date) {
         today -> todayLabel
         today.minusDays(1) -> yesterdayLabel

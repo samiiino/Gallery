@@ -97,4 +97,6 @@
     <string name="memories_section_months">الأشهر</string>
     <string name="memories_section_big_days">أيام حافلة</string>
     <string name="memories_section_years">السنوات</string>
+    <string name="memories_random">صورة عشوائية</string>
+    <string name="memories_year_stats">عام في صور</string>
 </resources>

@@ -280,7 +280,19 @@ enum class SlideTime(val seconds: Int) { S2(2), S4(4), S6(6), S10(10) }
 enum class SlideTransition { SLIDE, FADE, ZOOM }
 
 /** Choices that are an ordered list of names, stored comma separated. Empty means the default. */
-enum class AppList(val key: String) { TABS("tab_order"), SELECTION_BUTTONS("selection_buttons") }
+enum class AppList(val key: String) { TABS("tab_order"), SELECTION_BUTTONS("selection_buttons"), VIEWER_MENU("viewer_menu") }
+
+/** How day headings are written. */
+@Serializable
+enum class DayStyle { SMART, DATE, WEEKDAY }
+
+/** What a swipe up or down one side of a video changes. */
+@Serializable
+enum class VideoSide { BRIGHTNESS, VOLUME, NOTHING }
+
+/** What a double tap on part of a video does. */
+@Serializable
+enum class VideoTapAction { REWIND, FORWARD, PLAY_PAUSE, MUTE, NOTHING }
 
 /** What the trash button does: move to the trash, ask, or delete for good. */
 @Serializable
@@ -323,6 +335,12 @@ enum class AppChoice(val key: String, val default: Enum<*>) {
     PHOTO_SWIPE_DOWN("photo_swipe_down", PhotoSwipe.CLOSE),
     SLIDESHOW_TIME("slideshow_time", SlideTime.S4),
     SLIDESHOW_TRANSITION("slideshow_transition", SlideTransition.SLIDE),
+    DAY_STYLE("day_style", DayStyle.SMART),
+    VIDEO_LEFT_SWIPE("video_left_swipe", VideoSide.BRIGHTNESS),
+    VIDEO_RIGHT_SWIPE("video_right_swipe", VideoSide.VOLUME),
+    VIDEO_LEFT_TAP("video_left_tap", VideoTapAction.REWIND),
+    VIDEO_MIDDLE_TAP("video_middle_tap", VideoTapAction.PLAY_PAUSE),
+    VIDEO_RIGHT_TAP("video_right_tap", VideoTapAction.FORWARD),
     ;
 
     val options: List<Enum<*>> get() = default.javaClass.enumConstants!!.toList()
@@ -340,6 +358,7 @@ data class AppPreferences(
     val accent: Int = 0,
     val tabOrder: String = "",
     val selectionButtons: String = "",
+    val viewerMenu: String = "",
     val compactTimelineGridColumns: TimelineGridColumnChoice = TimelineGridColumnChoice.AUTOMATIC,
     val expandedTimelineGridColumns: TimelineGridColumnChoice = TimelineGridColumnChoice.AUTOMATIC,
     val albumsGridDensity: MediaGridDensity = MediaGridDensity.AUTOMATIC,
@@ -375,6 +394,12 @@ data class AppPreferences(
     val photoDoubleTap: PhotoTap get() = choice(AppChoice.PHOTO_DOUBLE_TAP) as PhotoTap
     val photoSwipeUp: PhotoSwipe get() = choice(AppChoice.PHOTO_SWIPE_UP) as PhotoSwipe
     val photoSwipeDown: PhotoSwipe get() = choice(AppChoice.PHOTO_SWIPE_DOWN) as PhotoSwipe
+    val dayStyle: DayStyle get() = choice(AppChoice.DAY_STYLE) as DayStyle
+    val videoLeftSwipe: VideoSide get() = choice(AppChoice.VIDEO_LEFT_SWIPE) as VideoSide
+    val videoRightSwipe: VideoSide get() = choice(AppChoice.VIDEO_RIGHT_SWIPE) as VideoSide
+    val videoLeftTap: VideoTapAction get() = choice(AppChoice.VIDEO_LEFT_TAP) as VideoTapAction
+    val videoMiddleTap: VideoTapAction get() = choice(AppChoice.VIDEO_MIDDLE_TAP) as VideoTapAction
+    val videoRightTap: VideoTapAction get() = choice(AppChoice.VIDEO_RIGHT_TAP) as VideoTapAction
     val slideTime: SlideTime get() = choice(AppChoice.SLIDESHOW_TIME) as SlideTime
     val slideTransition: SlideTransition get() = choice(AppChoice.SLIDESHOW_TRANSITION) as SlideTransition
     val videoStart: VideoStart get() = choice(AppChoice.VIDEO_START) as VideoStart

@@ -60,4 +60,16 @@
     <string name="gallery_cleaner_delete_warning">This cannot be undone.</string>
     <string name="gallery_cleaner_confirm">Delete</string>
     <string name="gallery_cleaner_cancel">Cancel</string>
+    <string name="gallery_random_title">Random photo</string>
+    <string name="gallery_random_open">Open</string>
+    <string name="gallery_random_another">Another</string>
+    <string name="gallery_tools_no_photos">No photos or videos found</string>
+    <string name="gallery_year_title">Year in photos</string>
+    <string name="gallery_year_photos">Photos</string>
+    <string name="gallery_year_videos">Videos</string>
+    <string name="gallery_year_size">Space used</string>
+    <string name="gallery_year_days">Days with memories</string>
+    <string name="gallery_year_busiest_day">Busiest day</string>
+    <string name="gallery_year_busiest_month">Busiest month</string>
+    <string name="gallery_year_album">Top album</string>
 </resources>

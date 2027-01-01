@@ -83,6 +83,7 @@ fun MemoriesScreen(
                 title = title,
                 collapsed = headerScroll::collapsed,
                 actions = {
+                    MemoryToolButtons()
                     GalleryTopAppBarIconButton(
                         glyph = GalleryIconGlyph.SETTINGS,
                         contentDescription = stringResource(com.samiiino.gallery.design.R.string.design_settings),

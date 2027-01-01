@@ -51,6 +51,7 @@ data class SettingsPageState(
     val accent: Int = 0,
     val tabOrder: String = "",
     val selectionButtons: String = "",
+    val viewerMenu: String = "",
     val compactTimelineGridColumns: TimelineGridColumnChoice,
     val expandedTimelineGridColumns: TimelineGridColumnChoice,
     val albumContentGridDensity: MediaGridDensity = MediaGridDensity.AUTOMATIC,

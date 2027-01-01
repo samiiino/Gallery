@@ -75,6 +75,7 @@ internal data class DeviceOptions(
     val accent: Int = 0,
     val tabOrder: String = "",
     val selectionButtons: String = "",
+    val dayStyle: String = "SMART",
 ) {
     companion object {
         /** Set while the settings ask for secure windows, so the hidden-items screen does not lift it. */
@@ -100,6 +101,7 @@ internal data class DeviceOptions(
             accent = preferences.accent,
             tabOrder = preferences.tabOrder,
             selectionButtons = preferences.selectionButtons,
+            dayStyle = preferences.dayStyle.name,
         )
     }
 }
@@ -201,6 +203,7 @@ class AppLock @Inject constructor(
         GalleryDisplayOptions.tabs = resolveTabs(options.tabOrder)
         GalleryDisplayOptions.selectionButtons = options.selectionButtons.split(',').filter { it.isNotEmpty() }
         GalleryDisplayOptions.navigationLabels = options.navigationLabels
+        GalleryDisplayOptions.dayStyle = options.dayStyle
         GalleryDisplayOptions.tabCornerPercent = options.tabShape.percent
         RouteMotionTuning.style =
             if (saving && options.transition == TransitionStyle.SMOOTH) TransitionStyle.SUBTLE else options.transition
@@ -263,6 +266,7 @@ class AppLock @Inject constructor(
             accent = stored.getInt("accent_color", fallback.accent),
             tabOrder = stored.getString("tab_order", null).orEmpty(),
             selectionButtons = stored.getString("selection_buttons", null).orEmpty(),
+            dayStyle = stored.getString("day_style", null) ?: fallback.dayStyle,
         )
     }
 
@@ -292,6 +296,7 @@ class AppLock @Inject constructor(
             .putInt("accent_color", next.accent)
             .putString("tab_order", next.tabOrder)
             .putString("selection_buttons", next.selectionButtons)
+            .putString("day_style", next.dayStyle)
             .apply()
     }
 

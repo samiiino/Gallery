@@ -29,6 +29,8 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.samiiino.gallery.design.GalleryOverlayPill
+import com.samiiino.gallery.preferences.VideoSide
+import com.samiiino.gallery.preferences.VideoTapAction
 import com.samiiino.gallery.media.VideoSessionEngine
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -44,11 +46,19 @@ internal const val NO_BRIGHTNESS_OVERRIDE = -1f
 internal enum class VideoDrag { BRIGHTNESS, VOLUME, SEEK }
 
 /** Which drag a movement starts, or null to leave it to the pager and swipe-to-close. */
-internal fun videoDrag(startFraction: Float, dx: Float, dy: Float, brightness: Boolean, volume: Boolean, seek: Boolean): VideoDrag? =
+internal fun videoDrag(
+    startFraction: Float, dx: Float, dy: Float, brightness: Boolean, volume: Boolean, seek: Boolean,
+    left: VideoSide = VideoSide.BRIGHTNESS, right: VideoSide = VideoSide.VOLUME,
+): VideoDrag? =
     if (abs(dy) > abs(dx)) {
+        val side = when {
+            startFraction < SIDE_ZONE -> left
+            startFraction > 1f - SIDE_ZONE -> right
+            else -> VideoSide.NOTHING
+        }
         when {
-            startFraction < SIDE_ZONE && brightness -> VideoDrag.BRIGHTNESS
-            startFraction > 1f - SIDE_ZONE && volume -> VideoDrag.VOLUME
+            side == VideoSide.BRIGHTNESS && brightness -> VideoDrag.BRIGHTNESS
+            side == VideoSide.VOLUME && volume -> VideoDrag.VOLUME
             else -> null
         }
     } else VideoDrag.SEEK.takeIf { seek }
@@ -126,7 +136,8 @@ internal fun ViewerVideoGestures(
                         if (delta.getDistance() > slop) {
                             val now = currentSettings
                             kind = videoDrag(down.position.x / size.width, delta.x, delta.y,
-                                now.gestureBrightness, now.gestureVolume, now.swipeSeek && video != null)
+                                now.gestureBrightness, now.gestureVolume, now.swipeSeek && video != null,
+                                now.leftSwipe, now.rightSwipe)
                                 ?: return@awaitEachGesture
                             change.consume()
                         }
@@ -177,17 +188,27 @@ internal fun ViewerVideoGestures(
                     if (kind == VideoDrag.SEEK && duration > 0) video?.seek(target)
                 }
             }
-            .pointerInput(video, settings.doubleTapSeek, settings.holdSpeed, settings.holdRate, settings.seekStepSeconds) {
+            .pointerInput(video, settings.doubleTapSeek, settings.holdSpeed, settings.holdRate, settings.seekStepSeconds,
+                settings.leftTap, settings.middleTap, settings.rightTap) {
                 detectTapGestures(
                     onTap = { currentTap() },
                     onDoubleTap = if (!settings.doubleTapSeek || video == null) null else { offset ->
                         val fraction = offset.x / size.width
-                        if (fraction >= SIDE_ZONE && fraction <= 1f - SIDE_ZONE) video.togglePlayback()
-                        else {
-                            val forward = fraction > 0.5f
-                            video.sample()
-                            video.seek(seekTarget(video.state.value.positionMs, settings.seekStepSeconds, forward))
-                            show((if (forward) "+" else "−") + "${settings.seekStepSeconds}s")
+                        val action = when {
+                            fraction < SIDE_ZONE -> settings.leftTap
+                            fraction > 1f - SIDE_ZONE -> settings.rightTap
+                            else -> settings.middleTap
+                        }
+                        when (action) {
+                            VideoTapAction.REWIND, VideoTapAction.FORWARD -> {
+                                val forward = action == VideoTapAction.FORWARD
+                                video.sample()
+                                video.seek(seekTarget(video.state.value.positionMs, settings.seekStepSeconds, forward))
+                                show((if (forward) "+" else "−") + "${settings.seekStepSeconds}s")
+                            }
+                            VideoTapAction.PLAY_PAUSE -> video.togglePlayback()
+                            VideoTapAction.MUTE -> currentMute()
+                            VideoTapAction.NOTHING -> Unit
                         }
                     },
                     onLongPress = if (!settings.holdSpeed || video == null) null else { _ ->

@@ -297,6 +297,19 @@ private fun SettingItem(
             position = position,
             modifier = targetModifier,
         )
+        SettingTarget.VIEWER_MENU -> OrderedListSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            options = VIEWER_MENU_OPTIONS,
+            defaults = VIEWER_MENU_OPTIONS.map { it.first },
+            saved = state.viewerMenu,
+            fixed = null,
+            maximum = VIEWER_MENU_OPTIONS.size,
+            enabled = enabled,
+            onSave = { callbacks.onSetList(AppList.VIEWER_MENU, it) },
+            position = position,
+            modifier = targetModifier,
+        )
         SettingTarget.STORAGE_CLEANER -> CleanerSection(
             title = stringResource(item.titleResource),
             summary = stringResource(item.summaryResource),
@@ -430,6 +443,12 @@ private fun SettingItem(
         SettingTarget.PHOTO_SWIPE_DOWN,
         SettingTarget.SLIDESHOW_TIME,
         SettingTarget.SLIDESHOW_TRANSITION,
+        SettingTarget.DAY_STYLE,
+        SettingTarget.VIDEO_LEFT_SWIPE,
+        SettingTarget.VIDEO_RIGHT_SWIPE,
+        SettingTarget.VIDEO_LEFT_TAP,
+        SettingTarget.VIDEO_MIDDLE_TAP,
+        SettingTarget.VIDEO_RIGHT_TAP,
         -> {
             val choice = requireNotNull(item.target.choice)
             DialogChoiceSection(

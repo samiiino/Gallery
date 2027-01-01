@@ -60,4 +60,16 @@
     <string name="gallery_cleaner_delete_warning">لا يمكن التراجع عن ذلك.</string>
     <string name="gallery_cleaner_confirm">حذف</string>
     <string name="gallery_cleaner_cancel">إلغاء</string>
+    <string name="gallery_random_title">صورة عشوائية</string>
+    <string name="gallery_random_open">فتح</string>
+    <string name="gallery_random_another">أخرى</string>
+    <string name="gallery_tools_no_photos">لا توجد صور أو مقاطع</string>
+    <string name="gallery_year_title">عام في صور</string>
+    <string name="gallery_year_photos">الصور</string>
+    <string name="gallery_year_videos">المقاطع</string>
+    <string name="gallery_year_size">المساحة المستخدمة</string>
+    <string name="gallery_year_days">أيام فيها ذكريات</string>
+    <string name="gallery_year_busiest_day">أكثر الأيام</string>
+    <string name="gallery_year_busiest_month">أكثر الأشهر</string>
+    <string name="gallery_year_album">أكثر الألبومات</string>
 </resources>

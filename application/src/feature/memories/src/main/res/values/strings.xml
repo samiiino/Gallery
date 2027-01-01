@@ -77,4 +77,6 @@
     <string name="memories_section_months">Months</string>
     <string name="memories_section_big_days">Big days</string>
     <string name="memories_section_years">Years</string>
+    <string name="memories_random">Random photo</string>
+    <string name="memories_year_stats">Year in photos</string>
 </resources>

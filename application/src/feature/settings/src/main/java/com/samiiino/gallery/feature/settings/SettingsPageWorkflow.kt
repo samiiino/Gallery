@@ -306,6 +306,7 @@ fun SettingsPageRoute(
             accent = preferences.accent,
             tabOrder = preferences.tabOrder,
             selectionButtons = preferences.selectionButtons,
+            viewerMenu = preferences.viewerMenu,
             compactTimelineGridColumns = preferences.compactTimelineGridColumns,
             expandedTimelineGridColumns = preferences.expandedTimelineGridColumns,
             albumContentGridDensity = preferences.albumContentGridDensity,

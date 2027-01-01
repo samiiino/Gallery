@@ -327,6 +327,7 @@ internal class DataStorePreferenceStore(
             accent = stored[Keys.accent] ?: 0,
             tabOrder = stored[stringPreferencesKey(AppList.TABS.key)].orEmpty(),
             selectionButtons = stored[stringPreferencesKey(AppList.SELECTION_BUTTONS.key)].orEmpty(),
+            viewerMenu = stored[stringPreferencesKey(AppList.VIEWER_MENU.key)].orEmpty(),
             compactTimelineGridColumns = compactTimelineGridColumns,
             expandedTimelineGridColumns = expandedTimelineGridColumns,
             albumContentGridDensity = albumContentGridDensity,

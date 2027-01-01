@@ -34,6 +34,7 @@ object DesignBackup {
             .put("accent", preferences.accent)
             .put("tab_order", preferences.tabOrder)
             .put("selection_buttons", preferences.selectionButtons)
+            .put("viewer_menu", preferences.viewerMenu)
             .put("navigation_animations", preferences.navigationAnimations)
             .put("albums_layout", preferences.albumsLayout.name)
             .put("folders_layout", preferences.foldersLayout.name)

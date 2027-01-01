@@ -83,7 +83,22 @@ internal data class ViewerCommands(
     val island: List<ViewerCommand>,
     val menu: List<ViewerCommand>,
     val pinPlace: ViewerPinPlace? = null,
+    /** The user chose the order, so each command takes its own row. */
+    val ordered: Boolean = false,
 )
+
+/** Applies the user's choice of menu items. What restores, unhides or deletes for good always stays. */
+internal fun ViewerCommands.arranged(saved: List<String>): ViewerCommands {
+    if (saved.isEmpty() || menu.isEmpty()) return this
+    fun key(command: ViewerCommand) = when (command) {
+        ViewerCommand.UNFAVORITE -> ViewerCommand.FAVORITE.name
+        ViewerCommand.UNPIN -> ViewerCommand.PIN.name
+        else -> command.name
+    }
+    val fixed = setOf(ViewerCommand.RESTORE, ViewerCommand.DELETE_FOREVER, ViewerCommand.UNHIDE)
+    val chosen = saved.mapNotNull { name -> menu.firstOrNull { it !in fixed && key(it) == name } }
+    return copy(menu = chosen + menu.filter { it in fixed }, ordered = true)
+}
 
 internal fun viewerCommands(
     membership: MediaCollectionMembership,
@@ -150,7 +165,7 @@ internal fun BoxScope.ViewerChrome(
 ) {
     val items = commands.menu.associateWith { command -> GalleryOverflowItem(command.label(commands.pinPlace), actionable,
         command.icon(), command == ViewerCommand.DELETE_FOREVER || command == ViewerCommand.TRASH) { onCommand(command) } }
-    val menu = menuRows(commands.menu).map { row -> items.getValue(row.first()).copy(alongside = row.drop(1).map(items::getValue)) }
+    val menu = (if (commands.ordered) commands.menu.map(::listOf) else menuRows(commands.menu)).map { row -> items.getValue(row.first()).copy(alongside = row.drop(1).map(items::getValue)) }
     CompositionLocalProvider(LocalContentColor provides Color.White) {
         Row(Modifier.fillMaxWidth().align(Alignment.TopCenter).testTag("viewer-title")
             .titleScrim(TITLE_FADE)
