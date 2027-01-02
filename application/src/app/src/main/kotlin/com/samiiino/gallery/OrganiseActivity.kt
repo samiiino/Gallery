@@ -31,6 +31,7 @@ class OrganiseActivity : AppCompatActivity() {
             Triple(R.string.gallery_smart_title, R.string.gallery_smart_about, SmartAlbumsActivity::class.java),
             Triple(R.string.gallery_swipe_title, R.string.gallery_swipe_about, SwipeSortActivity::class.java),
             Triple(R.string.gallery_similar_title, R.string.gallery_similar_about, SimilarActivity::class.java),
+            Triple(R.string.gallery_tags_search, R.string.gallery_tags_about, TagSearchActivity::class.java),
             Triple(R.string.gallery_calendar_title, R.string.gallery_calendar_about, CalendarActivity::class.java),
             Triple(R.string.gallery_map_title, R.string.gallery_map_about, MapActivity::class.java),
             Triple(R.string.gallery_cleaner_title, R.string.gallery_cleaner_biggest_about, CleanerActivity::class.java),

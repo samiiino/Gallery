@@ -17,7 +17,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.samiiino.gallery.design.SlideshowMusic
 import androidx.compose.runtime.remember
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -131,7 +133,12 @@ class MemoryStoryActivity : AppCompatActivity() {
                         onShare = { sharing.review(listOf(it)) },
                         onOpenInViewer = ::openInViewer,
                         onExited = ::exit,
+                        onSaveVideo = ::saveVideo,
                     )
+                    val story by model.state.collectAsStateWithLifecycle()
+                    val stage by lifecycle.currentStateFlow.collectAsState()
+                    SlideshowMusic(story.playing && !story.ended && !story.closed &&
+                        stage.isAtLeast(Lifecycle.State.RESUMED))
                     MediaShareDialogs(sharing)
                 }
             }
@@ -147,6 +154,14 @@ class MemoryStoryActivity : AppCompatActivity() {
     override fun onStop() {
         model.hostStopped(isChangingConfigurations)
         super.onStop()
+    }
+
+    private fun saveVideo(keys: List<com.samiiino.gallery.domain.media.MediaKey>) {
+        val pictures = ArrayList(keys.filter { it.kind == com.samiiino.gallery.domain.media.MediaKind.IMAGE }.map {
+            android.content.ContentUris.withAppendedId(
+                android.provider.MediaStore.Images.Media.getContentUri(it.volumeName), it.mediaStoreId)
+        })
+        startActivity(Intent(this, MemoryVideoActivity::class.java).putParcelableArrayListExtra("uris", pictures))
     }
 
     private fun openInViewer(item: MediaTile) {

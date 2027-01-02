@@ -318,6 +318,14 @@ private fun SettingItem(
             screen = "com.samiiino.gallery.PrivacyActivity",
             action = R.string.settings_privacy_open,
         )
+        SettingTarget.SLIDESHOW_MUSIC -> CleanerSection(
+            title = stringResource(item.titleResource),
+            summary = stringResource(item.summaryResource),
+            position = position,
+            modifier = targetModifier,
+            screen = "com.samiiino.gallery.MusicActivity",
+            action = R.string.settings_privacy_open,
+        )
         SettingTarget.STORAGE_CLEANER -> CleanerSection(
             title = stringResource(item.titleResource),
             summary = stringResource(item.summaryResource),

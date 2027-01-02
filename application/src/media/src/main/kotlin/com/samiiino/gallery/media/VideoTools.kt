@@ -45,6 +45,27 @@ object VideoTools {
         it.start(EditedMediaItem.Builder(MediaItem.fromUri(video)).setRemoveVideo(true).build(), output.path)
     }
 
+    /** A portrait video showing each picture in turn, with [music] repeating under them. */
+    suspend fun slideshow(context: Context, pictures: List<Uri>, music: Uri?, millisEach: Long, output: File): Boolean {
+        if (pictures.isEmpty()) return false
+        val fit = Presentation.createForWidthAndHeight(720, 1280, Presentation.LAYOUT_SCALE_TO_FIT)
+        val items = pictures.map {
+            EditedMediaItem.Builder(MediaItem.Builder().setUri(it).setImageDurationMs(millisEach).build())
+                .setDurationUs(millisEach * 1000)
+                .setFrameRate(30)
+                .setEffects(Effects(emptyList(), listOf(fit)))
+                .build()
+        }
+        val sequences = mutableListOf(
+            EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_VIDEO)).addItems(items).build())
+        if (music != null) {
+            val song = EditedMediaItem.Builder(MediaItem.fromUri(music)).setRemoveVideo(true).build()
+            sequences += EditedMediaItemSequence.Builder(setOf(C.TRACK_TYPE_AUDIO)).addItems(listOf(song))
+                .setIsLooping(true).build()
+        }
+        return export(context, output) { it.start(Composition.Builder(sequences).build(), output.path) }
+    }
+
     private fun size(context: Context, video: Uri): Pair<Int, Int>? {
         val reader = MediaMetadataRetriever()
         return try {

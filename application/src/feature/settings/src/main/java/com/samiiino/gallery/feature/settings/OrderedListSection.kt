@@ -50,6 +50,7 @@ internal val VIEWER_MENU_OPTIONS = listOf(
     "SLIDESHOW" to R.string.settings_action_slideshow,
     "WALLPAPER" to R.string.settings_action_wallpaper,
     "MARKUP" to R.string.settings_action_markup,
+    "TAGS" to R.string.settings_action_tags,
     "COPY" to R.string.settings_action_copy,
     "MOVE" to R.string.settings_action_move,
     "PIN" to R.string.settings_action_pin,

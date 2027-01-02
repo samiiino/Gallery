@@ -79,4 +79,6 @@
     <string name="memories_section_years">Years</string>
     <string name="memories_random">Random photo</string>
     <string name="memories_year_stats">Year in photos</string>
+    <string name="memories_story_save_video">Save as video</string>
+    <string name="memories_music">Music</string>
 </resources>

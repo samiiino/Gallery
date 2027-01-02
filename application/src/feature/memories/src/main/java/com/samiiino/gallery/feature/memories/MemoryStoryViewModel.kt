@@ -202,6 +202,9 @@ class MemoryStoryViewModel internal constructor(
         if (playback.key == key && !playback.playing && !playback.playWhenReady) engine.seek(machine.positionMillis())
     }
 
+    /** Everything in the story, not only what is near the item on screen. */
+    fun storyKeys(): List<MediaKey> = members?.keys.orEmpty()
+
     fun interrupted() {
         refreshPosition()
         apply(machine.interrupted())

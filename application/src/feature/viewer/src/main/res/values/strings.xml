@@ -72,4 +72,5 @@
     <string name="viewer_slideshow">Slideshow</string>
     <string name="viewer_slideshow_started">Slideshow playing. Tap to stop</string>
     <string name="viewer_markup">Markup</string>
+    <string name="viewer_tags">Tags and note</string>
 </resources>

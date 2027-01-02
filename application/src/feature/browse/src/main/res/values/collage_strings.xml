@@ -6,4 +6,8 @@
     <string name="browse_stitch">Long screenshot</string>
     <string name="browse_batch_edit">Batch edit</string>
     <string name="browse_video_tools">Video tools</string>
+    <string name="browse_send_small">Send smaller</string>
+    <string name="browse_pdf">Make PDF</string>
+    <string name="browse_gif">Make GIF</string>
+    <string name="browse_tags">Tags and note</string>
 </resources>

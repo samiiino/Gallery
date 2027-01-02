@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
@@ -86,6 +87,7 @@ internal fun MemoryStoryHeader(
     onToggleMute: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    onSaveVideo: (() -> Unit)? = null,
 ) {
     val insets = WindowInsets.systemBarsIgnoringVisibility.union(WindowInsets.displayCutout)
         .only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
@@ -108,6 +110,7 @@ internal fun MemoryStoryHeader(
                 StoryHeaderTitle(labels, Modifier.fillMaxWidth().padding(end = 4.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     StoryCounter(labels.counter, Modifier.weight(1f))
+                    StoryVideoButton(onSaveVideo)
                     StoryMuteButton(state, onToggleMute)
                     StoryIconButton(Icons.Rounded.Close, stringRes(R.string.memories_story_close), onClick = onClose)
                 }
@@ -116,6 +119,7 @@ internal fun MemoryStoryHeader(
             Row(Modifier.fillMaxWidth().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 StoryHeaderTitle(labels, Modifier.weight(1f))
                 StoryCounter(labels.counter, Modifier.padding(start = 12.dp))
+                StoryVideoButton(onSaveVideo)
                 StoryMuteButton(state, onToggleMute)
                 StoryIconButton(Icons.Rounded.Close, stringRes(R.string.memories_story_close), onClick = onClose)
             }
@@ -152,6 +156,11 @@ private fun StoryCounter(counter: String, modifier: Modifier = Modifier) {
         maxLines = 1,
         modifier = modifier.padding(end = 4.dp).testTag(MEMORY_STORY_COUNTER_TEST_TAG),
     )
+}
+
+@Composable
+private fun StoryVideoButton(onSaveVideo: (() -> Unit)?) {
+    if (onSaveVideo != null) StoryIconButton(Icons.Rounded.Movie, stringRes(R.string.memories_story_save_video), onClick = onSaveVideo)
 }
 
 @Composable

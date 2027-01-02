@@ -286,4 +286,7 @@
     <string name="settings_privacy_extras">PIN, fake gallery and shake to close</string>
     <string name="settings_privacy_extras_summary">Extra protection on top of App lock</string>
     <string name="settings_privacy_open">Open</string>
+    <string name="settings_action_tags">Tags and note</string>
+    <string name="settings_slideshow_music">Slideshow and memory music</string>
+    <string name="settings_slideshow_music_summary">Play a song from your phone</string>
 </resources>

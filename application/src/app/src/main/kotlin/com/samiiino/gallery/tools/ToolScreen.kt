@@ -33,6 +33,20 @@ internal fun android.content.Intent.chosenUris(): List<android.net.Uri> =
 internal fun android.content.Context.say(message: Int) =
     android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_SHORT).show()
 
+internal fun android.content.Context.shareFiles(uris: List<android.net.Uri>, type: String) {
+    if (uris.isEmpty()) return
+    val send = android.content.Intent(if (uris.size == 1) android.content.Intent.ACTION_SEND
+        else android.content.Intent.ACTION_SEND_MULTIPLE).setType(type)
+    if (uris.size == 1) send.putExtra(android.content.Intent.EXTRA_STREAM, uris.first())
+    else send.putParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, ArrayList(uris))
+    // The clip carries the permission to read each file.
+    send.clipData = android.content.ClipData.newRawUri(null, uris.first()).apply {
+        uris.drop(1).forEach { addItem(android.content.ClipData.Item(it)) }
+    }
+    send.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    startActivity(android.content.Intent.createChooser(send, null))
+}
+
 /** A titled, themed screen for the small tools. */
 internal fun AppCompatActivity.setToolContent(
     store: PreferenceStore,

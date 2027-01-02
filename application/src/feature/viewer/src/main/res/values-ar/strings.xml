@@ -84,4 +84,5 @@
     <string name="viewer_slideshow">عرض الشرائح</string>
     <string name="viewer_slideshow_started">عرض الشرائح قيد التشغيل. اضغط للإيقاف</string>
     <string name="viewer_markup">تعليم الصورة</string>
+    <string name="viewer_tags">وسوم وملاحظة</string>
 </resources>

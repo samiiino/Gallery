@@ -196,6 +196,12 @@ internal object SettingsCatalog {
             keywordsResource = R.string.settings_keywords_theme,
         ),
         SettingCatalogItem(
+            target = SettingTarget.SLIDESHOW_MUSIC,
+            titleResource = R.string.settings_slideshow_music,
+            summaryResource = R.string.settings_slideshow_music_summary,
+            keywordsResource = R.string.settings_keywords_theme,
+        ),
+        SettingCatalogItem(
             target = SettingTarget.STORAGE_CLEANER,
             titleResource = R.string.settings_cleaner,
             summaryResource = R.string.settings_cleaner_summary,
@@ -687,6 +693,7 @@ internal object SettingsCatalog {
             SettingTarget.VIDEO_MIDDLE_TAP,
             SettingTarget.VIDEO_RIGHT_TAP,
             SettingTarget.VIEWER_MENU,
+            SettingTarget.SLIDESHOW_MUSIC,
             SettingTarget.PHOTO_DOUBLE_TAP,
             SettingTarget.PHOTO_SWIPE_UP,
             SettingTarget.PHOTO_SWIPE_DOWN,

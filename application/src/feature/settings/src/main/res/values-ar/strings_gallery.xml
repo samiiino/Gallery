@@ -286,4 +286,7 @@
     <string name="settings_privacy_extras">الرمز والمعرض الوهمي والهز للإغلاق</string>
     <string name="settings_privacy_extras_summary">حماية إضافية فوق قفل التطبيق</string>
     <string name="settings_privacy_open">فتح</string>
+    <string name="settings_action_tags">وسوم وملاحظة</string>
+    <string name="settings_slideshow_music">موسيقى العرض والذكريات</string>
+    <string name="settings_slideshow_music_summary">تشغيل أغنية من هاتفك</string>
 </resources>

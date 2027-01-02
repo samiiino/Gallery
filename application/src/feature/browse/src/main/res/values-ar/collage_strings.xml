@@ -6,4 +6,8 @@
     <string name="browse_stitch">لقطة طويلة</string>
     <string name="browse_batch_edit">تعديل جماعي</string>
     <string name="browse_video_tools">أدوات الفيديو</string>
+    <string name="browse_send_small">إرسال بحجم أصغر</string>
+    <string name="browse_pdf">إنشاء PDF</string>
+    <string name="browse_gif">إنشاء GIF</string>
+    <string name="browse_tags">وسوم وملاحظة</string>
 </resources>

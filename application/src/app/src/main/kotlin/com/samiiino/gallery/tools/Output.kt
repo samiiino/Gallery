@@ -47,6 +47,9 @@ internal fun publish(context: Context, collection: Uri, folder: String, name: St
             resolver.openOutputStream(uri)?.use(write) == true
         } catch (_: IOException) {
             false
+        } catch (_: IllegalStateException) {
+            // Also a cancelled job: the half-written file must still go.
+            false
         }
         if (written) {
             resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)

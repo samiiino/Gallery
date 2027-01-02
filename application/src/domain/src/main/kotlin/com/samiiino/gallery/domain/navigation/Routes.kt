@@ -35,6 +35,7 @@ enum class SettingTarget(val page: SettingsPage) {
     SELECTION_BUTTONS(SettingsPage.BROWSING),
     DAY_STYLE(SettingsPage.BROWSING),
     VIEWER_MENU(SettingsPage.VIEWER),
+    SLIDESHOW_MUSIC(SettingsPage.VIEWER),
     VIDEO_LEFT_SWIPE(SettingsPage.VIEWER),
     VIDEO_RIGHT_SWIPE(SettingsPage.VIEWER),
     VIDEO_LEFT_TAP(SettingsPage.VIEWER),

@@ -99,4 +99,6 @@
     <string name="memories_section_years">السنوات</string>
     <string name="memories_random">صورة عشوائية</string>
     <string name="memories_year_stats">عام في صور</string>
+    <string name="memories_story_save_video">حفظ كفيديو</string>
+    <string name="memories_music">الموسيقى</string>
 </resources>

@@ -57,6 +57,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -364,6 +365,8 @@ fun ViewerScreen(
         }
     }
     LaunchedEffect(chrome) { if (chrome) slideshow = false }
+    val stage by lifecycle.currentStateFlow.collectAsState()
+    com.samiiino.gallery.design.SlideshowMusic(slideshow && stage.isAtLeast(Lifecycle.State.RESUMED))
     val view = LocalView.current
     DisposableEffect(slideshow) {
         if (slideshow) view.keepScreenOn = true
@@ -645,7 +648,7 @@ fun ViewerScreen(
                         lock = onLock != null, pinned = pinned.takeIf { onTogglePin != null },
                         wallpaper = onWallpaper != null && request.item.key.kind == MediaKind.IMAGE,
                         favorite = favorite.takeIf { onToggleFavorite != null }, album = onOpenInAlbum != null, slideshow = shown.count > 1,
-                        markup = request.item.key.kind == MediaKind.IMAGE && !request.item.mayAnimate())
+                        markup = request.item.key.kind == MediaKind.IMAGE && !request.item.mayAnimate(), tags = true)
         SideEffect {
             photoAction.value = { action ->
                 val item = request.item
@@ -687,6 +690,13 @@ fun ViewerScreen(
                         ViewerCommand.LOCK -> onLock?.invoke(item)
                         ViewerCommand.PIN, ViewerCommand.UNPIN -> onTogglePin?.invoke()
                         ViewerCommand.WALLPAPER -> onWallpaper?.invoke(item)
+                        ViewerCommand.TAGS -> context.startActivity(android.content.Intent()
+                            .setClassName(context.packageName, "com.samiiino.gallery.TagsActivity")
+                            .putParcelableArrayListExtra("uris", arrayListOf(android.content.ContentUris.withAppendedId(
+                                if (item.key.kind == MediaKind.VIDEO) {
+                                    android.provider.MediaStore.Video.Media.getContentUri(item.key.volumeName)
+                                } else android.provider.MediaStore.Images.Media.getContentUri(item.key.volumeName),
+                                item.key.mediaStoreId))))
                         // The screen lives in the app module.
                         ViewerCommand.MARKUP -> context.startActivity(android.content.Intent()
                             .setClassName(context.packageName, "com.samiiino.gallery.MarkupActivity")

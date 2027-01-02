@@ -105,6 +105,7 @@ class MemoryStoryActions(
     val zoomChanged: (MediaKey, Boolean) -> Unit = { _, _ -> },
     val previousDay: () -> Unit = {},
     val nextDay: () -> Unit = {},
+    val saveVideo: (() -> Unit)? = null,
 )
 
 @Composable
@@ -115,6 +116,7 @@ fun MemoryStoryRoute(
     onShare: (MediaTile) -> Unit,
     onOpenInViewer: (MediaTile) -> Unit,
     onExited: () -> Unit,
+    onSaveVideo: ((List<MediaKey>) -> Unit)? = null,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     val share by rememberUpdatedState(onShare)
@@ -140,6 +142,7 @@ fun MemoryStoryRoute(
             zoomChanged = model::zoomChanged,
             previousDay = model::previousDay,
             nextDay = model::nextDay,
+            saveVideo = onSaveVideo?.let { save -> { model.interrupted(); save(model.storyKeys()) } },
         )
     }
     val engines by model.engines.collectAsStateWithLifecycle()
@@ -292,6 +295,7 @@ fun MemoryStoryScreen(
                     progress = progress,
                     onToggleMute = actions.toggleMute,
                     onClose = actions.close,
+                    onSaveVideo = actions.saveVideo,
                     modifier = Modifier.align(Alignment.TopCenter),
                 )
                 MemoryStoryControls(

@@ -1,6 +1,10 @@
 package com.samiiino.gallery.feature.browse
 
 import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.Compress
+import androidx.compose.material.icons.rounded.PictureAsPdf
+import androidx.compose.material.icons.rounded.Gif
+import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.ViewStream
@@ -259,6 +263,10 @@ private fun toolItems(chosen: List<MediaTile>, enabled: Boolean): List<GalleryOv
         if (images && chosen.size == 2) add(tool(R.string.browse_compare, Icons.Rounded.Compare, "CompareActivity"))
         if (images && chosen.size in 2..10) add(tool(R.string.browse_stitch, Icons.Rounded.ViewStream, "StitchActivity"))
         if (images && chosen.size in 2..100) add(tool(R.string.browse_batch_edit, Icons.Rounded.Tune, "BatchEditActivity"))
+        if (images && chosen.size <= 50) add(tool(R.string.browse_send_small, Icons.Rounded.Compress, "ShareSmallActivity"))
+        if (images && chosen.size <= 100) add(tool(R.string.browse_pdf, Icons.Rounded.PictureAsPdf, "PdfActivity"))
+        if (videos && chosen.size == 1) add(tool(R.string.browse_gif, Icons.Rounded.Gif, "GifActivity"))
+        if (chosen.size <= 500) add(tool(R.string.browse_tags, Icons.Rounded.Sell, "TagsActivity"))
         if (videos && chosen.size in 1..20) add(tool(R.string.browse_video_tools, Icons.Rounded.Movie, "VideoToolsActivity"))
     }
 }
